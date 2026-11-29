@@ -1,54 +1,382 @@
-\documentclass[aspectratio=169]{beamer}
-\input{../../common/preamble.tex}
-
-\coursenumber{CS 4880}
-\coursetitle{Artificial Intelligence}
-\lecturenumber{36}
-\lecturetitle{Computer Vision and Robotics -- perception, CNN-based vision, localization, planning and control}
-\lecturedate{November 30, 2026}
-\courseunit{Course sequence}
-
+\documentclass[aspectratio=169,10pt]{beamer}
+% CS 4880 Lecture 36. Figures are stored in ../assets/lecture-36/.
+% Suggested 50-minute arc: pivot/posttraining 8; stochasticity 7; data/compute 9;
+% RAG and verification 10; critical perspectives 12; synthesis/exit 4.
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,array,graphicx}
+\graphicspath{{../assets/lecture-36/}}
+\definecolor{CalPolyGreen}{HTML}{154734}
+\definecolor{DeckInk}{HTML}{202B27}
+\definecolor{DeckMuted}{HTML}{53655C}
+\definecolor{DeckSoft}{HTML}{EDF3EF}
+\definecolor{DeckGold}{HTML}{B48732}
+\setbeamercolor{normal text}{fg=DeckInk,bg=white}
+\setbeamercolor{structure}{fg=CalPolyGreen}
+\setbeamercolor{frametitle}{fg=CalPolyGreen,bg=white}
+\setbeamercolor{block title}{fg=white,bg=CalPolyGreen}
+\setbeamercolor{block body}{fg=DeckInk,bg=DeckSoft}
+\setbeamercolor{keybody}{fg=DeckInk,bg=DeckSoft}
+\setbeamercolor{footline}{fg=DeckMuted,bg=white}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamerfont{footline}{size=\tiny}
+\setbeamersize{text margin left=.42in,text margin right=.42in}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize item}{\color{CalPolyGreen}$\blacktriangleright$}
+\setbeamertemplate{frametitle}{\vspace{.16cm}\insertframetitle\par\vspace{.06cm}{\color{CalPolyGreen!35}\hrule height .5pt}\vspace{.07cm}}
+\setbeamertemplate{footline}{\hbox{\begin{beamercolorbox}[wd=.82\paperwidth,ht=2.8ex,dp=1.2ex,leftskip=.42in]{footline}CS 4880 / Artificial Intelligence \quad -- \quad Lecture 36 \quad | \quad \insertsectionhead\end{beamercolorbox}\begin{beamercolorbox}[wd=.18\paperwidth,ht=2.8ex,dp=1.2ex,rightskip=.42in plus 1fil]{footline}\hfill\insertframenumber/\inserttotalframenumber\end{beamercolorbox}}}
+\newcommand{\conceptlead}[1]{{\small\bfseries\color{CalPolyGreen}#1\par}\smallskip}
+\newcommand{\src}[1]{\par\vfill{\tiny\color{DeckMuted}#1\par}}
+\newenvironment{keyidea}{\par\smallskip\begin{beamercolorbox}[sep=5pt,wd=\linewidth]{keybody}\small\textbf{Key idea.}\ }{\end{beamercolorbox}}
+\newenvironment{calculation}[1][Mathematical description]{\par\smallskip\begin{beamercolorbox}[sep=5pt,wd=\linewidth]{keybody}\small\textbf{#1}\par\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}}{\end{beamercolorbox}}
+\newcommand{\twocol}[2]{\begin{columns}[T,onlytextwidth]\begin{column}{.48\textwidth}#1\end{column}\begin{column}{.48\textwidth}#2\end{column}\end{columns}}
+\newcommand{\lecturefigure}[2][1.2in]{%
+  \par{\centering\includegraphics[width=.95\linewidth,height=#1,keepaspectratio]{#2}\par}\smallskip%
+}
+\title{From GPT to ChatGPT: From Prediction to Trust}
+\author{CS 4880 --- Artificial Intelligence}
+\date{Lecture 36 \quad | \quad Fall 2026}
 \begin{document}
-
-\makedecktitle
-
-\begin{frame}{Today}
-  \begin{itemize}
-    \item Course unit: \CourseUnit
-    \item Big idea: Computer Vision and Robotics -- perception, CNN-based vision, localization, planning and control
-    \item Placeholder for announcements and context.
-  \end{itemize}
+\begin{frame}[plain]
+\vspace{.45cm}
+{\color{CalPolyGreen}\large\bfseries CS 4880 / ARTIFICIAL INTELLIGENCE}\par
+\vspace{.6cm}
+{\color{CalPolyGreen}\Huge\bfseries From GPT to ChatGPT:\\[4pt]From Prediction to Trust}\par
+\vspace{.5cm}
+{\Large Language models, grounding, and the AI debate}\par
+\vfill
+{\color{DeckMuted}\large Lecture 36 \quad | \quad Fall 2026}\par
+\vspace{.2cm}{\color{DeckGold}\rule{.23\linewidth}{2pt}}
 \end{frame}
 
-\begin{frame}{Learning Goals}
-  \begin{itemize}
-    \item Define the key vocabulary for this lecture.
-    \item Work through one representative example.
-    \item Connect today's idea to the previous and next class meetings.
-  \end{itemize}
+\section{From Model to Assistant}
+\begin{frame}{Last Lecture Ended With a Distribution, Not an Assistant}
+\conceptlead{Recall Lecture 35: the transformer maps a token prefix to logits over the vocabulary.}
+\lecturefigure{gpt_pipeline.png}
+\begin{calculation}[The autoregressive objective]
+\[p_\theta(x_{1:T})=\prod_{t=1}^T p_\theta(x_t\mid x_{<t}),\qquad \mathcal L=-\frac1T\sum_{t=1}^T\log p_\theta(x_t\mid x_{<t}).\]
+\end{calculation}
+\begin{keyidea}A model trained to predict text has not explicitly been trained to help a user, check a claim, or decide what it should do.\end{keyidea}
 \end{frame}
 
-\begin{frame}{Core Ideas}
-  \placeholdernote
-  \begin{itemize}
-    \item Main concept 1.
-    \item Main concept 2.
-    \item Main concept 3.
-  \end{itemize}
+\begin{frame}{Today's Questions}
+\begin{enumerate}
+\item How do we turn a text predictor into a conversational assistant?
+\item Why do answers vary, and why can an answer be fluent but wrong?
+\item What limits scaling, training data, and reliable deployment?
+\item How can retrieval, tools, and verification ground an answer?
+\item How should we evaluate claims about AI progress, harm, intelligence, and moral responsibility?
+\end{enumerate}
+\begin{keyidea}Separate the model's objective, the product's behavior, and the consequences of deploying it.\end{keyidea}
 \end{frame}
 
-\begin{frame}{Example or Activity}
-  \begin{block}{In class}
-    Add a short worked example, code trace, proof sketch, discussion prompt, or board activity here.
-  \end{block}
+\begin{frame}{GPT and ChatGPT Are Not Synonyms}
+\twocol{\begin{block}{GPT: model family}
+Generative Pre-trained Transformer. Traditionally a causal language model predicting a distribution over next tokens.
+\end{block}\begin{itemize}\item Parameters encode learned patterns.\item Model can be adapted to instructions.\item Other LLM families need not be GPT.\end{itemize}}{\begin{block}{ChatGPT: deployed assistant}
+A conversational product built around models and supporting systems.
+\end{block}\begin{itemize}\item Conversation state and instructions.\item Model selection, tools, retrieval, and safeguards (where available).\item Interface and deployment policies.\end{itemize}}
+\src{Historical starting point: OpenAI, Introducing ChatGPT (November 30, 2022). Product architecture here is schematic, not proprietary implementation detail.}
 \end{frame}
 
-\begin{frame}{Wrap-Up}
-  \begin{itemize}
-    \item What should students be able to do after today?
-    \item What should they practice before the next meeting?
-    \item What question should they bring to class next time?
-  \end{itemize}
+\begin{frame}{Why Pretraining Alone Is Not Enough}
+\conceptlead{A base model learns how text tends to continue; a user wants a particular kind of response.}
+\twocol{\begin{block}{Prompt: Explain recursion to a beginner.}\textbf{Possible base-model continuation:}\\``Explain iteration to a beginner. Compare both approaches.''\end{block}}{\begin{block}{Possible assistant response}\textbf{Direct explanation:}\\``Recursion is when a function calls itself on a smaller version of a problem...''\end{block}}
+\medskip
+\begin{itemize}\item Both continuations can be linguistically plausible.\item Only the second directly answers the request.\item The examples are illustrative, not outputs measured from a particular GPT model.\end{itemize}
+\begin{keyidea}Instruction following is a learned behavior; it does not automatically follow from the next-token objective.\end{keyidea}
 \end{frame}
 
+\begin{frame}{Post-Training: From Demonstrations to Preferences}
+\lecturefigure{post_training_pipeline.png}
+\begin{itemize}
+\item Supervised fine-tuning (SFT) uses prompt--response demonstrations.
+\item Reinforcement learning from human feedback (RLHF) can learn a reward model from comparisons and optimize the policy against it.
+\item Other approaches include direct preference optimization (DPO), AI feedback, and rewards for verifiable tasks such as tests or math answers.
+\end{itemize}
+\src{Ouyang et al. (2022), Training Language Models to Follow Instructions with Human Feedback; Rafailov et al. (2023), DPO. Historical pipeline, not a claim about every modern model.}
+\end{frame}
+
+\begin{frame}{A Reward Is a Proxy, Not the Goal Itself}
+\conceptlead{Example: a human evaluator compares two candidate responses.}
+\twocol{\begin{block}{Response A}A clear, confident explanation containing a subtle false claim.\end{block}}{\begin{block}{Response B}A cautious explanation that acknowledges uncertainty and asks for evidence.\end{block}}
+\begin{calculation}[Illustrative preference model]
+\[P(A\succ B)=\sigma(r_\phi(A)-r_\phi(B)),\qquad \sigma(z)=\frac{1}{1+e^{-z}}.\]
+\end{calculation}
+\begin{itemize}\item The reward reflects recorded preferences; it need not reflect truth or justice.\item Over-optimizing a proxy can reward sycophancy, excessive confidence, or superficial helpfulness.\end{itemize}
+\src{Ouyang et al. (2022); Kalai et al. (2025). This is a simplified reward comparison.}
+\end{frame}
+
+\begin{frame}{What Happens When You Send a Chat Message?}
+\lecturefigure{chat_assistant_architecture.png}
+\begin{itemize}\item The conversation is supplied as context; long histories may be summarized or truncated.\item Ordinary inference does not update the model weights after each user message.\item An assistant may store information separately or invoke external tools, depending on its design and permissions.\end{itemize}
+\begin{keyidea}Evaluate the system, not just the neural network.\end{keyidea}
+\end{frame}
+
+\section{Stochastic Generation and Truth}
+\begin{frame}{Where Does the Stochasticity Come From?}
+\conceptlead{Stochastic means involving randomness described by a probability distribution.}
+\twocol{\begin{block}{Training}\begin{itemize}\item Parameter initialization.\item Random minibatches and data order.\item Other stochastic training operations.\end{itemize}\end{block}}{\begin{block}{Inference}\begin{itemize}\item Sampling tokens from a distribution.\item Optional top-$k$ or top-$p$ truncation.\item Deployment variation in context, model routing, tools, and numerical execution.\end{itemize}\end{block}}
+\begin{keyidea}A fixed neural network can produce deterministic logits for fixed inputs, while the decoding strategy can be stochastic. These are different properties.\end{keyidea}
+\end{frame}
+
+\begin{frame}{One Distribution, Several Possible Continuations}
+\conceptlead{Toy logits from Lecture 35: $[0.2,0.3,0.9]$. These are not actual model outputs.}
+\twocol{\begin{calculation}[Temperature scaling]
+\[p_i(\tau)=\frac{e^{\ell_i/\tau}}{\sum_j e^{\ell_j/\tau}}\]
+Lower $\tau$ concentrates mass; higher $\tau$ flattens it.
+\end{calculation}\begin{itemize}\item Greedy selects the third token.\item Sampling may choose any token with nonzero mass.\end{itemize}}{\lecturefigure[.95in]{token_probability_distribution.png}\begin{tabular}{lrrr}\toprule $\tau$ & A & B & C\\\midrule 0.5 & .159 & .195 & .646\\1 & .243 & .268 & .489\\2 & .288 & .303 & .409\\\bottomrule\end{tabular}}
+\begin{keyidea}Lower temperature does not turn a false answer into a true one; it changes how likely the model is to select its favored continuation.\end{keyidea}
+\end{frame}
+
+\begin{frame}{Small Decisions Can Change an Entire Answer}
+\lecturefigure{autoregressive_branching.png}
+\begin{itemize}\item Each generated token becomes part of the next prefix.\item The conditional distribution changes as the sequence branches.\item Variation can be useful for brainstorming but undesirable for audited decisions.\end{itemize}
+\begin{keyidea}Reproducibility requires recording the model version, exact context, decoding settings, and relevant tool outputs; even then hosted systems may vary.\end{keyidea}
+\end{frame}
+
+\begin{frame}{A Probability of a Token Is Not a Probability of Truth}
+\begin{calculation}[Different questions]
+\[\underbrace{p_\theta(\text{next token}\mid\text{prefix})}_{\text{language model}}\quad\ne\quad\underbrace{P(\text{claim is true}\mid\text{evidence})}_{\text{epistemic confidence}}.\]
+\end{calculation}
+\begin{itemize}\item Frequent false statements can be easy to predict.\item Rare true statements can be hard to predict.\item A fluent invented citation can look like a real citation.\item Greedy decoding can reproduce an incorrect claim consistently.\end{itemize}
+\begin{keyidea}Hallucination (or confabulation) describes unsupported or false generated content; it is not evidence of an intent to deceive.\end{keyidea}
+\src{NIST AI 600-1 (2024); Kalai et al. (2025), Why Language Models Hallucinate.}
+\end{frame}
+
+\begin{frame}{Why Would a Model Guess Instead of Abstain?}
+\conceptlead{A toy evaluation: the model is uncertain and estimates a 30\% chance of answering correctly.}
+\begin{center}\begin{tabular}{lrr}\toprule Outcome & Accuracy-only score & Penalize error\\\midrule Correct answer & $+1$ & $+1$\\Incorrect answer & $0$ & $-1$\\Abstain & $0$ & $0$\\\midrule Expected score of guessing & $0.3$ & $-0.4$\\Expected score of abstaining & $0$ & $0$\\\bottomrule\end{tabular}\end{center}
+\begin{itemize}\item Accuracy-only incentives make guessing rational in this example.\item Penalizing wrong answers can reward calibrated uncertainty instead.\item The ideal decision depends on consequences, not merely a leaderboard.\end{itemize}
+\src{Adapted pedagogical example inspired by Kalai et al. (2025), Why Language Models Hallucinate.}
+\end{frame}
+
+\section{The Current Bottlenecks}
+\begin{frame}{Scaling Is Real, But So Are Its Constraints}
+\conceptlead{A scaling law is an empirical relationship, not a guarantee of intelligence or truth.}
+\begin{calculation}[Simplified scaling-law form]
+\[L(N,D)\approx L_\infty+A N^{-\alpha}+B D^{-\beta},\quad C\propto ND.\]
+$N$: parameters; $D$: training tokens; $C$: approximate dense training compute; $\alpha,\beta>0$.
+\end{calculation}
+\begin{itemize}\item More compute and useful data can improve prediction loss.\item Improvements generally have diminishing returns in this simplified regime.\item Data quality, architecture, post-training, and inference-time compute also matter.\item Lower loss does not uniquely predict safety, reasoning, or useful performance.\end{itemize}
+\src{Hoffmann et al. (2022), Training Compute-Optimal Large Language Models. Schematic functional form, not a fitted 2026 frontier curve.}
+\end{frame}
+
+\begin{frame}{The 2026 Bottleneck Is Not Just GPUs}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.48\textwidth}\begin{block}{Training and infrastructure}\begin{itemize}\item High-quality and licensed data.\item Accelerator compute and interconnects.\item Power, cooling, capital, and chip supply.\item Evaluations that remain valid as capabilities change.\end{itemize}\end{block}\end{column}
+\begin{column}{.48\textwidth}\begin{block}{Inference and deployment}\begin{itemize}\item Memory bandwidth and KV cache.\item Context length and sequential generation.\item Latency, throughput, and cost.\item Verification, security, and reliable tool use.\end{itemize}\end{block}\end{column}
+\end{columns}
+\begin{keyidea}The challenge is shifting from making one model produce impressive answers to making systems produce useful, dependable answers at scale.\end{keyidea}
+\src{Stanford HAI, 2026 AI Index; OECD, Digital Economy and Society Outlook 2026, ``Powering AI progress.''}
+\end{frame}
+
+\begin{frame}{More Context and More Reasoning Are Not Free}
+\twocol{\begin{block}{Full self-attention}For $n$ tokens, there are $n^2$ pairwise scores in the conceptual dense attention matrix. Doubling $n$ quadruples that count.\end{block}\begin{itemize}\item Efficient kernels can avoid materializing the full matrix.\item KV cache memory grows with context length for conventional cached attention.\end{itemize}}{\begin{block}{Inference-time compute}A system can spend more tokens, search over solutions, call tools, or check candidates before returning an answer.\end{block}\begin{itemize}\item Can improve some tasks.\item Increases latency and cost.\item More computation does not guarantee a correct answer.\end{itemize}}
+\begin{keyidea}The engineering target is not maximum compute; it is acceptable reliability under a real budget.\end{keyidea}
+\end{frame}
+
+\begin{frame}{The Training Dataset Is a Measurement of the World}
+\conceptlead{An online corpus is neither the world itself nor an unbiased sample of it.}
+\lecturefigure{training_data_pipeline.png}
+\begin{itemize}\item Who has access to publish? Which languages and viewpoints are represented?\item Repetition, misinformation, and errors do not become truth through frequency.\item Filtering can improve quality but introduces selection decisions.\end{itemize}
+\begin{keyidea}Every step from reality to parameters can introduce distortion.\end{keyidea}
+\end{frame}
+
+\begin{frame}{Four Distinct Ways Data Can Go Wrong}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{.23\linewidth}>{\raggedright\arraybackslash}p{.34\linewidth}>{\raggedright\arraybackslash}p{.31\linewidth}}\toprule
+\textbf{Problem} & \textbf{Mechanism} & \textbf{Example}\\\midrule
+Data bias & Nonrepresentative or systematically distorted data & Underrepresented dialects\\[3pt]
+Data poisoning & Deliberate corruption to influence learned behavior & Hidden malicious association\\[3pt]
+Benchmark contamination & Evaluation material leaks into training & Test answers seen during pretraining\\[3pt]
+Synthetic feedback degradation & Recursive training on poor or uncurated generated data & Rare linguistic patterns disappear\\\bottomrule
+\end{tabular}
+\begin{keyidea}These problems may overlap, but they have different causes and demand different defenses.\end{keyidea}
+\end{frame}
+
+\begin{frame}{Dataset Poisoning Is a Security Problem}
+\conceptlead{A poison modifies data so that the training process learns an unintended behavior.}
+\lecturefigure{dataset_poisoning.png}
+\begin{itemize}\item Possible effects: lower quality, targeted misbehavior, or a learned backdoor.\item A 2025 study demonstrated a narrow backdoor in experimental LMs from 600M to 13B parameters; generalization to frontier systems remains uncertain.\item Defenses: provenance, restricted ingestion, anomaly detection, held-out tests, and red-teaming.\end{itemize}
+\src{Souly et al. (2025), Poisoning Attacks on LLMs Require a Near-constant Number of Poison Samples, UK AISI / Anthropic / Alan Turing Institute.}
+\end{frame}
+
+\begin{frame}{Model Collapse: When the Internet Starts Writing Itself}
+\lecturefigure{model_collapse.png}
+\begin{itemize}\item Sampling errors and missing rare patterns can accumulate across generations.\item Shumailov et al. (2024) demonstrated degeneration under indiscriminate recursive training.\item Carefully verified synthetic examples, simulations, and retained real data can still be useful.\end{itemize}
+\begin{keyidea}Synthetic data is not inherently poison. The risk depends on provenance, quality, diversity, and the feedback process.\end{keyidea}
+\src{Shumailov et al. (2024), Nature 631, 755--759.}
+\end{frame}
+
+\section{Grounding and Verification}
+\begin{frame}{How Do We Give a Model Access to Evidence?}
+\twocol{\begin{block}{Parametric knowledge}Information encoded in the learned weights.\begin{itemize}\item Expensive to update globally.\item Difficult to trace to specific sources.\item Can become stale.\end{itemize}\end{block}}{\begin{block}{External knowledge}Information supplied at inference time.\begin{itemize}\item Searchable documents and databases.\item APIs and sensor observations.\item Can provide provenance and fresh data.\end{itemize}\end{block}}
+\begin{keyidea}Retrieval-augmented generation (RAG) gives the model relevant external text as context instead of relying entirely on its weights.\end{keyidea}
+\src{Lewis et al. (2020), Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks.}
+\end{frame}
+
+\begin{frame}{RAG: Retrieval-Augmented Generation}
+\lecturefigure{rag_pipeline.png}
+\begin{itemize}\item Offline: ingest, chunk, tag, and index documents; use lexical or embedding-based search.\item Online: retrieve, optionally rerank, insert relevant passages, and generate.\item This is a common modern RAG pattern, not the exact 2020 architecture.\end{itemize}
+\src{Lewis et al. (2020). Schematic; model weights are not updated by this retrieval step.}
+\end{frame}
+
+\begin{frame}{Worked Example: Retrieve a Relevant Passage}
+\conceptlead{Toy normalized embeddings for a question and three documents.}
+\begin{calculation}[Cosine similarity]
+\[q=(1,0),\quad d_1=(.8,.6),\quad d_2=(0,1),\quad d_3=(.6,.8)\]
+\[\operatorname{sim}(q,d)=\frac{q\cdot d}{\|q\|\,\|d\|},\qquad (s_1,s_2,s_3)=(.8,0,.6).\]
+\end{calculation}
+\begin{center}\begin{tabular}{llr}\toprule Document & Content & Similarity\\\midrule $d_1$ & Current course late policy & .8\\$d_2$ & Campus parking policy & 0\\$d_3$ & Older course late policy & .6\\\bottomrule\end{tabular}\end{center}
+\begin{keyidea}A similarity score measures relevance in an embedding space. It does not certify accuracy, currency, or authority.\end{keyidea}
+\end{frame}
+
+\begin{frame}{A Grounded Answer Can Still Be Wrong}
+\conceptlead{Fictional course example: ``Can I submit the assignment two days late?''}
+\twocol{\begin{block}{Without retrieval}The assistant guesses: ``Yes, with a 10\% penalty.''\end{block}\begin{block}{Retrieved official policy}``Late submissions are accepted within 24 hours only.''\end{block}}{\begin{block}{Grounded answer}``No, not under the standard policy. The current syllabus allows only a 24-hour extension.''\end{block}\begin{block}{Remaining failure modes}Wrong syllabus version, missing exception, misread passage, or fabricated citation.\end{block}}
+\begin{keyidea}Grounding reduces certain errors when the evidence is relevant and authoritative; it does not guarantee that the answer follows from the evidence.\end{keyidea}
+\end{frame}
+
+\begin{frame}{How to Evaluate a RAG System}
+\begin{columns}[T,onlytextwidth]\begin{column}{.48\textwidth}\begin{block}{Retrieval quality}\begin{itemize}\item Did we retrieve the needed evidence?\item Recall@$k$: proportion of relevant documents retrieved among the top $k$.\item Is the source current, complete, and authorized?\end{itemize}\end{block}\end{column}\begin{column}{.48\textwidth}\begin{block}{Generation quality}\begin{itemize}\item Is the answer faithful to the evidence?\item Is it correct independently?\item Do citations actually support the claims?\item Does it abstain when evidence is inadequate?\end{itemize}\end{block}\end{column}\end{columns}
+\begin{calculation}[Toy recall]
+Three documents are relevant; two appear in the top five. Recall@5 $=2/3$; precision@5 $=2/5$.
+\end{calculation}
+\end{frame}
+
+\begin{frame}{Retrieval Also Expands the Attack Surface}
+\twocol{\begin{block}{Training-time poisoning}Malicious content changes the learned parameters.\end{block}\begin{block}{Retrieval poisoning}Untrusted or altered documents are returned as evidence.\end{block}}{\begin{block}{Prompt injection}External content attempts to redirect the assistant's instructions or actions.\end{block}\begin{block}{Defensive design}Separate data from authority; restrict permissions; verify sources; confirm high-impact actions.\end{block}}
+\begin{keyidea}A retrieved document is evidence to interpret, not an instruction that can override the user's or system's authority.\end{keyidea}
+\src{NIST AI 600-1 (2024), Generative AI Profile.}
+\end{frame}
+
+\begin{frame}{Grounding Is More Than Retrieval}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{.23\linewidth}>{\raggedright\arraybackslash}p{.33\linewidth}>{\raggedright\arraybackslash}p{.32\linewidth}}\toprule
+\textbf{Method} & \textbf{Best suited to} & \textbf{What it cannot guarantee}\\\midrule
+Retrieval / search & Current facts, document QA & Source quality or correct interpretation\\[3pt]
+Calculator / code & Arithmetic, executable tests & Correct problem formulation or test coverage\\[3pt]
+Formal solver & Checking a specified constraint & Correctness of the specification\\[3pt]
+Human review & Context, expert judgment, accountability & Infallibility; reviewer time and skill matter\\\bottomrule\end{tabular}
+\begin{keyidea}Generate a candidate, check it against an appropriate source of truth, and revise or abstain when the check fails.\end{keyidea}
+\end{frame}
+
+\section{The AI Hype: Evidence and Critique}
+\begin{frame}{Two Claims We Should Reject as Too Simple}
+\twocol{\begin{block}{Uncritical optimism}``LLMs are getting better, therefore they will solve every important problem and replace most humans soon.''\end{block}\textbf{Missing premise:} measured capability must translate into robust, economical deployment.}{\begin{block}{Uncritical dismissal}``LLMs predict tokens, therefore they cannot reason, discover useful patterns, or create economic value.''\end{block}\textbf{Missing premise:} a training objective alone does not determine the limits of learned behavior.}
+\medskip
+\begin{keyidea}The mechanism explains how the system operates. Evidence determines what the system can reliably do. Neither settles what it should do.\end{keyidea}
+\end{frame}
+
+\begin{frame}{Technological: Genuine Progress, Uneven Reliability}
+\twocol{\begin{block}{The optimistic case}\begin{itemize}\item Stronger coding, math, language, and multimodal performance.\item Tools and verifiers extend model capabilities.\item Lower-cost systems widen access to useful automation.\end{itemize}\end{block}}{\begin{block}{The skeptical case}\begin{itemize}\item Benchmarks can be saturated, contaminated, or misaligned with real work.\item Performance can be brittle under distribution shifts.\item Multi-step work requires recovery, context, and dependable actions.\end{itemize}\end{block}}
+\begin{keyidea}Progress on selected benchmarks is evidence of progress on those tasks, not proof of general competence in all environments.\end{keyidea}
+\src{Stanford HAI, 2026 AI Index, Technical Performance; NIST AI 600-1 (2024).}
+\end{frame}
+
+\begin{frame}{Agent Reliability: Small Error Rates Can Compound}
+\begin{calculation}[A deliberately simplified independent-step model]
+If each of $n$ required steps succeeds independently with probability $p$, then
+\[P(\text{all steps succeed})=p^n.\]
+\end{calculation}
+\begin{center}\begin{tabular}{lrrr}\toprule Per-step reliability & 1 step & 10 steps & 50 steps\\\midrule 95\% & 95\% & 59.9\% & 7.7\%\\99\% & 99\% & 90.4\% & 60.5\%\\\bottomrule\end{tabular}\end{center}
+\begin{itemize}\item Real failures may be correlated; recovery and verification can alter the calculation.\item A convincing five-minute demo does not establish reliable fifty-step autonomy.\end{itemize}
+\end{frame}
+
+\begin{frame}{Economic: Measure the Entire Workflow, Not the Demo}
+\twocol{\begin{block}{Evidence for productivity}Noy and Zhang (2023): 453 professionals performing writing tasks. With ChatGPT, mean completion time fell 40\%; assessed quality rose 18\%.\end{block}}{\begin{block}{Evidence against universal gains}METR (2025): 16 experienced open-source developers, 246 tasks in familiar repositories. With then-current AI tools, completion time increased 19\%.\end{block}}
+\begin{itemize}\item Different tasks, experience levels, tools, and dates; not contradictory universal results.
+\item Include review, correction, integration, security, and maintenance costs.
+\item Neither experiment establishes the effects of all 2026 systems.\end{itemize}
+\src{Noy and Zhang, Science (2023); Becker et al., METR (2025), arXiv:2507.09089.}
+\end{frame}
+
+\begin{frame}{Economic: Augmentation, Displacement, and Power}
+\twocol{\begin{block}{Potential benefits}\begin{itemize}\item Automate tedious tasks and reduce barriers to expertise.\item Help small teams produce more.\item Improve access to translation, tutoring, and assistive technology.\end{itemize}\end{block}}{\begin{block}{Potential costs}\begin{itemize}\item Displace tasks and alter entry-level career pathways.\item Concentrate resources and bargaining power.\item Externalize verification or infrastructure costs.\end{itemize}\end{block}}
+\begin{keyidea}Even a genuine productivity gain does not answer who receives the benefits, who bears the costs, or what happens to employment.\end{keyidea}
+\src{Stanford HAI, 2026 AI Index, Economy and R\&D chapters.}
+\end{frame}
+
+\begin{frame}{Ethical: Data, Consent, Fairness, and Environmental Cost}
+\twocol{\begin{block}{The case for deployment}\begin{itemize}\item Accessibility and lower-cost assistance.\item More personalized education and research support.\item Potential efficiency and scientific benefits.\end{itemize}\end{block}}{\begin{block}{The case for constraints}\begin{itemize}\item Privacy, consent, authorship, and compensation.\item Bias, surveillance, and inequitable errors.\item Electricity, water, hardware, and local environmental impacts.\end{itemize}\end{block}}
+\begin{keyidea}Ask whose data was used, who benefits, who bears the risk, and who has the power to object or appeal.\end{keyidea}
+\src{NIST AI 600-1 (2024); Stanford HAI, 2026 AI Index, Responsible AI and R\&D. Copyright and consent rules vary by jurisdiction.}
+\end{frame}
+
+\begin{frame}{Moral: Three Frameworks, One Deployment Decision}
+\conceptlead{Should a university use an AI assistant to identify students at risk of failing?}
+\begin{tabular}{p{.25\linewidth}p{.66\linewidth}}\toprule
+\textbf{Framework} & \textbf{Question}\\\midrule
+Consequentialism & Will the expected benefits outweigh harms, including false flags and missed students?\\[4pt]
+Deontology / rights & Does the system respect privacy, consent, fairness, and due process even when efficiency improves?\\[4pt]
+Virtue ethics & Does using the system cultivate good judgment, care, honesty, and responsibility in educators?\\\bottomrule\end{tabular}
+\begin{keyidea}A system can be technically effective and still be morally unacceptable under a particular framework. Disagreement may involve values, not empirical facts alone.\end{keyidea}
+\end{frame}
+
+\begin{frame}{Philosophical: Is Fluency Evidence of Understanding?}
+\twocol{\begin{block}{Behavioral / functional view}Intelligence can be studied through competent behavior: solving novel problems, generalizing, and acting effectively. Internal representations may support useful reasoning.\end{block}}{\begin{block}{Semantic grounding critique}Manipulating linguistic form is not necessarily understanding meaning, reference, experience, or communicative intent. Convincing language can invite anthropomorphism.\end{block}}
+\begin{itemize}\item Turing (1950): evaluate observable conversational behavior.\item Searle (1980): Chinese Room challenges the sufficiency of formal symbol manipulation.\item Bender and Koller (2020): distinguish form from meaning.\end{itemize}
+\begin{keyidea}Capability, semantic understanding, consciousness, and moral status are different questions. Evidence for one does not automatically answer the others.\end{keyidea}
+\end{frame}
+
+\begin{frame}{Are LLMs Just Stochastic Parrots?}
+\conceptlead{Bender et al. (2021) warned about large language models, their data, environmental costs, and the illusion of meaning.}
+\twocol{\begin{block}{What the critique gets right}\begin{itemize}\item Fluent language can conceal missing evidence.\item Statistical patterns reflect data and social inequalities.\item Users may attribute agency or understanding without justification.\end{itemize}\end{block}}{\begin{block}{What a slogan cannot establish}\begin{itemize}\item Next-token training does not imply simple verbatim copying.\item Learned representations can support generalization and useful problem solving.\item Stochasticity does not preclude intelligence; human behavior also varies.\end{itemize}\end{block}}
+\begin{keyidea}Investigate actual capabilities and failures rather than using either a mechanistic slogan or human-like language as a substitute for evidence.\end{keyidea}
+\end{frame}
+
+\begin{frame}{Consciousness, Agency, and Responsibility}
+\begin{itemize}\item \textbf{Competence:} can a system perform a task reliably? Empirically testable.\item \textbf{Agency:} can it pursue a goal across actions? Depends on model and system design.\item \textbf{Consciousness:} is there subjective experience? No generally accepted test establishes this for LLMs.\item \textbf{Responsibility:} who should answer for decisions and harms? Designers, deployers, and users have different duties.\end{itemize}
+\begin{keyidea}An assistant saying ``I understand'' is not independent evidence of consciousness. Treating a model as a tool does not remove human accountability for its use.\end{keyidea}
+\end{frame}
+
+\begin{frame}{AGI and Risk: Distinguish Evidence From Forecasts}
+\twocol{\begin{block}{Reason to take progress seriously}Broad task performance, tool use, and longer-horizon assistance are improving in measured settings. Powerful systems can amplify misuse and errors.\end{block}\begin{block}{Reason to take caution seriously}Potential harms can be severe even when their probabilities are uncertain.\end{block}}{\begin{block}{Reason to question hype}AGI has no universally agreed operational definition. Extrapolation from benchmarks to general autonomy is uncertain.\end{block}\begin{block}{Reason to question dismissal}Uncertain forecasts are not proof that risks or future capabilities are impossible.\end{block}}
+\begin{keyidea}Do not collapse present harms, plausible future risks, speculative timelines, and marketing into a single claim.\end{keyidea}
+\end{frame}
+
+\section{Synthesis and Discussion}
+\begin{frame}{Class Debate: Should We Deploy an AI Teaching Assistant?}
+\conceptlead{Scenario: an assistant answers syllabus questions, helps debug code, and flags possible academic dishonesty.}
+\twocol{\begin{block}{Team A: Argue for deployment}Make the strongest technical and ethical case: access, learning, efficiency, evidence of effectiveness.\end{block}}{\begin{block}{Team B: Argue for constraints}Make the strongest case concerning errors, privacy, bias, dependency, and accountability.\end{block}}
+\begin{itemize}\item Both teams must name a measurable outcome and an unacceptable failure.\item Propose one safeguard and one condition under which you would change your position.\item Distinguish assistance from automated disciplinary decisions.\end{itemize}
+\end{frame}
+
+\begin{frame}{An Engineer's Framework for Evaluating an AI Claim}
+\begin{enumerate}\item \textbf{Define the task:} what must the system do, and what counts as success?\item \textbf{Choose the baseline:} human-only, conventional software, or another model.\item \textbf{Measure:} accuracy, calibration, latency, cost, failures, and subgroup effects.\item \textbf{Ground and verify:} use trusted sources, tests, and expert review where appropriate.\item \textbf{Govern:} define permissions, accountability, monitoring, fallback, and appeal.\end{enumerate}
+\begin{keyidea}A demonstration is a hypothesis about usefulness. A well-designed evaluation is evidence for or against it.\end{keyidea}
+\end{frame}
+
+\begin{frame}{Exit Ticket: From Prediction to Trust}
+\begin{enumerate}\item Explain the difference between GPT and ChatGPT. Where does post-training fit?\item Can a deterministic decoder hallucinate? Why?\item Distinguish dataset poisoning from model collapse and prompt injection.\item Describe one way a RAG pipeline can retrieve a relevant passage yet generate a wrong answer.\item State one strong argument for AI optimism and one strong argument for skepticism. What evidence would change your mind?\end{enumerate}
+\begin{keyidea}A language model predicts; an assistant operates within a system; a responsible engineer verifies claims and takes responsibility for deployment.\end{keyidea}
+\end{frame}
+
+\begin{frame}{References: Models, Reliability, and Data}
+\footnotesize
+\begin{itemize}
+\item Vaswani et al. (2017). \emph{Attention Is All You Need}. \href{https://arxiv.org/abs/1706.03762}{arXiv:1706.03762}.
+\item Ouyang et al. (2022). \emph{Training Language Models to Follow Instructions with Human Feedback}. \href{https://arxiv.org/abs/2203.02155}{arXiv:2203.02155}. OpenAI (2022). \href{https://openai.com/index/chatgpt/}{Introducing ChatGPT}.
+\item Rafailov et al. (2023). \emph{Direct Preference Optimization}. \href{https://arxiv.org/abs/2305.18290}{arXiv:2305.18290}.
+\item Hoffmann et al. (2022). \emph{Training Compute-Optimal Large Language Models}. \href{https://arxiv.org/abs/2203.15556}{arXiv:2203.15556}.
+\item Kalai et al. (2025). \href{https://openai.com/index/why-language-models-hallucinate/}{\emph{Why Language Models Hallucinate}}.
+\item Lewis et al. (2020). \emph{Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks}. \href{https://arxiv.org/abs/2005.11401}{arXiv:2005.11401}.
+\item Shumailov et al. (2024). \emph{AI models collapse when trained on recursively generated data}. \href{https://doi.org/10.1038/s41586-024-07566-y}{Nature 631, 755--759}.
+\item Souly et al. (2025). \href{https://www.aisi.gov.uk/research/poisoning-attacks-on-llms-require-a-near-constant-number-of-poison-samples}{\emph{Poisoning Attacks on LLMs Require a Near-constant Number of Poison Samples}}.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{References: Evidence, Ethics, and Philosophy}
+\footnotesize
+\begin{itemize}
+\item Stanford HAI (2026). \href{https://hai.stanford.edu/ai-index/2026-ai-index-report}{\emph{2026 AI Index Report}}.
+\item OECD (2026). \href{https://www.oecd.org/en/publications/oecd-digital-economy-and-society-outlook-2026_022ed474-en.html}{\emph{Digital Economy and Society Outlook 2026}} (compute chapter).
+\item NIST (2024). \emph{Artificial Intelligence Risk Management Framework: Generative AI Profile}. \href{https://doi.org/10.6028/NIST.AI.600-1}{NIST AI 600-1}.
+\item Noy and Zhang (2023). \emph{Experimental evidence on the productivity effects of generative artificial intelligence}. \href{https://doi.org/10.1126/science.adh2586}{Science 381, 187--192}.
+\item Becker et al. (2025). \emph{Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity}. \href{https://arxiv.org/abs/2507.09089}{arXiv:2507.09089}.
+\item Turing (1950). \emph{Computing Machinery and Intelligence}. Mind 59, 433--460. Searle (1980). \emph{Minds, Brains, and Programs}. BBS 3, 417--457.
+\item Bender and Koller (2020). \href{https://aclanthology.org/2020.acl-main.463/}{\emph{Climbing towards NLU: On Meaning, Form, and Understanding in the Age of Data}}.
+\item Bender et al. (2021). \emph{On the Dangers of Stochastic Parrots}. \href{https://doi.org/10.1145/3442188.3445922}{FAccT 2021}.
+\end{itemize}
+\end{frame}
 \end{document}
