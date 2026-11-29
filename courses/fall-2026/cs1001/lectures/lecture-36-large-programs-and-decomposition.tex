@@ -1,54 +1,478 @@
-\documentclass[aspectratio=169]{beamer}
+\documentclass[aspectratio=169,10pt]{beamer}
 \input{../../common/preamble.tex}
-
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{fancyvrb}
+\usepackage{tabularx}
+\graphicspath{{../assets/lecture-36/}}
+\setbeamersize{text margin left=0.42in,text margin right=0.42in}
+\newcommand{\lectureimage}[2][1.81in]{\includegraphics[width=0.93\linewidth,height=#1,keepaspectratio]{#2}}
 \coursenumber{CS 1001}
 \coursetitle{Introduction to Computing}
 \lecturenumber{36}
 \lecturetitle{Large Programs and Decomposition}
 \lecturedate{November 30, 2026}
 \courseunit{14. Large Programs and Computing Applications}
-
 \begin{document}
-
 \makedecktitle
 
-\begin{frame}{Today}
-  \begin{itemize}
-    \item Course unit: \CourseUnit
-    \item Big idea: Large Programs and Decomposition
-    \item Placeholder for announcements and context.
-  \end{itemize}
-\end{frame}
+% Content adapted from Lecture 25: Top Down Design (Winter 2025), supplied PDF.
+% Score parsing example continued from the supplied Lecture 35 source.
+\begin{frame}[fragile]{Today: from writing code to designing programs}
+\begin{itemize}
+\item Explain why complexity grows as programs grow.
+\item Use abstraction, decomposition, modularization, and stepwise refinement.
+\item Design a program from the top down; implement and test it incrementally.
+\item Compare top-down, bottom-up, and iterative development.
+\end{itemize}
 
-\begin{frame}{Learning Goals}
-  \begin{itemize}
-    \item Define the key vocabulary for this lecture.
-    \item Work through one representative example.
-    \item Connect today's idea to the previous and next class meetings.
-  \end{itemize}
+\vspace{0.06in}\begin{keyidea}\small A large program is a collection of smaller problems with well-defined relationships.\end{keyidea}
 \end{frame}
+\begin{frame}[fragile]{When a program becomes a system}
+\begin{itemize}
+\item A script might solve one problem in a single file.
+\item A larger application combines user interaction, data, computation, persistence, and error handling.
+\item Every new feature introduces interactions with existing features.
+\item Reliability, maintainability, and scalability depend on managing these interactions.
+\end{itemize}
 
-\begin{frame}{Core Ideas}
-  \placeholdernote
-  \begin{itemize}
-    \item Main concept 1.
-    \item Main concept 2.
-    \item Main concept 3.
-  \end{itemize}
+\vspace{0.06in}\begin{keyidea}\small The challenge is not just writing more lines of code.\end{keyidea}
 \end{frame}
+\begin{frame}[fragile]{Start-up life: what a SaaS product needs}
+\begin{center}
+  \lectureimage{saas-architecture.png}
+\end{center}
+\small
+\begin{itemize}
+\item Software as a Service (SaaS): software delivered over a network, often through a browser.
+\item User interface (UI): what the user sees and interacts with.
+\item Application programming interface (API): a defined way to request services.
+\item Behind the scenes: database, authentication, billing, networking, and infrastructure.
+\end{itemize}
 
-\begin{frame}{Example or Activity}
-  \begin{block}{In class}
-    Add a short worked example, code trace, proof sketch, discussion prompt, or board activity here.
-  \end{block}
 \end{frame}
+\begin{frame}[fragile]{What happens when we do not plan?}
+\begin{itemize}
+\item Spaghetti code: responsibilities are interwoven and dependencies are difficult to follow.
+\item Scope creep: features are added without reconsidering requirements or design.
+\item Integration problems: independently written parts disagree about how to communicate.
+\item Technical debt: shortcuts make later changes more expensive.
+\end{itemize}
 
-\begin{frame}{Wrap-Up}
-  \begin{itemize}
-    \item What should students be able to do after today?
-    \item What should they practice before the next meeting?
-    \item What question should they bring to class next time?
-  \end{itemize}
+\vspace{0.06in}\begin{keyidea}\small A small change should not require understanding the entire program.\end{keyidea}
 \end{frame}
+\sectionframe{Part 1: Top-Down Design}
+\begin{frame}[fragile]{Four principles of top-down design}
+\begin{itemize}
+\item Abstraction: focus on what a component does, not how it does it.
+\item Decomposition: divide a large problem into smaller problems.
+\item Modularization: organize those responsibilities into components with interfaces.
+\item Stepwise refinement: add detail until each remaining operation is implementable.
+\end{itemize}
 
+\vspace{0.06in}\begin{keyidea}\small These are related ideas, not four mutually exclusive steps.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Abstraction: what versus how}
+\begin{block}{Python / example}
+\begin{Verbatim}[fontsize=\footnotesize]
+numbers = [4, 9, 2]
+print(max(numbers))  # 9
+# How does max find the largest value?
+# The caller does not need to know.
+\end{Verbatim}
+\end{block}
+\small
+\begin{itemize}
+\item The caller knows the operation, its inputs, and its result.
+\item The implementation hides details that the caller does not need.
+\item A useful abstraction preserves the information needed at the current level.
+\end{itemize}
+
+\vspace{0.06in}\begin{keyidea}\small You already use abstraction every time you call a function.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Abstraction is selective, not ignorance}
+\begin{center}
+  \lectureimage{abstraction-black-box.png}
+\end{center}
+\small
+\begin{itemize}
+\item Too much detail: the caller must know every loop and comparison.
+\item Useful abstraction: the caller knows what to supply and what to expect.
+\item Too little information: the caller cannot predict behavior or handle failure.
+\end{itemize}
+
+\end{frame}
+\begin{frame}[fragile]{Decomposition: divide by responsibility}
+\begin{center}
+  \lectureimage{hierarchical-decomposition.png}
+\end{center}
+\small
+\begin{itemize}
+\item A grade-report program must obtain data, compute results, and present a report.
+\item Each responsibility can be subdivided into smaller tasks.
+\item A hierarchy shows responsibilities, not necessarily the exact order of execution.
+\end{itemize}
+
+\end{frame}
+\begin{frame}[fragile]{Stepwise refinement: from goal to algorithm}
+\begin{itemize}
+\item Level 0: generate a grade report.
+\item Level 1: load scores, calculate summary, display report.
+\item Level 2: calculate summary by collecting scores, computing mean, and finding highest.
+\item Level 3: express these operations with Python functions, loops, or existing tools.
+\end{itemize}
+
+\vspace{0.06in}\begin{keyidea}\small Stop refining when an operation is clear enough to implement and test.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Modularization: organize the responsibilities}
+\begin{center}
+  \lectureimage{python-modules.png}
+\end{center}
+\small
+\begin{itemize}
+\item A module in Python can be a .py file containing related functions and classes.
+\item A module has a focused responsibility and a defined interface.
+\item Modules may depend on one another; aim for explicit and limited dependencies.
+\end{itemize}
+
+\end{frame}
+\begin{frame}[fragile]{High cohesion, low coupling}
+\begin{itemize}
+\item Cohesion: how closely related the responsibilities inside a component are.
+\item Coupling: how strongly one component depends on another.
+\item A parser should parse records, not also print reports and prompt for filenames.
+\item Passing values through parameters and returns avoids hidden shared-state dependencies.
+\end{itemize}
+
+\vspace{0.06in}\begin{keyidea}\small Aim for high cohesion and appropriately low coupling, not zero communication.\end{keyidea}
+\end{frame}
+\sectionframe{Part 2: Design a complete program}
+\begin{frame}[fragile]{Our problem: generate a student score report}
+\begin{block}{Python / sample data}
+\begin{Verbatim}[fontsize=\footnotesize]
+Ada,87
+Grace,94
+Alan,81
+\end{Verbatim}
+\end{block}
+\small
+\begin{itemize}
+\item Read a text file containing one name,score record per line.
+\item Validate scores as integers from 0 through 100.
+\item Compute the number of students, average, and highest-scoring student.
+\item Display a summary; report invalid records, empty input, or unreadable files.
+\end{itemize}
+
+\vspace{0.06in}\begin{keyidea}\small Define the required behavior before deciding how to implement it.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Design the top-level algorithm first}
+\begin{block}{Python / example}
+\begin{Verbatim}[fontsize=\footnotesize]
+def main() -> None:
+    path = input("Score file: ")
+    records = load_scores(path)
+    summary = summarize_scores(records)
+    display_report(summary)
+\end{Verbatim}
+\end{block}
+\small
+\begin{itemize}
+\item The main function expresses the overall workflow.
+\item Each helper name describes a responsibility, not implementation detail.
+\item We can design this before implementing any helper.
+\end{itemize}
+
+\vspace{0.06in}\begin{keyidea}\small This is a design sketch; error handling comes after the interfaces are clear.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Refine the loader}
+\begin{block}{Python / example}
+\begin{Verbatim}[fontsize=\footnotesize]
+def load_scores(path: str) -> list[tuple[str, int]]:
+    records = []
+    with open(path, encoding="utf-8") as f:
+        for line in f:
+            records.append(parse_score(line))
+    return records
+\end{Verbatim}
+\end{block}
+\small
+\begin{itemize}
+\item Read the file one line at a time.
+\item Convert each line using the parser from Lecture 35.
+\item Return a collection of valid records; let errors propagate.
+\end{itemize}
+
+\end{frame}
+\begin{frame}[fragile]{Define an interface before implementing it}
+\begin{block}{Python / example}
+\begin{Verbatim}[fontsize=\footnotesize]
+def parse_score(line: str) -> tuple[str, int]:
+    ...
+
+# Example: parse_score("Ada,87") -> ("Ada", 87)
+\end{Verbatim}
+\end{block}
+\small
+\begin{itemize}
+\item Input: one CSV-style line containing name and score.
+\item Output: a tuple containing a name and integer score.
+\item Failure: MalformedScoreError if the record is invalid.
+\item The caller relies on this contract, not the details of split() or int().
+\end{itemize}
+
+\vspace{0.06in}\begin{keyidea}\small A function signature is only part of its contract.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Implement the leaf operation}
+\begin{block}{Python / example}
+\begin{Verbatim}[fontsize=\scriptsize]
+class MalformedScoreError(ValueError):
+    pass
+
+def parse_score(line: str) -> tuple[str, int]:
+    parts = line.strip().split(",")
+    if len(parts) != 2:
+        raise MalformedScoreError("expected name,score")
+    name, raw = parts
+    try:
+        score = int(raw)
+    except ValueError as exc:
+        raise MalformedScoreError("bad integer") from exc
+    if not 0 <= score <= 100:
+        raise MalformedScoreError("score out of range")
+    return name, score
+\end{Verbatim}
+\end{block}
+\small
+\begin{itemize}
+\item The parser has one job: validate and convert a record.
+\item It neither reads files nor decides how to display errors.
+\end{itemize}
+
+\end{frame}
+\begin{frame}[fragile]{Refine the computation}
+\begin{block}{Python / example}
+\begin{Verbatim}[fontsize=\scriptsize]
+def summarize_scores(records: list[tuple[str, int]]) -> dict:
+    if not records:
+        raise ValueError("no scores")
+    scores = [score for name, score in records]
+    highest = max(scores)
+    top = records[scores.index(highest)][0]
+    return {"count": len(scores),
+            "average": sum(scores) / len(scores),
+            "top": top, "highest": highest}
+\end{Verbatim}
+\end{block}
+\small
+\begin{itemize}
+\item The summary function does not know where records came from.
+\item The result is a dictionary with a documented set of keys.
+\item Empty records violate the requirement for a meaningful average.
+\item If scores tie, the first highest-scoring student is reported.
+\end{itemize}
+
+\end{frame}
+\begin{frame}[fragile]{Refine the presentation layer}
+\begin{block}{Python / example}
+\begin{Verbatim}[fontsize=\scriptsize]
+def display_report(summary: dict) -> None:
+    print(f"Students: {summary['count']}")
+    print(f"Average: {summary['average']:.2f}")
+    print(f"Top: {summary['top']} ({summary['highest']})")
+
+# Students: 3
+# Average: 87.33
+# Top: Grace (94)
+\end{Verbatim}
+\end{block}
+\small
+\begin{itemize}
+\item Formatting is separate from computation.
+\item The same summary could later be presented in a GUI or a web page.
+\end{itemize}
+
+\end{frame}
+\begin{frame}[fragile]{Integrate at the program boundary}
+\begin{block}{Python / example}
+\begin{Verbatim}[fontsize=\scriptsize]
+def main() -> None:
+    path = input("Score file: ")
+    try:
+        records = load_scores(path)
+        summary = summarize_scores(records)
+    except (OSError, ValueError) as exc:
+        print("Cannot generate report:", exc)
+        return
+    display_report(summary)
+
+if __name__ == "__main__":
+    main()
+\end{Verbatim}
+\end{block}
+\small
+\begin{itemize}
+\item The entry point coordinates modules and handles anticipated failures.
+\item Helpers do not need to catch exceptions they cannot resolve.
+\end{itemize}
+
+\end{frame}
+\begin{frame}[fragile]{From functions to Python modules}
+\begin{block}{Python / example}
+\begin{Verbatim}[fontsize=\footnotesize]
+from scores_io import load_scores
+from statistics_tools import summarize_scores
+from report import display_report
+\end{Verbatim}
+\end{block}
+\small
+\begin{itemize}
+\item scores\_io.py: MalformedScoreError, parse\_score(), load\_scores().
+\item statistics\_tools.py: summarize\_scores().
+\item report.py: display\_report().
+\item main.py: imports the public functions and coordinates the workflow.
+\end{itemize}
+
+\vspace{0.06in}\begin{keyidea}\small Modules are boundaries for responsibilities, not a requirement to put every function in its own file.\end{keyidea}
+\end{frame}
+\sectionframe{Part 3: Build, test, and improve}
+\begin{frame}[fragile]{Top-down design does not require top-down implementation}
+\begin{center}
+  \lectureimage{top-down-bottom-up.png}
+\end{center}
+\small
+\begin{itemize}
+\item We designed the overall behavior before the details.
+\item We can implement the smallest operations first and integrate upward.
+\item Or we can use temporary stubs to exercise the top-level workflow early.
+\end{itemize}
+
+\end{frame}
+\begin{frame}[fragile]{Use a stub to test a higher-level idea}
+\begin{block}{Python / example}
+\begin{Verbatim}[fontsize=\footnotesize]
+def load_scores(path: str) -> list[tuple[str, int]]:
+    # Temporary stub: intentionally ignores path.
+    return [("Ada", 87), ("Grace", 94), ("Alan", 81)]
+\end{Verbatim}
+\end{block}
+\small
+\begin{itemize}
+\item A stub is a temporary substitute with a predictable result.
+\item This lets us exercise the reporting workflow without opening a real file.
+\item It is not a finished implementation or a complete integration test.
+\end{itemize}
+
+\vspace{0.06in}\begin{keyidea}\small Replace the stub with the real loader before release.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Unit tests isolate a responsibility}
+\begin{block}{Python / example}
+\begin{Verbatim}[fontsize=\scriptsize]
+import unittest
+
+class ScoreTests(unittest.TestCase):
+    def test_summary(self):
+        result = summarize_scores([("Ada", 80), ("Grace", 100)])
+        self.assertEqual(result["average"], 90)
+        self.assertEqual(result["top"], "Grace")
+
+    def test_empty(self):
+        with self.assertRaises(ValueError):
+            summarize_scores([])
+\end{Verbatim}
+\end{block}
+\small
+\begin{itemize}
+\item Test the parser without opening a file.
+\item Test the summary without reading or printing anything.
+\item Integration tests then verify that components agree about data and errors.
+\end{itemize}
+
+\end{frame}
+\begin{frame}[fragile]{Change one requirement: report the median}
+\begin{itemize}
+\item The loader and parser still return the same records.
+\item Update the summary contract to include the median.
+\item Update the display function and tests to use the new value.
+\item The entry point can keep the same overall workflow.
+\end{itemize}
+
+\vspace{0.06in}\begin{keyidea}\small Good boundaries limit the spread of changes; they do not eliminate every dependency.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Advantages and limitations of top-down design}
+\begin{itemize}
+\item Advantages: clearer structure, early discussion of design flaws, parallel work, and easier isolated testing.
+\item Limitations: up-front planning costs, overlooked implementation constraints, and incorrect early assumptions.
+\item Rigid plans can make changes expensive; excessive abstraction can add unnecessary complexity.
+\item Integration remains necessary even when every module passes its own tests.
+\end{itemize}
+
+\vspace{0.06in}\begin{keyidea}\small A design is a hypothesis about how to solve a problem. Test it against reality.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Bottom-up design: start with the building blocks}
+\begin{center}
+  \lectureimage{top-down-bottom-up.png}
+\end{center}
+\small
+\begin{itemize}
+\item Top-down: start with system behavior and refine it into components.
+\item Bottom-up: start with useful components and combine them into larger behavior.
+\item Top-down emphasizes the overall architecture; bottom-up emphasizes reusable working pieces.
+\item Neither direction alone guarantees that the system satisfies its requirements.
+\end{itemize}
+
+\end{frame}
+\begin{frame}[fragile]{Agile: planning and iteration are compatible}
+\begin{center}
+  \lectureimage{agile-iteration.png}
+\end{center}
+\small
+\begin{itemize}
+\item Start with an overall goal and a small useful increment.
+\item Implement a working slice, test it, and gather feedback.
+\item Refine requirements and interfaces as you learn.
+\item Repeat; keep the architecture useful rather than treating it as permanent.
+\end{itemize}
+
+\end{frame}
+\begin{frame}[fragile]{In the workplace: corporate versus start-up}
+\begin{itemize}
+\item A larger organization may have existing modules, interfaces, specialized teams, and review procedures.
+\item A start-up may have fewer people, rapidly changing requirements, and broader responsibilities.
+\item Both environments need understandable interfaces, testing, and communication.
+\item Team size and culture vary; neither environment guarantees better mentoring or faster delivery.
+\end{itemize}
+
+\end{frame}
+\begin{frame}[fragile]{Spotlight: David Parnas and information hiding}
+\begin{itemize}
+\item The earlier lecture highlights Parnas for modular software design.
+\item A useful design question: which decisions are likely to change?
+\item Hide changeable implementation decisions behind stable interfaces where practical.
+\item Example: change the score file format without forcing the reporting code to parse that format.
+\end{itemize}
+
+\vspace{0.06in}\begin{keyidea}\small Decompose by responsibilities and hidden decisions, not simply by the sequence of operations.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Your turn: design a personal expense tracker}
+\begin{itemize}
+\item Requirements: load expenses, validate amounts, calculate totals by category, and display a report.
+\item Identify three or four major responsibilities.
+\item Refine one responsibility into smaller operations.
+\item Write signatures for two functions and describe one possible failure.
+\end{itemize}
+
+\vspace{0.06in}\begin{activity}\small Pair up: if storage changes from text to JSON, which component should change?\end{activity}
+\end{frame}
+\begin{frame}[fragile]{Takeaways / exit ticket}
+\begin{itemize}
+\item Top-down design starts with the whole problem and progressively refines it.
+\item Abstraction hides irrelevant implementation details; decomposition divides responsibilities.
+\item Modularization organizes components around clear interfaces.
+\item Top-down planning and bottom-up implementation can work together.
+\item Test components independently and then verify their integration.
+\end{itemize}
+
+\vspace{0.06in}\begin{keyidea}\small Exit ticket: name one change the score loader can hide from the reporting module.\end{keyidea}
+\end{frame}
 \end{document}
