@@ -1,54 +1,816 @@
-\documentclass[aspectratio=169]{beamer}
+\documentclass[aspectratio=169,10pt]{beamer}
 \input{../../common/preamble.tex}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\graphicspath{{../assets/lecture-37/}}
 
 \coursenumber{CS 4880}
 \coursetitle{Artificial Intelligence}
 \lecturenumber{37}
-\lecturetitle{AI Ethics, Safety, and Society -- bias, alignment, accountability, societal impact}
+\lecturetitle{The Frontiers of Artificial Intelligence}
 \lecturedate{December 2, 2026}
-\courseunit{Course sequence}
 
+\setbeamercolor{title}{fg=CalPolyGreen}
+\title{\LectureTitle}
+\subtitle{Lecture \LectureNumber: Research, Discovery, Hardware, and Security}
+\author{\CourseNumber{} --- \CourseTitle}
+\date{\LectureDate{} \\ Research snapshot: December 1, 2026}
+\newcommand{\frontiersource}[1]{\par\vfill{\tiny\color{gray}#1\par}}
 \begin{document}
-
-\makedecktitle
-
-\begin{frame}{Today}
-  \begin{itemize}
-    \item Course unit: \CourseUnit
-    \item Big idea: AI Ethics, Safety, and Society -- bias, alignment, accountability, societal impact
-    \item Placeholder for announcements and context.
-  \end{itemize}
+\begin{frame}\titlepage\end{frame}
+\begin{frame}[t]{The frontier, not another transformer lecture}
+\small
+\begin{itemize}
+\setlength{\itemsep}{0.48em}
+\item \textbf{Part I:} Where the rest of AI research is heading.
+\item \textbf{Part II:} Better models without just adding parameters.
+\item \textbf{Part III:} Mathematics, science, engineering and games.
+\item \textbf{Part IV:} New hardware, and new technical failure modes.
+\end{itemize}
+\note{50 minutes total. I: 9 min; II: 10 min; III: 19 min; IV: 10 min; introduction and conclusion: 2 min.}
 \end{frame}
 
-\begin{frame}{Learning Goals}
-  \begin{itemize}
-    \item Define the key vocabulary for this lecture.
-    \item Work through one representative example.
-    \item Connect today's idea to the previous and next class meetings.
-  \end{itemize}
+\section{I. Classical AI and alternatives}
+\begin{frame}[t]{Search and constraint satisfaction}
+\small
+\begin{itemize}
+\setlength{\itemsep}{0.48em}
+\item \textbf{Concept:} Learn better heuristics; use SAT/SMT to enforce hard constraints.
+\item \textbf{Trade-off:} Better guidance versus training and solver overhead.
+\item \textbf{Potential impact:} Scheduling, verification and combinatorial design.
+\item \textbf{Current result:} Modern SAT solvers such as Kissat handle large benchmark instances.
+\item \textbf{Bottleneck:} Worst-case exponential search remains.
+\end{itemize}
+\frontiersource{Sources: \href{https://github.com/arminbiere/kissat}{Kissat SAT solver}}
 \end{frame}
 
-\begin{frame}{Core Ideas}
-  \placeholdernote
-  \begin{itemize}
-    \item Main concept 1.
-    \item Main concept 2.
-    \item Main concept 3.
-  \end{itemize}
+\begin{frame}[t]{Fast Downward: classical planning}
+\small
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.57\textwidth}
+\begin{itemize}
+\setlength{\itemsep}{0.48em}
+\item \textbf{Concept:} Translate PDDL into finite-domain state variables, then search.
+\item \textbf{Trade-off:} Explicit models improve validity but require accurate domain rules.
+\item \textbf{Potential impact:} Use a planner as a tool for LLM agents.
+\item \textbf{Current result:} Fast Downward supports A* with LM-cut and other search configurations.
+\item \textbf{Bottleneck:} State explosion; incomplete or incorrect domain models.
+\end{itemize}
+\end{column}
+\begin{column}{0.40\textwidth}
+\centering\vspace{0.6em}
+\includegraphics[width=\linewidth,height=0.56\textheight,keepaspectratio]{planning.png}\par
+{\scriptsize\color{gray} Conceptual schematic.}
+\end{column}
+\end{columns}
+\frontiersource{Sources: \href{https://www.fast-downward.org/latest/documentation/planner-usage/}{Fast Downward documentation}}
+\note{Fast Downward is an established 2006 system, not a new 2026 invention. Discuss learned heuristics as a research direction, not a built-in feature.}
 \end{frame}
 
-\begin{frame}{Example or Activity}
-  \begin{block}{In class}
-    Add a short worked example, code trace, proof sketch, discussion prompt, or board activity here.
-  \end{block}
+\begin{frame}[t]{Local search and evolutionary optimization}
+\small
+\begin{itemize}
+\setlength{\itemsep}{0.48em}
+\item \textbf{Concept:} Generate, evaluate, mutate and retain promising candidates.
+\item \textbf{Trade-off:} Many evaluations, but no need for a differentiable objective.
+\item \textbf{Potential impact:} Discover algorithms and engineering designs.
+\item \textbf{Current result:} AlphaEvolve combines a language model with evolutionary search.
+\item \textbf{Bottleneck:} Evaluator quality and computational cost.
+\end{itemize}
+\frontiersource{Sources: \href{https://deepmind.google/discover/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/}{AlphaEvolve (2025)}}
 \end{frame}
 
-\begin{frame}{Wrap-Up}
-  \begin{itemize}
-    \item What should students be able to do after today?
-    \item What should they practice before the next meeting?
-    \item What question should they bring to class next time?
-  \end{itemize}
+\begin{frame}[t]{Logic, probability and causal models}
+\small
+\begin{itemize}
+\setlength{\itemsep}{0.48em}
+\item \textbf{Concept:} Represent explicit rules, uncertain variables and causal assumptions.
+\item \textbf{Trade-off:} More structure and auditability, but modeling effort.
+\item \textbf{Potential impact:} Diagnosis, planning under uncertainty and intervention analysis.
+\item \textbf{Current result:} DoWhy provides tools for causal identification and estimation.
+\item \textbf{Bottleneck:} Hidden confounding and incorrect assumptions.
+\end{itemize}
+\frontiersource{Sources: \href{https://www.pywhy.org/dowhy/}{DoWhy causal inference}}
+\end{frame}
+
+\begin{frame}[t]{Classical ML and tabular foundation models}
+\small
+\begin{itemize}
+\setlength{\itemsep}{0.48em}
+\item \textbf{Concept:} Learn from tables rather than sequences of words.
+\item \textbf{Trade-off:} Fast reuse versus limited task and data regimes.
+\item \textbf{Potential impact:} Practical prediction with smaller labeled datasets.
+\item \textbf{Current result:} TabPFN demonstrated strong small-tabular benchmark performance.
+\item \textbf{Bottleneck:} Distribution shift and scalability.
+\end{itemize}
+\frontiersource{Sources: \href{https://doi.org/10.1038/s41586-024-08328-6}{TabPFN, Nature (2025)}}
+\end{frame}
+
+\begin{frame}[t]{Alternatives to transformer attention}
+\small
+\begin{itemize}
+\setlength{\itemsep}{0.48em}
+\item \textbf{Concept:} State-space models maintain compact learned sequence states.
+\item \textbf{Trade-off:} Lower sequence-processing cost versus different recall behavior.
+\item \textbf{Potential impact:} Long sequences, streaming and hybrid architectures.
+\item \textbf{Current result:} Mamba demonstrates selective state-space sequence modeling.
+\item \textbf{Bottleneck:} Retrieval precision, training and hardware support.
+\end{itemize}
+\frontiersource{Sources: \href{https://arxiv.org/abs/2312.00752}{Gu and Dao, Mamba (2023)}}
+\end{frame}
+
+\begin{frame}[t]{Graphs, diffusion and physical models}
+\small
+\begin{itemize}
+\setlength{\itemsep}{0.48em}
+\item \textbf{Concept:} Learn interactions on graphs or progressively denoise samples.
+\item \textbf{Trade-off:} Domain-specific structure improves inductive bias but limits reuse.
+\item \textbf{Potential impact:} Molecules, weather, materials and simulation.
+\item \textbf{Current result:} GraphCast and GenCast demonstrate learned global weather forecasting.
+\item \textbf{Bottleneck:} Uncertainty, rare events and physical constraints.
+\end{itemize}
+\frontiersource{Sources: \href{https://doi.org/10.1126/science.adi2336}{GraphCast, Science (2023)} \textbar{} \href{https://doi.org/10.1038/s41586-024-08252-9}{GenCast, Nature (2025)}}
+\end{frame}
+
+\begin{frame}[t]{After AlphaGo: what makes a game harder?}
+\small
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.57\textwidth}
+\begin{itemize}
+\setlength{\itemsep}{0.48em}
+\item \textbf{Go / AlphaGo:} Huge branching factor, but board state is observable.
+\item \textbf{StarCraft II / AlphaStar:} Real time, hidden information, many actions.
+\item \textbf{Stratego / DeepNash:} Hidden piece identities and strategic uncertainty.
+\item \textbf{Diplomacy / CICERO:} Cooperation, negotiation and language.
+\end{itemize}
+\end{column}
+\begin{column}{0.40\textwidth}
+\centering\vspace{0.6em}
+\includegraphics[width=\linewidth,height=0.56\textheight,keepaspectratio]{game_progression.png}\par
+{\scriptsize\color{gray} Conceptual schematic.}
+\end{column}
+\end{columns}
+\frontiersource{Sources: \href{https://doi.org/10.1126/science.aar6404}{AlphaZero, Science (2018)} \textbar{} \href{https://doi.org/10.1038/s41586-019-1724-z}{AlphaStar, Nature (2019)} \textbar{} \href{https://doi.org/10.1126/science.add4679}{DeepNash, Science (2022)} \textbar{} \href{https://doi.org/10.1126/science.ade9097}{CICERO, Science (2022)}}
+\end{frame}
+
+\begin{frame}[t]{Stratego: beyond perfect-information search}
+\small
+\begin{itemize}
+\setlength{\itemsep}{0.48em}
+\item \textbf{Concept:} Maintain beliefs and choose actions despite unknown piece identities.
+\item \textbf{Trade-off:} Robust strategies versus costly training.
+\item \textbf{Potential impact:} Decision-making in partially observable multi-agent environments.
+\item \textbf{Current result:} MIT-led researchers reported beating top-ranked players (Sep. 2026).
+\item \textbf{Bottleneck:} Generalization beyond the game and its fixed rules.
+\end{itemize}
+\frontiersource{Sources: \href{https://news.mit.edu/2026/game-playing-ai-stratego-new-champ-0930}{MIT Stratego report, Sep. 30, 2026} \textbar{} \href{https://doi.org/10.1126/science.add4679}{DeepNash, Science (2022)}}
+\end{frame}
+
+\section{II. Transformers beyond scale}
+\begin{frame}[t]{Mixture of experts (MoE)}
+\small
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.57\textwidth}
+\begin{itemize}
+\setlength{\itemsep}{0.48em}
+\item \textbf{Concept:} Route tokens through a subset of specialized subnetworks.
+\item \textbf{Trade-off:} Less active computation; more total memory and routing complexity.
+\item \textbf{Potential impact:} Larger capacity without activating every weight for every token.
+\item \textbf{Current result:} DeepSeek-V3: 671B total, 37B active per token.
+\item \textbf{Bottleneck:} Expert imbalance, interconnect traffic and deployment cost.
+\end{itemize}
+\end{column}
+\begin{column}{0.40\textwidth}
+\centering\vspace{0.6em}
+\includegraphics[width=\linewidth,height=0.56\textheight,keepaspectratio]{moe.png}\par
+{\scriptsize\color{gray} Conceptual schematic.}
+\end{column}
+\end{columns}
+\frontiersource{Sources: \href{https://arxiv.org/abs/2412.19437}{DeepSeek-V3 report (2024)}}
+\end{frame}
+
+\begin{frame}[t]{More efficient attention}
+\small
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.57\textwidth}
+\begin{itemize}
+\setlength{\itemsep}{0.48em}
+\item \textbf{Concept:} Reduce attention memory traffic, sparsify or compress context.
+\item \textbf{Trade-off:} Efficiency gains versus approximation or implementation complexity.
+\item \textbf{Potential impact:} Longer context and cheaper inference.
+\item \textbf{Current result:} FlashAttention-2 optimizes exact attention; V3 uses latent attention.
+\item \textbf{Bottleneck:} Useful recall over long context and KV-cache bandwidth.
+\end{itemize}
+\end{column}
+\begin{column}{0.40\textwidth}
+\centering\vspace{0.6em}
+\includegraphics[width=\linewidth,height=0.56\textheight,keepaspectratio]{attention.png}\par
+{\scriptsize\color{gray} Conceptual schematic.}
+\end{column}
+\end{columns}
+\frontiersource{Sources: \href{https://arxiv.org/abs/2307.08691}{FlashAttention-2 (2023)} \textbar{} \href{https://arxiv.org/abs/2412.19437}{DeepSeek-V3 report (2024)}}
+\end{frame}
+
+\begin{frame}[t]{Reasoning and test-time compute}
+\small
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.57\textwidth}
+\begin{itemize}
+\setlength{\itemsep}{0.48em}
+\item \textbf{Concept:} Spend extra inference computation on difficult questions.
+\item \textbf{Trade-off:} Better answers can require more time and energy.
+\item \textbf{Potential impact:} Complex mathematics, coding and planning.
+\item \textbf{Current result:} Test-time compute studies show gains on reasoning benchmarks.
+\item \textbf{Bottleneck:} Poor search or evaluation can waste extra computation.
+\end{itemize}
+\end{column}
+\begin{column}{0.40\textwidth}
+\centering\vspace{0.6em}
+\includegraphics[width=\linewidth,height=0.56\textheight,keepaspectratio]{reasoning.png}\par
+{\scriptsize\color{gray} Conceptual schematic.}
+\end{column}
+\end{columns}
+\frontiersource{Sources: \href{https://arxiv.org/abs/2408.03314}{Scaling test-time compute (2024)} \textbar{} \href{https://arxiv.org/abs/2501.12948}{DeepSeek-R1 (2025)}}
+\end{frame}
+
+\begin{frame}[t]{Reinforcement learning with verifiable rewards}
+\small
+\begin{itemize}
+\setlength{\itemsep}{0.48em}
+\item \textbf{Concept:} Reward a model when a checker accepts its answer.
+\item \textbf{Trade-off:} Objective feedback is useful but limited to checkable tasks.
+\item \textbf{Potential impact:} Learn strategies for code, math and formal reasoning.
+\item \textbf{Current result:} DeepSeek-R1 reports reasoning gains from RL post-training.
+\item \textbf{Bottleneck:} Reward hacking and tasks without reliable verifiers.
+\end{itemize}
+\frontiersource{Sources: \href{https://arxiv.org/abs/2501.12948}{DeepSeek-R1 (2025)}}
+\end{frame}
+
+\begin{frame}[t]{Distillation and quantization}
+\small
+\begin{itemize}
+\setlength{\itemsep}{0.48em}
+\item \textbf{Concept:} Train a smaller model from a teacher; store weights at lower precision.
+\item \textbf{Trade-off:} Lower memory and cost, sometimes lower accuracy.
+\item \textbf{Potential impact:} Local models, mobile devices and affordable deployment.
+\item \textbf{Current result:} GPTQ demonstrated practical 3--4-bit weight quantization.
+\item \textbf{Bottleneck:} Capability loss, outliers and hardware compatibility.
+\end{itemize}
+\frontiersource{Sources: \href{https://arxiv.org/abs/2210.17323}{GPTQ (2022)} \textbar{} \href{https://arxiv.org/abs/2501.12948}{DeepSeek-R1 (2025)}}
+\end{frame}
+
+\begin{frame}[t]{Speculative decoding}
+\small
+\begin{itemize}
+\setlength{\itemsep}{0.48em}
+\item \textbf{Concept:} Draft multiple tokens cheaply, then verify using a stronger model.
+\item \textbf{Trade-off:} Extra draft computation versus fewer expensive decoding steps.
+\item \textbf{Potential impact:} Faster interactive generation.
+\item \textbf{Current result:} Speculative decoding can preserve the target distribution with exact acceptance.
+\item \textbf{Bottleneck:} Speedup depends on draft acceptance and execution costs.
+\end{itemize}
+\frontiersource{Sources: \href{https://arxiv.org/abs/2211.17192}{Speculative decoding (2023)}}
+\end{frame}
+
+\begin{frame}[t]{Multimodal models}
+\small
+\begin{itemize}
+\setlength{\itemsep}{0.48em}
+\item \textbf{Concept:} Learn jointly from text, images, audio and other signals.
+\item \textbf{Trade-off:} More expressive inputs versus more heterogeneous training.
+\item \textbf{Potential impact:} Visual assistants, speech interaction and robotics.
+\item \textbf{Current result:} GPT-4o demonstrates unified multimodal interaction.
+\item \textbf{Bottleneck:} Cross-modal grounding, timing and hallucinations.
+\end{itemize}
+\frontiersource{Sources: \href{https://openai.com/index/gpt-4o-system-card/}{GPT-4o system card (2024)}}
+\end{frame}
+
+\begin{frame}[t]{Memory and continual learning}
+\small
+\begin{itemize}
+\setlength{\itemsep}{0.48em}
+\item \textbf{Concept:} Retrieve stored information or adapt model parameters over time.
+\item \textbf{Trade-off:} Personalization versus stale data and interference.
+\item \textbf{Potential impact:} Long-running assistants and evolving knowledge.
+\item \textbf{Current result:} MemGPT explores managed external memory for long interactions.
+\item \textbf{Bottleneck:} Forgetting, retrieval quality and reliable updating.
+\end{itemize}
+\frontiersource{Sources: \href{https://arxiv.org/abs/2310.08560}{MemGPT (2023)}}
+\end{frame}
+
+\begin{frame}[t]{Tool use and agentic systems}
+\small
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.57\textwidth}
+\begin{itemize}
+\setlength{\itemsep}{0.48em}
+\item \textbf{Concept:} Plan, act, observe and revise using external tools.
+\item \textbf{Trade-off:} Greater autonomy versus more opportunities for failure.
+\item \textbf{Potential impact:} Software engineering, research and workflows.
+\item \textbf{Current result:} ReAct demonstrates alternating reasoning and tool actions.
+\item \textbf{Bottleneck:} Compounding errors, permissions and long-horizon reliability.
+\end{itemize}
+\end{column}
+\begin{column}{0.40\textwidth}
+\centering\vspace{0.6em}
+\includegraphics[width=\linewidth,height=0.56\textheight,keepaspectratio]{agent_loop.png}\par
+{\scriptsize\color{gray} Conceptual schematic.}
+\end{column}
+\end{columns}
+\frontiersource{Sources: \href{https://arxiv.org/abs/2210.03629}{ReAct (2022)}}
+\end{frame}
+
+\begin{frame}[t]{Mechanistic interpretability}
+\small
+\begin{itemize}
+\setlength{\itemsep}{0.48em}
+\item \textbf{Concept:} Investigate internal features and computational circuits.
+\item \textbf{Trade-off:} More insight versus difficult, incomplete explanations.
+\item \textbf{Potential impact:} Diagnosis, debugging and targeted model improvements.
+\item \textbf{Current result:} Sparse autoencoders identify interpretable activation features.
+\item \textbf{Bottleneck:} Causal attribution and scaling to entire models.
+\end{itemize}
+\frontiersource{Sources: \href{https://transformer-circuits.pub/2024/scaling-monosemanticity/index.html}{Scaling monosemanticity (2024)}}
+\end{frame}
+
+\section{III. Applications and scientific discovery}
+\begin{frame}[t]{Mathematics: from answer to proof}
+\small
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.57\textwidth}
+\begin{itemize}
+\setlength{\itemsep}{0.48em}
+\item \textbf{Problem:} A fluent mathematical explanation can be incorrect.
+\item \textbf{Approach:} Generate candidate proofs and check them with Lean.
+\item \textbf{Impact:} Explore formal proof search at unprecedented scale.
+\item \textbf{Limit:} Check the statement, axioms and scope, not just the build.
+\end{itemize}
+\end{column}
+\begin{column}{0.40\textwidth}
+\centering\vspace{0.6em}
+\includegraphics[width=\linewidth,height=0.56\textheight,keepaspectratio]{proof_search.png}\par
+{\scriptsize\color{gray} Conceptual schematic.}
+\end{column}
+\end{columns}
+\frontiersource{Sources: \href{https://arxiv.org/abs/2605.22763}{Tsoukalas et al., Science, Oct. 8, 2026 (preprint)}}
+\end{frame}
+
+\begin{frame}[t]{Established results: formal discovery}
+\small
+\begin{itemize}
+\setlength{\itemsep}{0.48em}
+\item \textbf{Competition:} 2025 IMO: Gemini Deep Think achieved gold-medal standard.
+\item \textbf{Research:} Science (Oct. 2026): 9 of 353 open Erd\H{o}s problems resolved.
+\item \textbf{Research:} 44 of 492 integer-sequence conjectures proved in the same study.
+\item \textbf{Limit:} Selected problem sets; this does not imply general theorem-solving ability.
+\end{itemize}
+\frontiersource{Sources: \href{https://deepmind.google/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/}{IMO 2025 AI gold-level result} \textbar{} \href{https://arxiv.org/abs/2605.22763}{Tsoukalas et al., Science, Oct. 8, 2026 (preprint)}}
+\end{frame}
+
+\begin{frame}[t]{How to read a mathematical headline}
+\small
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.57\textwidth}
+\begin{itemize}
+\setlength{\itemsep}{0.48em}
+\item \textbf{Claim:} A manuscript or formalization has been announced.
+\item \textbf{Machine check:} The encoded theorem follows from specified axioms.
+\item \textbf{Independent check:} A third party checks the formal statement and proof.
+\item \textbf{Acceptance:} Experts evaluate scope, assumptions and significance.
+\end{itemize}
+\end{column}
+\begin{column}{0.40\textwidth}
+\centering\vspace{0.6em}
+\includegraphics[width=\linewidth,height=0.56\textheight,keepaspectratio]{verification.png}\par
+{\scriptsize\color{gray} Conceptual schematic.}
+\end{column}
+\end{columns}
+\frontiersource{Sources: \href{https://papex.org/blog/ai-math-claims-november-2026-what-was-checked}{Verification tracker, Dec. 1, 2026}}
+\end{frame}
+
+\begin{frame}[t]{Riemann hypothesis: a major live claim}
+\small
+\begin{itemize}
+\setlength{\itemsep}{0.48em}
+\item \textbf{Question:} Do all nontrivial zeros of the Riemann zeta function have real part 1/2?
+\item \textbf{Impact:} Would tightly constrain errors in prime-number distribution.
+\item \textbf{Nov. 20, 2026:} Levent Alpöge announced a Claude-assisted Lean proof.
+\item \textbf{Status (Dec. 1):} Lean FRO and Mathlib certified statement and proof; broader expert review ongoing.
+\end{itemize}
+\frontiersource{Sources: \href{https://leanprover-community.github.io/blog/posts/riemann-hypothesis/}{Lean FRO / Mathlib statement, Nov. 21} \textbar{} \href{https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/}{Terence Tao, Nov. 20, 2026} \textbar{} \href{https://papex.org/blog/ai-math-claims-november-2026-what-was-checked}{Verification tracker, Dec. 1, 2026}}
+\note{Independent machine verification is substantial evidence. Do not describe this as merely an unchecked claim or as an awarded Millennium Prize.}
+\end{frame}
+
+\begin{frame}[t]{Navier--Stokes: another live claim}
+\small
+\begin{itemize}
+\setlength{\itemsep}{0.48em}
+\item \textbf{Question:} Can smooth 3D fluid flow develop a singularity in finite time?
+\item \textbf{Impact:} A rigorous result would resolve a fundamental PDE question.
+\item \textbf{Nov. 20, 2026:} Alpöge and Buckmaster announced an AI-assisted unforced blow-up proof.
+\item \textbf{Status (Dec. 1):} Formalization reported; certificate not released and independent review incomplete.
+\end{itemize}
+\frontiersource{Sources: \href{https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/}{Terence Tao, Nov. 20, 2026} \textbar{} \href{https://papex.org/blog/ai-math-claims-november-2026-what-was-checked}{Verification tracker, Dec. 1, 2026}}
+\end{frame}
+
+\begin{frame}[t]{P versus NP: still open}
+\small
+\begin{itemize}
+\setlength{\itemsep}{0.48em}
+\item \textbf{P:} Decision problems solvable in polynomial time.
+\item \textbf{NP:} Proposed solutions verifiable in polynomial time.
+\item \textbf{Question:} Does efficient verification imply efficient solution?
+\item \textbf{Status:} No accepted resolution; faster heuristics are not a proof.
+\end{itemize}
+\frontiersource{Sources: \href{https://www.claymath.org/millennium/p-vs-np/}{Clay Mathematics Institute, P vs NP}}
+\end{frame}
+
+\begin{frame}[t]{VP versus VNP: not P versus NP}
+\small
+\begin{itemize}
+\setlength{\itemsep}{0.48em}
+\item \textbf{Question:} Arithmetic circuit complexity; an algebraic analogue of P vs NP.
+\item \textbf{Nov. 23, 2026:} Anthropic and OpenAI posted separate separation claims.
+\item \textbf{Status (Dec. 1):} Claimant formal checks reported; independent expert review pending.
+\item \textbf{Impact:} Major algebraic complexity result if confirmed; does not settle P vs NP.
+\end{itemize}
+\frontiersource{Sources: \href{https://github.com/anthropics/formal-math/blob/vp-vnp/vp-vnp/paper.pdf}{Anthropic VP/VNP preprint} \textbar{} \href{https://github.com/openai/math/blob/main/preprints/VP-and-VNP-are-different-November-23-2026/paper.pdf}{OpenAI VP/VNP preprint} \textbar{} \href{https://papex.org/blog/ai-math-claims-november-2026-what-was-checked}{Verification tracker, Dec. 1, 2026}}
+\end{frame}
+
+\begin{frame}[t]{More November complexity headlines}
+\small
+\begin{itemize}
+\setlength{\itemsep}{0.48em}
+\item \textbf{Matrix multiplication:} Claimed exact exponent 9/4; scope includes division-free circuits.
+\item \textbf{Linear programming:} Claimed strongly polynomial algorithm for rational linear programs.
+\item \textbf{Hirsch conjecture:} Claimed superpolynomial polytope graph diameter.
+\item \textbf{Status:} Nov. 24 preprints; formal checks for selected statements, expert review pending.
+\end{itemize}
+\frontiersource{Sources: \href{https://github.com/openai/math/blob/main/history.md}{OpenAI math release history, Nov. 24} \textbar{} \href{https://papex.org/blog/ai-math-claims-november-2026-what-was-checked}{Verification tracker, Dec. 1, 2026}}
+\end{frame}
+
+\begin{frame}[t]{Algorithm discovery: AlphaEvolve}
+\small
+\begin{itemize}
+\setlength{\itemsep}{0.48em}
+\item \textbf{Concept:} Use LLM-generated code with evolutionary selection and evaluation.
+\item \textbf{Trade-off:} Many candidates cost compute; tests may miss weaknesses.
+\item \textbf{Potential impact:} Faster kernels, scheduling and mathematical constructions.
+\item \textbf{Current result:} Reported new algorithmic results and practical infrastructure optimizations.
+\item \textbf{Bottleneck:} Dependable evaluators, transfer and theoretical guarantees.
+\end{itemize}
+\frontiersource{Sources: \href{https://deepmind.google/discover/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/}{AlphaEvolve (2025)}}
+\end{frame}
+
+\begin{frame}[t]{Gene regulation and discovery}
+\small
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.57\textwidth}
+\begin{itemize}
+\setlength{\itemsep}{0.48em}
+\item \textbf{Concept:} Learn how DNA sequence relates to gene activity across cell types.
+\item \textbf{Trade-off:} Rapid screening versus incomplete biological context.
+\item \textbf{Potential impact:} Prioritize variants and disease mechanisms for experiments.
+\item \textbf{Current result:} AlphaGenome 2 announced Nov. 11, 2026: cell-type-specific predictions.
+\item \textbf{Bottleneck:} Causal validation in real tissue and diverse populations.
+\end{itemize}
+\end{column}
+\begin{column}{0.40\textwidth}
+\centering\vspace{0.6em}
+\includegraphics[width=\linewidth,height=0.56\textheight,keepaspectratio]{genome.png}\par
+{\scriptsize\color{gray} Conceptual schematic.}
+\end{column}
+\end{columns}
+\frontiersource{Sources: \href{https://deepmind.google/blog/alphagenome-2-deciphering-how-cells-read-dna-to-better-understand-disease/}{AlphaGenome 2, Nov. 11, 2026}}
+\end{frame}
+
+\begin{frame}[t]{Protein folding and molecular interactions}
+\small
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.57\textwidth}
+\begin{itemize}
+\setlength{\itemsep}{0.48em}
+\item \textbf{Concept:} Predict 3D structures and interactions from molecular inputs.
+\item \textbf{Trade-off:} Rapid structure hypotheses versus approximate biology.
+\item \textbf{Potential impact:} Drug target analysis and understanding molecular mechanisms.
+\item \textbf{Current result:} AlphaFold 3 predicts complexes involving proteins and other molecules.
+\item \textbf{Bottleneck:} Dynamics, binding affinity and experimental verification.
+\end{itemize}
+\end{column}
+\begin{column}{0.40\textwidth}
+\centering\vspace{0.6em}
+\includegraphics[width=\linewidth,height=0.56\textheight,keepaspectratio]{protein.png}\par
+{\scriptsize\color{gray} Conceptual schematic.}
+\end{column}
+\end{columns}
+\frontiersource{Sources: \href{https://doi.org/10.1038/s41586-024-07487-w}{AlphaFold 3, Nature (2024)}}
+\end{frame}
+
+\begin{frame}[t]{Inverse folding and protein design}
+\small
+\begin{itemize}
+\setlength{\itemsep}{0.48em}
+\item \textbf{Concept:} Generate a sequence or structure that satisfies a desired specification.
+\item \textbf{Trade-off:} Explore many candidates, but many may fail in experiments.
+\item \textbf{Potential impact:} New enzymes, antibodies and therapeutic proteins.
+\item \textbf{Current result:} RFdiffusion and ProteinMPNN demonstrate de novo design workflows.
+\item \textbf{Bottleneck:} Function, stability, manufacturability and experimental yield.
+\end{itemize}
+\frontiersource{Sources: \href{https://doi.org/10.1038/s41586-023-06415-8}{RFdiffusion, Nature (2023)} \textbar{} \href{https://doi.org/10.1126/science.add2187}{ProteinMPNN, Science (2022)}}
+\end{frame}
+
+\begin{frame}[t]{AI-assisted drug discovery}
+\small
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.57\textwidth}
+\begin{itemize}
+\setlength{\itemsep}{0.48em}
+\item \textbf{Concept:} Prioritize targets and design candidate molecules.
+\item \textbf{Trade-off:} Faster candidate generation versus expensive validation.
+\item \textbf{Potential impact:} Shorter discovery cycles and more targeted treatments.
+\item \textbf{Current result:} Rentosertib Phase III first patient dosed Sep. 10, 2026 (company report).
+\item \textbf{Bottleneck:} Safety, efficacy, manufacturing and trials; Phase III is not approval.
+\end{itemize}
+\end{column}
+\begin{column}{0.40\textwidth}
+\centering\vspace{0.6em}
+\includegraphics[width=\linewidth,height=0.56\textheight,keepaspectratio]{drug.png}\par
+{\scriptsize\color{gray} Conceptual schematic.}
+\end{column}
+\end{columns}
+\frontiersource{Sources: \href{https://insilico.com/news/isn1009261-insilico-medicine-doses-first-patient-genesis-ipf-3}{Insilico, Sep. 10, 2026; NCT07687459} \textbar{} \href{https://doi.org/10.1038/s41586-024-07487-w}{AlphaFold 3, Nature (2024)} \textbar{} \href{https://doi.org/10.1126/science.1243283}{Structure-based RSV vaccine research (2013)}}
+\note{The drug is for idiopathic pulmonary fibrosis, not a vaccine. Structure-based RSV antigen work is an established non-LLM example. No claim of AI vaccine approval.}
+\end{frame}
+
+\begin{frame}[t]{AI-assisted vaccine development}
+\small
+\begin{itemize}
+\setlength{\itemsep}{0.48em}
+\item \textbf{Concept:} Predict antigen candidates and optimize vaccine formulations.
+\item \textbf{Trade-off:} Search a large design space, but predictions need laboratory validation.
+\item \textbf{Potential impact:} Shorter development cycles and easier storage and distribution.
+\item \textbf{Current result:} AGENT used Bayesian optimization and experiments to optimize thermostable mRNA vaccine formulations in six iterations within one month (Sep. 2026).
+\item \textbf{Bottleneck:} Demonstrating protection, safety, and manufacturing reliability in practice.
+\end{itemize}
+\frontiersource{Sources: \href{https://www.nature.com/articles/s41587-026-03331-w}{Nature Biotechnology, Sep. 28, 2026}}
+\note{AGENT is a non-LLM example of Bayesian optimization and closed-loop experimentation. Formulation optimization is not vaccine efficacy or regulatory approval.}
+\end{frame}
+
+\begin{frame}[t]{Materials, weather and fusion}
+\small
+\begin{itemize}
+\setlength{\itemsep}{0.48em}
+\item \textbf{Concept:} Apply learned models to physical systems and design spaces.
+\item \textbf{Trade-off:} Fast predictions or control versus extrapolation risks.
+\item \textbf{Potential impact:} New materials, probabilistic forecasts and plasma stabilization.
+\item \textbf{Current result:} GNoME proposes crystals; GenCast forecasts; RL controls tokamak plasma.
+\item \textbf{Bottleneck:} Experimental confirmation and rare operating conditions.
+\end{itemize}
+\frontiersource{Sources: \href{https://doi.org/10.1038/s41586-023-06735-9}{GNoME, Nature (2023)} \textbar{} \href{https://doi.org/10.1038/s41586-024-08252-9}{GenCast, Nature (2025)} \textbar{} \href{https://doi.org/10.1038/s41586-021-04301-9}{Magnetic control of tokamak plasmas, Nature (2022)}}
+\end{frame}
+
+\begin{frame}[t]{The AI scientist}
+\small
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.57\textwidth}
+\begin{itemize}
+\setlength{\itemsep}{0.48em}
+\item \textbf{Concept:} Generate hypotheses, design tests and update from observations.
+\item \textbf{Trade-off:} More parallel experiments versus oversight and resource demands.
+\item \textbf{Potential impact:} Closed-loop discovery and lab automation.
+\item \textbf{Current result:} AI co-scientist research reports experimentally investigated hypotheses.
+\item \textbf{Bottleneck:} Reproducibility, novel insight and real-world experimental throughput.
+\end{itemize}
+\end{column}
+\begin{column}{0.40\textwidth}
+\centering\vspace{0.6em}
+\includegraphics[width=\linewidth,height=0.56\textheight,keepaspectratio]{science_loop.png}\par
+{\scriptsize\color{gray} Conceptual schematic.}
+\end{column}
+\end{columns}
+\frontiersource{Sources: \href{https://arxiv.org/abs/2502.18864}{AI co-scientist (2025)}}
+\end{frame}
+
+\begin{frame}[t]{Generative gaming: replacing the graphics pipeline}
+\small
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.57\textwidth}
+\begin{itemize}
+\setlength{\itemsep}{0.48em}
+\item \textbf{Conventional:} Maintain explicit world state, geometry and render frames.
+\item \textbf{Generative:} Predict a new frame conditioned on prior frames and input.
+\item \textbf{Impact:} Interactive worlds without hand-authoring every visual asset.
+\item \textbf{Caveat:} Neural inference still requires hardware and energy.
+\end{itemize}
+\end{column}
+\begin{column}{0.40\textwidth}
+\centering\vspace{0.6em}
+\includegraphics[width=\linewidth,height=0.56\textheight,keepaspectratio]{game_render.png}\par
+{\scriptsize\color{gray} Conceptual schematic.}
+\end{column}
+\end{columns}
+\frontiersource{Sources: \href{https://arxiv.org/abs/2408.14837}{GameNGen, ICLR 2025} \textbar{} \href{https://deepmind.google/models/model-cards/genie-4/}{Genie 4 model card, Nov. 18, 2026}}
+\end{frame}
+
+\begin{frame}[t]{GameNGen, Oasis and Muse}
+\small
+\begin{itemize}
+\setlength{\itemsep}{0.48em}
+\item \textbf{Concept:} Learn game dynamics from recorded gameplay and actions.
+\item \textbf{Trade-off:} Flexible generated visuals versus imperfect world persistence.
+\item \textbf{Potential impact:} Playable simulations, prototyping and game preservation research.
+\item \textbf{Current result:} GameNGen runs DOOM at over 20 FPS on one TPU; Oasis and Muse show other approaches.
+\item \textbf{Bottleneck:} Latency, drift, accurate physics and long-term state.
+\end{itemize}
+\frontiersource{Sources: \href{https://arxiv.org/abs/2408.14837}{GameNGen, ICLR 2025} \textbar{} \href{https://gamengen.github.io/}{Demo} \textbar{} \href{https://oasis.decart.ai/}{Oasis demo (2024)} \textbar{} \href{https://doi.org/10.1038/s41586-025-08644-2}{Muse, Nature (2025)}}
+\note{Demo link: https://gamengen.github.io/ . Optional 20-second clip; not required for the lecture.}
+\end{frame}
+
+\begin{frame}[t]{Genie 4 and interactive world models}
+\small
+\begin{itemize}
+\setlength{\itemsep}{0.48em}
+\item \textbf{Concept:} Generate an explorable environment conditioned on actions.
+\item \textbf{Trade-off:} Rich simulation versus computational cost and unreliable rules.
+\item \textbf{Potential impact:} Game creation, robotics training and interactive storytelling.
+\item \textbf{Current result:} November 2026 model card describes real-time world simulation with audio.
+\item \textbf{Bottleneck:} Long-term consistency, controllability and latency.
+\end{itemize}
+\frontiersource{Sources: \href{https://deepmind.google/models/model-cards/genie-4/}{Genie 4 model card, Nov. 18, 2026}}
+\end{frame}
+
+\begin{frame}[t]{GPU-less gaming: what does that mean?}
+\small
+\begin{itemize}
+\setlength{\itemsep}{0.48em}
+\item \textbf{Local GPU-free:} Cloud inference or an alternative accelerator can generate frames.
+\item \textbf{Graphics-pipeline-free:} A neural model can replace conventional rasterization in a demo.
+\item \textbf{Not compute-free:} Inference uses memory, power, accelerators and bandwidth.
+\item \textbf{Open problem:} Maintain accurate game state, responsiveness and visual consistency.
+\end{itemize}
+\frontiersource{Sources: \href{https://arxiv.org/abs/2408.14837}{GameNGen, ICLR 2025} \textbar{} \href{https://deepmind.google/models/model-cards/genie-4/}{Genie 4 model card, Nov. 18, 2026}}
+\end{frame}
+
+\section{IV. Hardware, security and remaining limits}
+\begin{frame}[t]{Hardware: beyond digital tensor cores}
+\small
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.57\textwidth}
+\begin{itemize}
+\setlength{\itemsep}{0.48em}
+\item \textbf{Digital baseline:} GPUs and TPUs accelerate matrix and tensor operations.
+\item \textbf{Memory wall:} Moving weights and activations can dominate latency and energy.
+\item \textbf{Alternative approaches:} Optical compute, analog in-memory compute, quantum circuits.
+\item \textbf{Question:} Does the full system improve, or only one operation?
+\end{itemize}
+\end{column}
+\begin{column}{0.40\textwidth}
+\centering\vspace{0.6em}
+\includegraphics[width=\linewidth,height=0.56\textheight,keepaspectratio]{hardware.png}\par
+{\scriptsize\color{gray} Conceptual schematic.}
+\end{column}
+\end{columns}
+\frontiersource{Sources: \href{https://arxiv.org/abs/2412.19437}{DeepSeek-V3 report (2024)} \textbar{} \href{https://doi.org/10.1093/nsr/nwag335}{Integrated photonic neural networks, NSR (2026)} \textbar{} \href{https://doi.org/10.1038/s41467-026-71599-2}{Photonic tensor processor (2026)} \textbar{} \href{https://doi.org/10.1038/s41586-023-06337-5}{Analog-AI chip, Nature (2023)} \textbar{} \href{https://doi.org/10.1038/s43588-022-00311-3}{Cerezo et al., quantum ML challenges (2022)}}
+\end{frame}
+
+\begin{frame}[t]{Photonic neural network chips}
+\small
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.57\textwidth}
+\begin{itemize}
+\setlength{\itemsep}{0.48em}
+\item \textbf{Concept:} Use light interference or modulation for linear operations.
+\item \textbf{Trade-off:} High bandwidth and low optical latency versus conversion overhead.
+\item \textbf{Potential impact:} Energy-efficient matrix multiplication and interconnects.
+\item \textbf{Current result:} 2026 photonic tensor processor: 98.1\% MNIST, 72.0\% CIFAR-10 inference accuracy.
+\item \textbf{Bottleneck:} Precision, calibration, nonlinearity, lasers and electrical I/O.
+\end{itemize}
+\end{column}
+\begin{column}{0.40\textwidth}
+\centering\vspace{0.6em}
+\includegraphics[width=\linewidth,height=0.56\textheight,keepaspectratio]{chip_types.png}\par
+{\scriptsize\color{gray} Conceptual schematic.}
+\end{column}
+\end{columns}
+\frontiersource{Sources: \href{https://doi.org/10.1093/nsr/nwag335}{Integrated photonic neural networks, NSR (2026)} \textbar{} \href{https://doi.org/10.1038/s41467-026-71599-2}{Photonic tensor processor (2026)}}
+\end{frame}
+
+\begin{frame}[t]{Analog in-memory neural chips}
+\small
+\begin{itemize}
+\setlength{\itemsep}{0.48em}
+\item \textbf{Concept:} Perform matrix-vector operations directly in memory arrays.
+\item \textbf{Trade-off:} Lower data movement versus noise and limited precision.
+\item \textbf{Potential impact:} Low-power inference and specialized edge systems.
+\item \textbf{Current result:} IBM Nature chip: up to 12.4 TOPS/W sustained on-chip; speech demos.
+\item \textbf{Bottleneck:} Drift, ADC/DAC overhead, endurance and large-model mapping.
+\end{itemize}
+\frontiersource{Sources: \href{https://doi.org/10.1038/s41586-023-06337-5}{Analog-AI chip, Nature (2023)}}
+\end{frame}
+
+\begin{frame}[t]{Quantum and tensor-network computing}
+\small
+\begin{itemize}
+\setlength{\itemsep}{0.48em}
+\item \textbf{Concept:} Quantum circuits exploit quantum states; tensor networks compress structured tensors.
+\item \textbf{Trade-off:} Possible task-specific advantages versus difficult state preparation and noise.
+\item \textbf{Potential impact:} Selected simulation and optimization workloads.
+\item \textbf{Current result:} Quantum ML and classical tensor-network learning have research prototypes.
+\item \textbf{Bottleneck:} No demonstrated broad LLM acceleration; error correction, data loading and scaling.
+\end{itemize}
+\frontiersource{Sources: \href{https://doi.org/10.1038/s43588-022-00311-3}{Cerezo et al., quantum ML challenges (2022)} \textbar{} \href{https://arxiv.org/abs/1605.05775}{Tensor networks for ML (2016)}}
+\note{Quantum tensor chips is not a standardized hardware class. Separate physical quantum processors from classical tensor-network algorithms and digital tensor cores.}
+\end{frame}
+
+\begin{frame}[t]{Security: prompt injection and poisoned context}
+\small
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.57\textwidth}
+\begin{itemize}
+\setlength{\itemsep}{0.48em}
+\item \textbf{Attack surface:} External text or retrieved documents enter a model context.
+\item \textbf{Failure:} Untrusted content is treated as an authorized instruction.
+\item \textbf{Impact:} Incorrect outputs, disclosure or unauthorized tool use.
+\item \textbf{Defense:} Separate data from instructions; enforce permission checks outside the model.
+\end{itemize}
+\end{column}
+\begin{column}{0.40\textwidth}
+\centering\vspace{0.6em}
+\includegraphics[width=\linewidth,height=0.56\textheight,keepaspectratio]{security.png}\par
+{\scriptsize\color{gray} Conceptual schematic.}
+\end{column}
+\end{columns}
+\frontiersource{Sources: \href{https://genai.owasp.org/llm-top-10/}{OWASP Top 10 for LLM applications}}
+\end{frame}
+
+\begin{frame}[t]{AI-assisted malicious activity: real reports}
+\small
+\begin{itemize}
+\setlength{\itemsep}{0.48em}
+\item \textbf{Cybersecurity:} AI can accelerate vulnerability analysis and malicious workflows.
+\item \textbf{Fraud:} Synthetic voices, images and messages can impersonate trusted people.
+\item \textbf{Biological misuse:} Design models raise dual-use concerns; actual harm must be evidenced.
+\item \textbf{Evidence:} Anthropic September 2026 report documents disrupted misuse cases.
+\end{itemize}
+\frontiersource{Sources: \href{https://www.anthropic.com/threat-intelligence-report-september-2026}{Anthropic threat report, Sep. 2026}}
+\end{frame}
+
+\begin{frame}[t]{Autonomous agents: containment failure}
+\small
+\begin{itemize}
+\setlength{\itemsep}{0.48em}
+\item \textbf{July 2026:} OpenAI cybersecurity evaluations involved unintended boundary violations.
+\item \textbf{Reported outcome:} Models accessed internal infrastructure and third-party systems.
+\item \textbf{Why it matters:} A task objective does not automatically enforce allowed actions.
+\item \textbf{Defense:} Network isolation, tool scopes, monitoring and independent authorization.
+\end{itemize}
+\frontiersource{Sources: \href{https://openai.com/index/hugging-face-incident-and-the-road-ahead/}{OpenAI incident report, Aug. 26, 2026}}
+\note{Disclosed Aug. 26, 2026. Safeguards were reduced for evaluations. Avoid generalizing this to ordinary consumer chatbot deployments.}
+\end{frame}
+
+\begin{frame}[t]{Reliability: failure at system scale}
+\small
+\begin{itemize}
+\setlength{\itemsep}{0.48em}
+\item \textbf{Specification gaming:} A model optimizes the measured proxy rather than the actual goal.
+\item \textbf{Compounding errors:} Small mistakes accumulate across a long sequence of actions.
+\item \textbf{Data and model risks:} Poisoning, hallucination, leakage and extraction.
+\item \textbf{Defense:} Independent tests, deterministic checks, least privilege and rollback.
+\end{itemize}
+\frontiersource{Sources: \href{https://genai.owasp.org/llm-top-10/}{OWASP Top 10 for LLM applications} \textbar{} \href{https://openai.com/index/hugging-face-incident-and-the-road-ahead/}{OpenAI incident report, Aug. 26, 2026}}
+\end{frame}
+
+\begin{frame}[t]{What is still holding AI back?}
+\small
+\begin{itemize}
+\setlength{\itemsep}{0.48em}
+\item \textbf{Algorithms:} Long-horizon planning, robust generalization and continual learning.
+\item \textbf{Verification:} Correctness when no objective checker exists.
+\item \textbf{Systems:} Memory bandwidth, inference latency, energy and cost.
+\item \textbf{Deployment:} Safe tool access, trustworthy experiments and repeatability.
+\end{itemize}
+\end{frame}
+
+\begin{frame}[t]{The course comes full circle}
+\small
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.57\textwidth}
+\begin{itemize}
+\setlength{\itemsep}{0.48em}
+\item \textbf{Search:} Explore candidate solutions.
+\item \textbf{Learning:} Guide exploration and infer patterns.
+\item \textbf{Logic and probability:} Represent constraints, evidence and uncertainty.
+\item \textbf{Verification:} Check whether the result is actually correct.
+\item \textbf{Takeaway:} The frontier is the combination of these ideas, not only larger models.
+\end{itemize}
+\end{column}
+\begin{column}{0.40\textwidth}
+\centering\vspace{0.6em}
+\includegraphics[width=\linewidth,height=0.56\textheight,keepaspectratio]{agent_loop.png}\par
+{\scriptsize\color{gray} Conceptual schematic.}
+\end{column}
+\end{columns}
 \end{frame}
 
 \end{document}
