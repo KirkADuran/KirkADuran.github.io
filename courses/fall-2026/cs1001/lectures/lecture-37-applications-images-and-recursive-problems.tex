@@ -1,54 +1,781 @@
-\documentclass[aspectratio=169]{beamer}
+\documentclass[aspectratio=169,10pt]{beamer}
 \input{../../common/preamble.tex}
-
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{fancyvrb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\setbeamersize{text margin left=0.42in,text margin right=0.42in}
+\definecolor{LThirtySevenBlue}{RGB}{74,132,205}
+\definecolor{LThirtySevenGold}{RGB}{244,186,66}
+\definecolor{LThirtySevenRed}{RGB}{204,75,76}
+\definecolor{LThirtySevenGreen}{RGB}{75,160,112}
+\tikzset{l37box/.style={draw=structure.fg,rounded corners=2pt,align=center,inner sep=5pt,font=\small},l37arrow/.style={-{Latex[length=2mm]},thick,draw=structure.fg}}
 \coursenumber{CS 1001}
 \coursetitle{Introduction to Computing}
 \lecturenumber{37}
 \lecturetitle{Applications: Images and Recursive Problems}
 \lecturedate{December 2, 2026}
 \courseunit{14. Large Programs and Computing Applications}
-
 \begin{document}
-
 \makedecktitle
-
-\begin{frame}{Today}
-  \begin{itemize}
-    \item Course unit: \CourseUnit
-    \item Big idea: Applications: Images and Recursive Problems
-    \item Placeholder for announcements and context.
-  \end{itemize}
+% Suggested pacing: image representation and processing (24 min),
+% recursive problems and practice (26 min).
+\begin{frame}[fragile]{Today: images as data, recursion as a tool}
+\small
+\begin{itemize}
+\item Represent an image using pixels, RGB tuples, and nested lists.
+\item Write image transformations using loops and helper functions.
+\item Identify a base case and recursive case; trace calls and returns.
+\item Design recursive functions for numbers, strings, and lists; test their base cases.
+\end{itemize}
+\begin{keyidea}\small A new kind of data does not necessarily require new programming fundamentals.\end{keyidea}
 \end{frame}
-
-\begin{frame}{Learning Goals}
-  \begin{itemize}
-    \item Define the key vocabulary for this lecture.
-    \item Work through one representative example.
-    \item Connect today's idea to the previous and next class meetings.
-  \end{itemize}
+\sectionframe{Part 1: Images are data}
+\begin{frame}[fragile]{What is a digital image?}
+\begin{center}
+\begin{tikzpicture}[scale=.52]
+\foreach \x in {0,...,7}{\foreach \y in {0,...,4}{\pgfmathtruncatemacro{\shade}{mod(\x+2*\y,5)}\ifnum\shade=0\fill[LThirtySevenGold] (\x,\y) rectangle ++(1,1);\else\fill[LThirtySevenBlue!45] (\x,\y) rectangle ++(1,1);\fi}}
+\draw[step=1,gray!65] (0,0) grid (8,5);
+\draw[<->] (0,-.5)--node[below]{\small width = 8}(8,-.5);
+\draw[<->] (-.5,0)--node[left]{\small height = 5}(-.5,5);
+\draw[thick,LThirtySevenRed] (3,2) rectangle (4,3);
+\draw[l37arrow] (10,3.5)--(4.2,2.6) node[pos=0,above right]{\small one pixel};
+\end{tikzpicture}\end{center}
+\small
+\begin{itemize}
+\item A raster image is a rectangular grid of pixels.
+\item Each pixel stores information about its color.
+\item Width is the number of columns; height is the number of rows.
+\item Resolution describes the pixel dimensions.
+\end{itemize}
 \end{frame}
-
-\begin{frame}{Core Ideas}
-  \placeholdernote
-  \begin{itemize}
-    \item Main concept 1.
-    \item Main concept 2.
-    \item Main concept 3.
-  \end{itemize}
+\begin{frame}[fragile]{RGB: three numbers per pixel}
+\begin{center}\begin{tikzpicture}
+\foreach \x/\c/\v in {0/red/{(255,0,0)},2.1/green/{(0,255,0)},4.2/blue/{(0,0,255)},6.3/yellow/{(255,255,0)},8.4/black/{(0,0,0)},10.5/white/{(255,255,255)}}{\filldraw[fill=\c,draw=gray] (\x,0) rectangle ++(1.3,.8);\node[font=\scriptsize,below] at (\x+.65,0){\v};}
+\end{tikzpicture}\end{center}
+\small
+\begin{itemize}
+\item Red, green, and blue are the three color channels.
+\item In a common 8-bit RGB image, each channel ranges from 0 to 255.
+\item All zeros represent black; all 255s represent white.
+\end{itemize}
+\begin{keyidea}\small A color can be represented by a tuple of three integers.\end{keyidea}
 \end{frame}
+\begin{frame}[fragile]{Resolution, channels, and memory}
 
-\begin{frame}{Example or Activity}
-  \begin{block}{In class}
-    Add a short worked example, code trace, proof sketch, discussion prompt, or board activity here.
-  \end{block}
+\small
+\begin{itemize}
+\item A $1920\times1080$ image contains $2{,}073{,}600$ pixels.
+\item RGB with 8 bits per channel requires 3 bytes per pixel.
+\item Raw pixel data: $1920\times1080\times3=6{,}220{,}800$ bytes (about 6.2 MB).
+\item RGBA adds a fourth channel: alpha (opacity).
+\item PNG and JPEG files can be much smaller than raw pixels because of compression.
+\end{itemize}
+\begin{keyidea}\small File size and decoded pixel memory are different quantities.\end{keyidea}
 \end{frame}
+\begin{frame}[fragile]{Image formats and representations}
 
-\begin{frame}{Wrap-Up}
-  \begin{itemize}
-    \item What should students be able to do after today?
-    \item What should they practice before the next meeting?
-    \item What question should they bring to class next time?
-  \end{itemize}
+\small
+\begin{itemize}
+\item Raster formats store sampled pixel values: PNG, JPEG, BMP.
+\item PNG uses lossless compression; typical JPEG uses lossy compression.
+\item Vector formats such as SVG describe shapes and paths instead of a fixed pixel grid.
+\item A decoder converts a raster file into pixels; an encoder writes pixels to a file.
+\end{itemize}
+\begin{keyidea}\small Our algorithms operate on decoded RGB pixels, not directly on compressed file bytes.\end{keyidea}
 \end{frame}
+\begin{frame}[fragile]{An image is a nested list}
+\begin{center}\begin{tikzpicture}[scale=.55]
+\foreach \x/\y/\c in {0/1/red,1/1/green,2/1/blue,0/0/black,1/0/white,2/0/yellow}{\filldraw[fill=\c,draw=gray] (\x,\y) rectangle ++(1,1);}
+\end{tikzpicture}\end{center}
+\begin{block}{Python / example}
+\begin{Verbatim}[fontsize=\footnotesize]
+Pixel = tuple[int, int, int]
+Image = list[list[Pixel]]
 
+image: Image = [
+    [(255, 0, 0), (0, 255, 0), (0, 0, 255)],
+    [(0, 0, 0), (255, 255, 255), (255, 255, 0)]
+]
+\end{Verbatim}
+\end{block}
+\small
+\begin{itemize}
+\item Outer list: rows. Inner lists: pixels in a row.
+\item For this rectangular image, height = 2 and width = 3.
+\end{itemize}
+\end{frame}
+\begin{frame}[fragile]{Coordinates versus Python indices}
+\begin{center}\begin{tikzpicture}[scale=.8]
+\foreach \x in {0,1,2}{\node at (\x+.5,2.3){\scriptsize $x=\x$};}
+\foreach \y in {0,1}{\node[left] at (0,1.5-\y){\scriptsize $y=\y$};}
+\fill[LThirtySevenGold!70] (2,0) rectangle (3,1);\draw[step=1] (0,0) grid (3,2);
+\node[font=\scriptsize] at (2.5,.5){$(2,1)$};\end{tikzpicture}\end{center}
+\begin{block}{Python / example}
+\begin{Verbatim}[fontsize=\footnotesize]
+pixel = image[1][2]      # row 1, column 2
+r, g, b = pixel          # (255, 255, 0)
+image[0][1] = (0, 0, 0)  # replace the green pixel
+\end{Verbatim}
+\end{block}
+\small
+\begin{itemize}
+\item Image coordinates are often written $(x,y)$: column, then row.
+\item Our nested-list representation uses \texttt{image[y][x]}.
+\item The top-left pixel is $(0,0)$; $y$ increases downward.
+\end{itemize}
+\end{frame}
+\begin{frame}[fragile]{Create an image from scratch}
+
+\begin{block}{Python / example}
+\begin{Verbatim}[fontsize=\footnotesize]
+def solid_image(width: int, height: int,
+                color: Pixel) -> Image:
+    result: Image = []
+    for y in range(height):
+        row: list[Pixel] = []
+        for x in range(width):
+            row.append(color)
+        result.append(row)
+    return result
+\end{Verbatim}
+\end{block}
+\small
+\begin{itemize}
+\item Each row is a separate list.
+\item Pixel tuples are immutable and may safely be reused.
+\end{itemize}
+\begin{activity}\small How many pixels does \texttt{solid\_image(4, 3, (0,0,255))} contain?\end{activity}
+\end{frame}
+\begin{frame}[fragile]{A nested-list trap: shared rows}
+
+\begin{block}{Python / example}
+\begin{Verbatim}[fontsize=\footnotesize]
+bad = [[(0, 0, 0)] * 3] * 2
+bad[0][1] = (255, 0, 0)
+print(bad[1][1])  # (255, 0, 0)
+
+# Construct a separate row on each iteration.
+good = [[(0, 0, 0)] * 3 for _ in range(2)]
+\end{Verbatim}
+\end{block}
+\small
+\begin{itemize}
+\item Multiplying the outer list repeats references to one inner list.
+\item Changing a pixel in one shared row changes what both row references see.
+\end{itemize}
+\begin{keyidea}\small A rectangular image requires independent mutable row lists.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Visit every pixel}
+\begin{block}{Python / example}
+\begin{Verbatim}[fontsize=\footnotesize]
+def print_pixels(image: Image) -> None:
+    for y in range(len(image)):
+        for x in range(len(image[y])):
+            print(x, y, image[y][x])
+\end{Verbatim}
+\end{block}
+\small
+\begin{itemize}
+\item The outer loop chooses a row; the inner loop chooses a column.
+\item For an image of height $h$ and width $w$, the body runs $h\times w$ times.
+\end{itemize}
+\begin{keyidea}\small Nested loops are a natural fit for rectangular data.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Transform one pixel: negative colors}
+\begin{center}\begin{tikzpicture}
+\filldraw[fill=red,draw=gray] (0,0) rectangle (1.2,.8);\filldraw[fill=cyan,draw=gray] (4,0) rectangle (5.2,.8);
+\draw[l37arrow] (1.4,.4)--node[above]{invert}(3.8,.4);
+\node[below,font=\small] at (.6,0){(255,0,0)};\node[below,font=\small] at (4.6,0){(0,255,255)};
+\end{tikzpicture}\end{center}
+\begin{block}{Python / example}
+\begin{Verbatim}[fontsize=\footnotesize]
+def invert_pixel(pixel: Pixel) -> Pixel:
+    r, g, b = pixel
+    return (255 - r, 255 - g, 255 - b)
+\end{Verbatim}
+\end{block}
+\begin{activity}\small Predict the result of \texttt{invert\_pixel((20, 100, 240))}.\end{activity}
+\end{frame}
+\begin{frame}[fragile]{Transform the entire image}
+\begin{block}{Python / example}
+\begin{Verbatim}[fontsize=\footnotesize]
+def invert_image(image: Image) -> Image:
+    result: Image = []
+    for row in image:
+        new_row: list[Pixel] = []
+        for pixel in row:
+            new_row.append(invert_pixel(pixel))
+        result.append(new_row)
+    return result
+\end{Verbatim}
+\end{block}
+\small
+\begin{itemize}
+\item The helper handles color math; the outer function handles traversal.
+\item Creates a new image without changing the input.
+\end{itemize}
+\begin{keyidea}\small Decomposition from Lecture 36: separate traversal from transformation.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Grayscale: another pixel transformation}
+\begin{center}\begin{tikzpicture}[scale=.72]
+\foreach \x/\c in {0/red,1/green,2/blue,3/yellow,4/white}{\filldraw[fill=\c,draw=gray] (\x,0) rectangle ++(1,.8);}
+\draw[l37arrow] (5.25,.4)--(6.4,.4);
+\foreach \x/\c in {7/black!67,8/black!67,9/black!67,10/black!33,11/white}{\filldraw[fill=\c,draw=gray] (\x,0) rectangle ++(1,.8);}
+\end{tikzpicture}\end{center}
+\begin{block}{Python / example}
+\begin{Verbatim}[fontsize=\footnotesize]
+def grayscale_pixel(pixel: Pixel) -> Pixel:
+    r, g, b = pixel
+    gray = (r + g + b) // 3
+    return (gray, gray, gray)
+\end{Verbatim}
+\end{block}
+\small
+\begin{itemize}
+\item Equal RGB channel values produce a shade of gray.
+\item This simple average is an introductory approximation; real luminance conversions often weight channels differently.
+\end{itemize}
+\end{frame}
+\begin{frame}[fragile]{Brightness and clamping}
+
+\begin{block}{Python / example}
+\begin{Verbatim}[fontsize=\footnotesize]
+def clamp(channel: int) -> int:
+    return max(0, min(255, channel))
+
+def brighten_pixel(pixel: Pixel, amount: int) -> Pixel:
+    r, g, b = pixel
+    return (clamp(r + amount), clamp(g + amount),
+            clamp(b + amount))
+\end{Verbatim}
+\end{block}
+\small
+\begin{itemize}
+\item Adding a positive amount brightens each channel.
+\item Clamping ensures the result remains in the valid RGB range.
+\end{itemize}
+\begin{activity}\small Predict \texttt{brighten\_pixel((250, 100, 20), 30)}.\end{activity}
+\end{frame}
+\begin{frame}[fragile]{Thresholding: from color to black and white}
+
+\begin{block}{Python / example}
+\begin{Verbatim}[fontsize=\footnotesize]
+def threshold_pixel(pixel: Pixel, limit: int) -> Pixel:
+    gray, _, _ = grayscale_pixel(pixel)
+    if gray >= limit:
+        return (255, 255, 255)
+    return (0, 0, 0)
+\end{Verbatim}
+\end{block}
+\small
+\begin{itemize}
+\item A threshold divides pixels into two categories.
+\item Thresholding is useful for simple foreground/background segmentation.
+\item The output depends on the threshold and the brightness calculation.
+\end{itemize}
+\begin{activity}\small At limit 100, what happens to $(90,120,150)$? What about $(200,0,0)$?\end{activity}
+\end{frame}
+\begin{frame}[fragile]{One traversal, many transformations}
+
+\begin{block}{Python / example}
+\begin{Verbatim}[fontsize=\scriptsize]
+from collections.abc import Callable
+
+def transform(image: Image,
+              operation: Callable[[Pixel], Pixel]) -> Image:
+    result: Image = []
+    for row in image:
+        new_row: list[Pixel] = []
+        for pixel in row:
+            new_row.append(operation(pixel))
+        result.append(new_row)
+    return result
+\end{Verbatim}
+\end{block}
+\small
+\begin{itemize}
+\item \texttt{transform(image, grayscale\_pixel)} and \texttt{transform(image, invert\_pixel)} reuse the same traversal.
+\end{itemize}
+\begin{keyidea}\small Pass a function as an argument, just as with map and fold.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Reading and writing actual image files}
+\begin{block}{Python / example}
+\begin{Verbatim}[fontsize=\scriptsize]
+from PIL import Image as PILImage
+
+def save_negative(source: str, destination: str) -> None:
+    with PILImage.open(source) as original:
+        rgb = original.convert("RGB")
+        output = PILImage.new("RGB", rgb.size)
+        for y in range(rgb.height):
+            for x in range(rgb.width):
+                output.putpixel((x, y),
+                                invert_pixel(rgb.getpixel((x, y))))
+        output.save(destination)
+\end{Verbatim}
+\end{block}
+\small
+\begin{itemize}
+\item Pillow is an optional third-party library (\texttt{pip install pillow}).
+\item It handles decoding and encoding image files; our code handles the transformation.
+\end{itemize}
+\end{frame}
+\begin{frame}[fragile]{Activity: a horizontal mirror}
+\begin{center}\begin{tikzpicture}[scale=.75]
+\foreach \x/\y/\c in {0/1/red,1/1/green,2/1/blue,0/0/yellow,1/0/black,2/0/white}{\filldraw[fill=\c,draw=gray] (\x,\y) rectangle ++(1,1);\pgfmathsetmacro{\nx}{7-\x}\filldraw[fill=\c,draw=gray] (\nx,\y) rectangle ++(1,1);}
+\draw[l37arrow] (3.4,1)--(4.6,1);
+\end{tikzpicture}\end{center}
+\begin{block}{Python / example}
+\begin{Verbatim}[fontsize=\footnotesize]
+def mirror(image: Image) -> Image:
+    ...
+\end{Verbatim}
+\end{block}
+\begin{activity}\small Write a function that returns a horizontally mirrored image. Which index changes: row or column?\end{activity}
+\end{frame}
+\begin{frame}[fragile]{Activity solution: reverse each row}
+\begin{block}{Python / example}
+\begin{Verbatim}[fontsize=\footnotesize]
+def mirror(image: Image) -> Image:
+    result: Image = []
+    for row in image:
+        result.append(row[::-1])
+    return result
+\end{Verbatim}
+\end{block}
+\small
+\begin{itemize}
+\item Reverse the order of pixels inside each row.
+\item Keep the order of the rows unchanged.
+\item Each slice creates a new list; pixel tuples are immutable.
+\end{itemize}
+\end{frame}
+\begin{frame}[fragile]{Crop: select a rectangular region}
+
+\begin{block}{Python / example}
+\begin{Verbatim}[fontsize=\footnotesize]
+def crop(image: Image, x: int, y: int,
+         width: int, height: int) -> Image:
+    result: Image = []
+    for row in image[y:y + height]:
+        result.append(row[x:x + width])
+    return result
+\end{Verbatim}
+\end{block}
+\small
+\begin{itemize}
+\item Assume the requested rectangle is entirely inside the image.
+\item Rows selected: $y$ through $y+height-1$.
+\item Columns selected: $x$ through $x+width-1$.
+\end{itemize}
+\begin{activity}\small For a 5 by 4 image, which original pixels appear in crop(image, 1, 2, 3, 2)?\end{activity}
+\end{frame}
+\begin{frame}[fragile]{Test image transformations on tiny inputs}
+
+\begin{block}{Python / example}
+\begin{Verbatim}[fontsize=\footnotesize]
+import unittest
+
+class TestImages(unittest.TestCase):
+    def test_invert(self) -> None:
+        self.assertEqual(invert_pixel((20, 100, 240)),
+                         (235, 155, 15))
+
+    def test_mirror(self) -> None:
+        original = [[(255, 0, 0), (0, 0, 255)]]
+        self.assertEqual(mirror(original),
+                         [[(0, 0, 255), (255, 0, 0)]])
+\end{Verbatim}
+\end{block}
+\small
+\begin{itemize}
+\item Small synthetic images make expected results easy to compute.
+\item Test channel boundaries, one-pixel images, and non-square images.
+\end{itemize}
+\end{frame}
+\sectionframe{Part 2: Recursive problems}
+\begin{frame}[fragile]{When a problem contains a smaller copy of itself}
+\begin{center}\begin{tikzpicture}
+\node[l37box] (a) at (0,0){Problem};\node[l37box] (b) at (3,0){Smaller problem};\node[l37box] (c) at (6.4,0){Smallest problem};
+\draw[l37arrow] (a)--(b);\draw[l37arrow] (b)--(c);
+\end{tikzpicture}\end{center}
+\small
+\begin{itemize}
+\item A directory may contain files and other directories.
+\item A string is either empty or a character followed by a smaller string.
+\item A list can be viewed as its first item followed by a smaller list.
+\end{itemize}
+\begin{keyidea}\small Recursion solves a problem by calling the same function on a smaller or simpler instance.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{The two essential parts of recursion}
+\begin{block}{Python / example}
+\begin{Verbatim}[fontsize=\footnotesize]
+def countdown(n: int) -> None:
+    if n <= 0:
+        print("Done!")
+        return
+    print(n)
+    countdown(n - 1)
+\end{Verbatim}
+\end{block}
+\small
+\begin{itemize}
+\item Base case: a situation that can be solved directly without another recursive call.
+\item Recursive case: reduce the problem and call the same function.
+\item Every chain of calls must make progress toward a base case.
+\end{itemize}
+\begin{keyidea}\small A recursive function needs a stopping condition and a way to reach it.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Trace countdown(3)}
+\begin{center}\begin{tikzpicture}[node distance=.45cm]
+\node[l37box] (a) {countdown(3): print 3};
+\node[l37box] (b) at (2,-.8) {countdown(2): print 2};
+\node[l37box] (c) at (4,-1.6) {countdown(1): print 1};
+\node[l37box] (d) at (6,-2.4) {countdown(0): print Done!};
+\draw[l37arrow] (a)--(b);\draw[l37arrow] (b)--(c);\draw[l37arrow] (c)--(d);
+\end{tikzpicture}\end{center}
+\small
+\begin{itemize}
+\item Each call has its own parameter \texttt{n}.
+\item The base case returns without creating another call.
+\item After a call finishes, control returns to its caller.
+\end{itemize}
+\end{frame}
+\begin{frame}[fragile]{Returning a value: factorial}
+\[0! = 1,\qquad n! = n\,(n-1)!\quad(n>0)\]
+\begin{block}{Python / example}
+\begin{Verbatim}[fontsize=\footnotesize]
+def factorial(n: int) -> int:
+    if n < 0:
+        raise ValueError("n must be nonnegative")
+    if n == 0:
+        return 1
+    return n * factorial(n - 1)
+\end{Verbatim}
+\end{block}
+\small
+\begin{itemize}
+\item Base case: factorial of zero is one.
+\item Recursive case: solve factorial for the smaller integer, then multiply.
+\end{itemize}
+\end{frame}
+\begin{frame}[fragile]{Trace factorial(4): calls and returns}
+\begin{center}\begin{tikzpicture}[x=1cm,y=.8cm]
+\foreach \i/\n/\v in {0/4/24,1/3/6,2/2/2,3/1/1,4/0/1}{\node[l37box,minimum width=3.1cm] (f\i) at (0,-\i) {factorial(\n)};\node[l37box,minimum width=2cm] (r\i) at (5,-\i) {return \v};}
+\foreach \i in {0,1,2,3}{\pgfmathtruncatemacro{\j}{\i+1}\draw[l37arrow] (f\i.south)--(f\j.north);\draw[l37arrow] (r\j.north)--(r\i.south);}
+\draw[l37arrow] (f4)--(r4);\node[above] at (0,.45){Calls};\node[above] at (5,.45){Returns};
+\end{tikzpicture}\end{center}
+\begin{keyidea}\small The multiplication waits until the recursive call produces its result.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Trace the pending work}
+
+\begin{block}{Python / example}
+\begin{Verbatim}[fontsize=\footnotesize]
+factorial(3)
+= 3 * factorial(2)
+= 3 * (2 * factorial(1))
+= 3 * (2 * (1 * factorial(0)))
+= 3 * (2 * (1 * 1))
+= 3 * (2 * 1)
+= 3 * 2
+= 6
+\end{Verbatim}
+\end{block}
+\small
+\begin{itemize}
+\item The first half expands the problem; the second half evaluates the pending operations.
+\item Each return supplies a value to exactly one waiting caller.
+\end{itemize}
+\begin{keyidea}\small A recursive call is an ordinary function call whose result can be used in an expression.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{The call stack}
+\begin{center}\begin{tikzpicture}
+\foreach \i/\n in {0/3,1/2,2/1,3/0}{\node[l37box,fill=structure.fg!8,minimum width=4.5cm] at (0,\i*.55){factorial(\n)};}
+\node[right] at (2.5,1.65){\small current call};\node[right] at (2.5,0){\small original call};
+\end{tikzpicture}\end{center}
+\small
+\begin{itemize}
+\item Each function call creates a frame containing its own local state.
+\item Calling another function suspends the current function until that call returns.
+\item Recursive calls create additional frames of the same function.
+\item Python limits recursion depth; excessive depth can raise \texttt{RecursionError}.
+\end{itemize}
+\end{frame}
+\begin{frame}[fragile]{Recursion on a collection}
+\[\texttt{sum\_list([4, 7, 2])} = 4 + \texttt{sum\_list([7, 2])}\]
+\begin{block}{Python / example}
+\begin{Verbatim}[fontsize=\footnotesize]
+def sum_list(values: list[int]) -> int:
+    if len(values) == 0:
+        return 0
+    return values[0] + sum_list(values[1:])
+\end{Verbatim}
+\end{block}
+\small
+\begin{itemize}
+\item An empty list has sum zero.
+\item A nonempty list is the first value plus the sum of the rest.
+\item Slicing makes a new list at each call; this is a teaching example, not the most efficient implementation.
+\end{itemize}
+\end{frame}
+\begin{frame}[fragile]{Trace sum\_list([4, 7, 2])}
+
+\begin{block}{Python / example}
+\begin{Verbatim}[fontsize=\footnotesize]
+sum_list([4, 7, 2])
+= 4 + sum_list([7, 2])
+= 4 + (7 + sum_list([2]))
+= 4 + (7 + (2 + sum_list([])))
+= 4 + (7 + (2 + 0))
+= 13
+\end{Verbatim}
+\end{block}
+\small
+\begin{itemize}
+\item The input list shrinks by one element at every call.
+\item The empty list is the base case.
+\item The addition is a reduction (fold) over the elements.
+\end{itemize}
+\end{frame}
+\begin{frame}[fragile]{Avoid copying the remaining list}
+
+\begin{block}{Python / example}
+\begin{Verbatim}[fontsize=\footnotesize]
+def sum_from(values: list[int], i: int = 0) -> int:
+    if i == len(values):
+        return 0
+    return values[i] + sum_from(values, i + 1)
+\end{Verbatim}
+\end{block}
+\small
+\begin{itemize}
+\item Assume the initial index is between zero and the list length.
+\item The same list is passed to each call, but the index advances.
+\item The number of unprocessed elements decreases.
+\item This avoids copying slices; it still uses one recursive frame per element.
+\end{itemize}
+\begin{keyidea}\small Progress can be measured by a shrinking input or an advancing index.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Iteration versus recursion}
+\begin{block}{Python / example}
+\begin{Verbatim}[fontsize=\footnotesize]
+def sum_iterative(values: list[int]) -> int:
+    total = 0
+    for value in values:
+        total += value
+    return total
+\end{Verbatim}
+\end{block}
+\small
+\begin{itemize}
+\item Both versions implement the same mathematical operation.
+\item A loop is generally preferable for straightforward list traversal in Python.
+\item Recursion is particularly natural for branching or self-similar structures.
+\end{itemize}
+\begin{keyidea}\small Recursion is a design choice, not automatically a faster algorithm.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{A recursive search}
+
+\begin{block}{Python / example}
+\begin{Verbatim}[fontsize=\footnotesize]
+def contains(values: list[int], target: int) -> bool:
+    if len(values) == 0:
+        return False
+    if values[0] == target:
+        return True
+    return contains(values[1:], target)
+\end{Verbatim}
+\end{block}
+\small
+\begin{itemize}
+\item There are two base cases: no elements remain, or the target is found.
+\item Otherwise search the remaining list.
+\end{itemize}
+\begin{activity}\small Trace \texttt{contains([8, 3, 5], 3)}. Does the final element get examined?\end{activity}
+\end{frame}
+\begin{frame}[fragile]{Recursion on strings: a palindrome}
+
+\begin{block}{Python / example}
+\begin{Verbatim}[fontsize=\footnotesize]
+def is_palindrome(text: str) -> bool:
+    if len(text) <= 1:
+        return True
+    if text[0] != text[-1]:
+        return False
+    return is_palindrome(text[1:-1])
+\end{Verbatim}
+\end{block}
+\small
+\begin{itemize}
+\item Compare the first and last characters.
+\item If they match, solve the smaller problem inside them.
+\item This version is case-sensitive and treats spaces as characters.
+\end{itemize}
+\begin{activity}\small Trace \texttt{is\_palindrome("radar")} and \texttt{is\_palindrome("robot")}.\end{activity}
+\end{frame}
+\begin{frame}[fragile]{Branching recursion: Fibonacci}
+\[F(0)=0,\quad F(1)=1,\quad F(n)=F(n-1)+F(n-2)\]
+\begin{block}{Python / example}
+\begin{Verbatim}[fontsize=\footnotesize]
+def fibonacci(n: int) -> int:
+    if n < 0:
+        raise ValueError("n must be nonnegative")
+    if n <= 1:
+        return n
+    return fibonacci(n - 1) + fibonacci(n - 2)
+\end{Verbatim}
+\end{block}
+\small
+\begin{itemize}
+\item The base cases are zero and one.
+\item The recursive case makes two calls, each on a smaller number.
+\item Repeated calls solve identical subproblems; the naive method is inefficient.
+\end{itemize}
+\end{frame}
+\begin{frame}[fragile]{Visualize a branching call tree}
+\begin{center}
+\begin{tikzpicture}[level distance=.85cm,level 1/.style={sibling distance=5cm},level 2/.style={sibling distance=2.3cm},level 3/.style={sibling distance=1.4cm},every node/.style={draw,rounded corners,font=\scriptsize,inner sep=3pt}]
+\node {fib(4)} child {node {fib(3)} child {node[fill=LThirtySevenGold!30] {fib(2)} child {node {fib(1)}} child {node {fib(0)}}} child {node {fib(1)}}} child {node[fill=LThirtySevenGold!30] {fib(2)} child {node {fib(1)}} child {node {fib(0)}}};
+\end{tikzpicture}
+\end{center}
+\small
+\begin{itemize}
+\item Each node is a separate call; each edge is a recursive call.
+\item \texttt{fib(2)} is evaluated twice.
+\item A loop avoids these repeated computations for Fibonacci.
+\end{itemize}
+\end{frame}
+\begin{frame}[fragile]{Activity: what is printed?}
+\begin{block}{Python / example}
+\begin{Verbatim}[fontsize=\footnotesize]
+def mystery(n: int) -> None:
+    if n == 0:
+        return
+    print(n)
+    mystery(n - 1)
+    print(n)
+
+mystery(3)
+\end{Verbatim}
+\end{block}
+\begin{activity}\small Trace the calls and returns. Which prints occur before the recursive call? Which occur afterward?\end{activity}
+\end{frame}
+\begin{frame}[fragile]{Activity solution: before and after recursion}
+\begin{block}{Output}
+\begin{Verbatim}[fontsize=\footnotesize]
+3
+2
+1
+1
+2
+3
+\end{Verbatim}
+\end{block}
+\small
+\begin{itemize}
+\item The first three prints occur while calls are being added to the stack.
+\item The last three prints occur as calls return.
+\item Both print statements execute in each non-base-case invocation.
+\end{itemize}
+\end{frame}
+\begin{frame}[fragile]{Common recursive mistakes}
+\begin{block}{Python / example}
+\begin{Verbatim}[fontsize=\footnotesize]
+def bad_countdown(n: int) -> None:
+    if n == 0:
+        return
+    bad_countdown(n)  # no progress toward the base case
+\end{Verbatim}
+\end{block}
+\small
+\begin{itemize}
+\item Missing base case: recursion never stops normally.
+\item Incorrect base case: valid inputs may never reach it.
+\item No progress: the same problem is passed to the next call.
+\item Missing return: a computed recursive result may be discarded.
+\end{itemize}
+\end{frame}
+\begin{frame}[fragile]{Debug the missing return}
+
+\begin{block}{Python / example}
+\begin{Verbatim}[fontsize=\footnotesize]
+def count_down_sum(n: int) -> int:
+    if n == 0:
+        return 0
+    n + count_down_sum(n - 1)
+\end{Verbatim}
+\end{block}
+\begin{activity}\small Assume $n\geq0$. What happens when calling \texttt{count\_down\_sum(2)}? How do you fix it?\end{activity}
+\end{frame}
+\begin{frame}[fragile]{Solution: return the recursive result}
+
+\begin{block}{Python / example}
+\begin{Verbatim}[fontsize=\footnotesize]
+def count_down_sum(n: int) -> int:
+    if n == 0:
+        return 0
+    return n + count_down_sum(n - 1)
+\end{Verbatim}
+\end{block}
+\small
+\begin{itemize}
+\item Without the return, the call at n = 1 implicitly returns None.
+\item The call at n = 2 attempts to add an integer and None, causing TypeError.
+\item With the return, the result of \texttt{count\_down\_sum(2)} is 3.
+\end{itemize}
+\end{frame}
+\begin{frame}[fragile]{Activity: design a recursive function}
+
+\begin{block}{Python / example}
+\begin{Verbatim}[fontsize=\footnotesize]
+def count_occurrences(values: list[int],
+                      target: int) -> int:
+    ...
+\end{Verbatim}
+\end{block}
+\begin{activity}\small Count the number of times target occurs in a list. Identify the base case, the smaller problem, and how to combine the answer. Try \texttt{[4, 2, 4, 4]} with target 4.\end{activity}
+\end{frame}
+\begin{frame}[fragile]{Activity solution: count occurrences}
+
+\begin{block}{Python / example}
+\begin{Verbatim}[fontsize=\footnotesize]
+def count_occurrences(values: list[int],
+                      target: int) -> int:
+    if len(values) == 0:
+        return 0
+    count = 1 if values[0] == target else 0
+    return count + count_occurrences(values[1:], target)
+\end{Verbatim}
+\end{block}
+\small
+\begin{itemize}
+\item An empty list contains zero matches.
+\item Count the first element if it matches, then count the remainder.
+\item For the example input, the result is 3.
+\end{itemize}
+\end{frame}
+\begin{frame}[fragile]{Test the recursive cases}
+
+\begin{block}{Python / example}
+\begin{Verbatim}[fontsize=\footnotesize]
+class TestRecursion(unittest.TestCase):
+    def test_empty(self) -> None:
+        self.assertEqual(count_occurrences([], 4), 0)
+
+    def test_single(self) -> None:
+        self.assertEqual(count_occurrences([4], 4), 1)
+        self.assertEqual(count_occurrences([2], 4), 0)
+
+    def test_multiple(self) -> None:
+        self.assertEqual(count_occurrences([4, 2, 4, 4], 4), 3)
+\end{Verbatim}
+\end{block}
+\small
+\begin{itemize}
+\item Test base cases, one recursive step, and multiple recursive steps.
+\item Include inputs with no matches and repeated matches.
+\end{itemize}
+\end{frame}
 \end{document}
