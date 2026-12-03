@@ -1,54 +1,698 @@
-\documentclass[aspectratio=169]{beamer}
-\input{../../common/preamble.tex}
-
+\documentclass[aspectratio=169,10pt]{beamer}
+% CS 4880, Lecture 38 -- final capstone, assumed December 4, 2026.
+% Repository: shared Cal Poly preamble; fallback allows standalone compilation.
+% Suggested 50-minute pacing: scope 3, ROS 4, navigation 9, inference 8,
+% autonomy 7, vision/manipulation 6, language 8, integration 5.
+\newif\ifcalpolypreamble
+\IfFileExists{../../common/preamble.tex}{\calpolypreambletrue}{\calpolypreamblefalse}
+\ifcalpolypreamble
+  \input{../../common/preamble.tex}
+\else
+  \usetheme{Madrid}
+  \definecolor{CalPolyGreen}{HTML}{154734}
+  \definecolor{DeckSoft}{HTML}{E7EFEB}
+  \definecolor{DeckInk}{HTML}{26352F}
+  \definecolor{DeckMuted}{HTML}{66746D}
+  \setbeamercolor{structure}{fg=CalPolyGreen}
+  \setbeamercolor{frametitle}{fg=white,bg=CalPolyGreen}
+  \setbeamercolor{title}{fg=white,bg=CalPolyGreen}
+  \setbeamertemplate{navigation symbols}{}
+  \setbeamertemplate{footline}[frame number]
+  \newcommand{\coursenumber}[1]{}
+  \newcommand{\coursetitle}[1]{}
+  \newcommand{\lecturenumber}[1]{}
+  \newcommand{\lecturetitle}[1]{\title{#1}}
+  \newcommand{\lecturedate}[1]{\date{#1}}
+  \newcommand{\courseunit}[1]{\subtitle{CS 4880 -- Lecture 38: #1}}
+  \newcommand{\makedecktitle}{\begin{frame}\titlepage\end{frame}}
+  \newenvironment{keyidea}{\begin{block}{Key idea}}{\end{block}}
+\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,booktabs,array,graphicx}
+\graphicspath{{../assets/lecture-38/}}
+\providecommand{\lecturevisual}[2][2.15in]{\par{\centering\includegraphics[width=.98\linewidth,height=#1,keepaspectratio]{#2}\par}}
+\providecommand{\conceptlead}[1]{{\small\bfseries\color{CalPolyGreen}#1\par}}
+\newcommand{\capstonesource}[1]{\par\vfill{\tiny\color{gray}#1\par}}
+\newcommand{\designquestion}[1]{\begin{block}{Design question}#1\end{block}}
+\setbeamersize{text margin left=.42in,text margin right=.42in}
 \coursenumber{CS 4880}
 \coursetitle{Artificial Intelligence}
 \lecturenumber{38}
-\lecturetitle{Contemporary AI Research -- current research directions, open problems, course synthesis}
+\lecturetitle{Applied AI: Designing an Autonomous Service Robot}
 \lecturedate{December 4, 2026}
-\courseunit{Course sequence}
-
+\courseunit{Capstone Case Study}
 \begin{document}
-
 \makedecktitle
 
-\begin{frame}{Today}
-  \begin{itemize}
-    \item Course unit: \CourseUnit
-    \item Big idea: Contemporary AI Research -- current research directions, open problems, course synthesis
-    \item Placeholder for announcements and context.
-  \end{itemize}
+\section{Engineering the Intelligent System}
+\begin{frame}{Our Final Problem: Build an Autonomous Service Robot}
+\small
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.45\textwidth}
+\lecturevisual[2.40in]{robot_platform.png}
+\end{column}
+\begin{column}{.52\textwidth}
+\conceptlead{A modern mobile manipulator inspired by Willow Garage's PR2.}
+\begin{itemize}
+\item Navigate unfamiliar or changing human environments.
+\item Recognize and manipulate objects; maintain a model of the world.
+\item Choose useful tasks without continuous human supervision.
+\item Accept requests in ordinary language.
+\end{itemize}
+\end{column}
+\end{columns}
+\begin{keyidea}This is a systems-design exercise, not a review of isolated algorithms.\end{keyidea}
+\capstonesource{Historical platform: \href{https://robots.ros.org/PR2/}{ROS PR2 catalog}. PR2 used ROS 1; our hypothetical successor uses ROS 2.}
 \end{frame}
 
-\begin{frame}{Learning Goals}
-  \begin{itemize}
-    \item Define the key vocabulary for this lecture.
-    \item Work through one representative example.
-    \item Connect today's idea to the previous and next class meetings.
-  \end{itemize}
+\begin{frame}{Divide the Engineering Responsibilities}
+\small
+\begin{tabular}{@{}p{.26\linewidth}p{.69\linewidth}@{}}
+\toprule Discipline & Assumed responsibility \\ \midrule
+Mechanical engineering & Chassis, manipulators, geometry, load limits. \\
+Electrical engineering & Actuators, power, control electronics. \\
+Computer engineering & Embedded controllers, sensor drivers, synchronization. \\
+Computer science / AI & State estimation, inference, planning, autonomy, perception, language. \\
+\bottomrule
+\end{tabular}
+\vspace{.7em}
+\begin{keyidea}If we issue a valid action, the lower-level controller can attempt it. We still must choose feasible commands, monitor execution, and recover from failure.\end{keyidea}
+\note{A patient-transfer example assumes specialized medically validated equipment and an authorized clinical workflow. A PR2 is not a patient lift.}
 \end{frame}
 
-\begin{frame}{Core Ideas}
-  \placeholdernote
-  \begin{itemize}
-    \item Main concept 1.
-    \item Main concept 2.
-    \item Main concept 3.
-  \end{itemize}
+\begin{frame}{The Problem Is an Architecture, Not an Algorithm}
+\lecturevisual[1.95in]{architecture.png}
+\small
+\begin{keyidea}Different representations, objectives, and decision timescales require different AI mechanisms.\end{keyidea}
 \end{frame}
 
-\begin{frame}{Example or Activity}
-  \begin{block}{In class}
-    Add a short worked example, code trace, proof sketch, discussion prompt, or board activity here.
-  \end{block}
+\begin{frame}{Python and ROS 2: Our Software Contract}
+\small
+\begin{tabular}{@{}p{.22\linewidth}p{.40\linewidth}p{.31\linewidth}@{}}
+\toprule Interface & Use & Example \\ \midrule
+Topic & Streaming observations or state & LiDAR, odometry, battery \\
+Service & Short request/response & Query map or status \\
+Action & Long-running goal, feedback, cancel & Navigate to pose \\
+TF transforms & Spatial frames over time & map, odom, base\_link \\
+\bottomrule
+\end{tabular}
+\vspace{.5em}
+\begin{itemize}
+\item Python with \texttt{rclpy} for higher-level agents; existing C++ components may provide latency-sensitive algorithms.
+\item Define typed messages, timestamps, QoS, deadlines and failure semantics before composing nodes.
+\item A ROS node is a software component; an AI agent is an entity that perceives and selects actions.
+\end{itemize}
+\capstonesource{\href{https://docs.ros.org/en/rolling/Concepts/Basic.html}{ROS 2 concepts}; \href{https://docs.ros.org/en/rolling/p/rclpy/}{rclpy}.}
 \end{frame}
 
-\begin{frame}{Wrap-Up}
-  \begin{itemize}
-    \item What should students be able to do after today?
-    \item What should they practice before the next meeting?
-    \item What question should they bring to class next time?
-  \end{itemize}
+\begin{frame}{What Do We Implement, and What Do We Reuse?}
+\small
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.48\textwidth}
+\textbf{Reuse established infrastructure}
+\begin{itemize}
+\item Nav2: navigation, costmaps, planners, controllers, recovery.
+\item MoveIt 2: kinematics, collision checking, motion planning.
+\item Sensor-fusion and localization components.
+\end{itemize}
+\end{column}
+\begin{column}{.48\textwidth}
+\textbf{Design our intelligence}
+\begin{itemize}
+\item Semantic world model and decision policy.
+\item Domain task planner and skill contracts.
+\item Natural language grounding, authorization, failure handling.
+\end{itemize}
+\end{column}
+\end{columns}
+\designquestion{Where should we accept a standard algorithm, and where does our domain require a custom state representation or policy?}
+\capstonesource{\href{https://docs.nav2.org/}{Nav2 documentation}; \href{https://moveit.picknik.ai/}{MoveIt 2 documentation}.}
 \end{frame}
 
+\section{Navigation: Search and Constraints}
+\begin{frame}{Formulate Global Navigation as Search}
+\small
+\conceptlead{The destination is semantic; the search operates over a geometric state space.}
+\begin{itemize}
+\item Resolve Room 203 to one or more admissible goal poses.
+\item State: $(x,y)$ for a grid; $(x,y,\theta)$ when orientation affects feasibility.
+\item Actions: valid neighbor transitions or motion primitives.
+\item Transition cost: travel distance, terrain, clearance, or time.
+\item Goal test: position/orientation tolerance and accessible arrival region.
+\end{itemize}
+\[
+ f(n)=g(n)+h(n),\qquad h(n)\le h^*(n) \text{ for admissibility.}
+\]
+\begin{keyidea}The representation determines what the planner can distinguish and which paths are physically meaningful.\end{keyidea}
+\end{frame}
+
+\begin{frame}{Which Global Search Algorithm Should We Use?}
+\small
+\begin{tabular}{@{}p{.23\linewidth}p{.71\linewidth}@{}}
+\toprule Algorithm & Engineering trade-off \\ \midrule
+BFS / UCS & BFS assumes uniform edge cost; UCS supports nonnegative weighted costs. \\
+A* & Heuristic guidance; optimal under appropriate assumptions (e.g., consistent heuristic for standard graph search). \\
+Weighted A* & $f=g+wh$, $w>1$: trade solution quality for speed; bounded suboptimality under standard conditions. \\
+LPA* / D* Lite & Reuse previous search information as costs change; more bookkeeping. \\
+Hybrid A* & Search with heading and feasible motion primitives; more expensive state space. \\
+\bottomrule
+\end{tabular}
+\designquestion{If our hospital map is small, is restarting A* simpler and fast enough? At what update rate would incremental search pay off?}
+\end{frame}
+
+\begin{frame}{Static, Newly Discovered, and Moving Obstacles}
+\lecturevisual[2.35in]{navigation_changes.png}
+\small
+\begin{itemize}
+\item Static obstacle: represent it in the global map.
+\item Newly observed obstacle: update costmap, invalidate route, replan if necessary.
+\item Moving obstacle: estimate velocity and future occupancy; yield, detour, or stop.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{A Global Path Is Not a Local Trajectory}
+\small
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.57\textwidth}
+\lecturevisual[2.35in]{local_trajectories.png}
+\end{column}
+\begin{column}{.40\textwidth}
+\begin{itemize}
+\item Global planner supplies a route.
+\item Local planner generates executable short-horizon trajectories.
+\item Evaluate obstacle clearance, progress, speed, and acceleration.
+\item Recompute from updated observations rather than blindly following a path.
+\end{itemize}
+\end{column}
+\end{columns}
+\begin{keyidea}A path describes where to go; a trajectory specifies how the robot moves over time.\end{keyidea}
+\end{frame}
+
+\begin{frame}{Local Search, Predictive Planning, and MCTS}
+\small
+\begin{tabular}{@{}p{.26\linewidth}p{.68\linewidth}@{}}
+\toprule Approach & Application and limitation \\ \midrule
+Hill climbing / random restart & Optimize local trajectory parameters; may become trapped or require multiple initializations. \\
+Dynamic Window Approach & Sample dynamically reachable velocity commands over a short horizon. \\
+Model predictive control & Optimize a finite-horizon control sequence; execute the first step and repeat. \\
+MCTS & Sample possible future interactions and outcomes; needs a predictive model and adequate compute. \\
+\bottomrule
+\end{tabular}
+\designquestion{Would we use MCTS to reason about a crowded intersection, or for the final emergency stop? Why are these different latency requirements?}
+\end{frame}
+
+\begin{frame}{The Shortest Route Is Not Necessarily the Best Route}
+\small
+\[
+\min_{\tau} J(\tau)=w_dD(\tau)+w_tT(\tau)+w_eE(\tau)+w_cC(\tau)
+\]
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.48\textwidth}
+\textbf{Soft objectives}
+\begin{itemize}
+\item Travel time and distance.
+\item Energy consumption.
+\item Comfort and clearance preferences.
+\item Normalize units before tuning weights.
+\end{itemize}
+\end{column}
+\begin{column}{.48\textwidth}
+\textbf{Hard feasibility constraints}
+\begin{itemize}
+\item Collision-free footprint within modeled uncertainty margins.
+\item Velocity and acceleration limits.
+\item Restricted zones and access rules.
+\item Load and equipment restrictions.
+\end{itemize}
+\end{column}
+\end{columns}
+\begin{keyidea}A penalty for an unsafe action is not equivalent to prohibiting that action.\end{keyidea}
+\end{frame}
+
+\begin{frame}{Our Navigation Stack: A Hybrid Solution}
+\small
+\begin{enumerate}
+\item Global A* or suitable kinematic planner on an inflated costmap.
+\item Local trajectory planner or controller using current obstacle observations.
+\item Trigger global replanning if the route is invalid, blocked, or progress stalls.
+\item Track dynamic objects and predict near-term occupancy when useful.
+\item Independent collision monitor and safety-rated hardware stop where required.
+\end{enumerate}
+\vspace{.4em}
+\begin{keyidea}Use more expensive planning when there is time to deliberate; use bounded-latency protective mechanisms when immediate intervention is required.\end{keyidea}
+\capstonesource{\href{https://docs.nav2.org/}{Nav2}: planner, controller, costmaps, behavior trees and collision monitor. Software collision monitoring alone is not a medical safety certification.}
+\end{frame}
+
+\section{Inference: From Sensors to Knowledge}
+\begin{frame}{A Working Sensor Is Not an Omniscient Sensor}
+\small
+\conceptlead{The CE team delivers observations; the AI team estimates hidden state.}
+\begin{tabular}{@{}p{.27\linewidth}p{.67\linewidth}@{}}
+\toprule Observation & What remains uncertain? \\ \midrule
+Wheel encoders & Slip and accumulated pose drift. \\
+IMU & Bias, noise, orientation integration. \\
+LiDAR & Map correspondence, occlusion, moving objects. \\
+RGB-D camera & Identity, object pose, depth error, occlusion. \\
+Force / proximity & Contact interpretation, sensor noise and limitations. \\
+\bottomrule
+\end{tabular}
+\begin{keyidea}Correct sensor operation does not imply perfect observations. The robot must maintain a belief state and model uncertainty.\end{keyidea}
+\end{frame}
+
+\begin{frame}[fragile]{First-Order Logic: What Is True in the Task Domain?}
+\small
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.52\textwidth}
+\textbf{Semantic facts (illustrative)}
+\begin{semiverbatim}\small
+Room(Room203)\\
+Patient(PatientA)\\
+LocatedIn(PatientA, Room105)\\
+Connected(Room105, HallwayA)\\
+Restricted(Room204)
+\end{semiverbatim}
+\end{column}
+\begin{column}{.45\textwidth}
+\textbf{Rules and constraints}
+\begin{itemize}
+\item Access permissions and task preconditions.
+\item Relations between objects and places.
+\item Explicit logical consistency checks.
+\item Unknown is not equivalent to false.
+\end{itemize}
+\end{column}
+\end{columns}
+\[
+\forall r\; Restricted(r)\land\neg Authorized(r)\Rightarrow Forbidden(r)
+\]
+\begin{keyidea}Logic models semantic relationships; it does not resolve the probability that a noisy observation is correct.\end{keyidea}
+\end{frame}
+
+\begin{frame}{Select the Inference Model for the Structure of the Evidence}
+\small
+\begin{tabular}{@{}p{.26\linewidth}p{.68\linewidth}@{}}
+\toprule Technique & Suitable task / assumption \\ \midrule
+Naive Bayes & Classify a discrete event; conditional feature independence given class. \\
+Bayesian network & Infer causes or context with dependencies, e.g., door blocked versus sensor failure. \\
+HMM / dynamic BN & Infer latent activity over time from noisy observations. \\
+Kalman filter & Estimate continuous linear-Gaussian state; covariance describes uncertainty. \\
+EKF / UKF & Approximate nonlinear dynamics or observations. \\
+Particle filter & Represent nonlinear, non-Gaussian or multimodal beliefs by samples. \\
+\bottomrule
+\end{tabular}
+\end{frame}
+
+\begin{frame}{Bayesian State Estimation: Predict, Then Correct}
+\small
+\conceptlead{The robot cannot observe its true pose directly.}
+\[
+\bar b_t(x_t)=\int p(x_t\mid x_{t-1},u_{t-1})b_{t-1}(x_{t-1})\,dx_{t-1}
+\]
+\[
+ b_t(x_t)=\eta\,p(z_t\mid x_t)\bar b_t(x_t)
+\]
+\begin{itemize}
+\item Motion model: propagate the previous belief using the command or measured motion.
+\item Sensor model: weight hypotheses according to new evidence.
+\item Kalman filters represent the belief using mean and covariance under their assumptions.
+\item Particle filters approximate the distribution with weighted samples.
+\end{itemize}
+\designquestion{If two corridors look identical to the robot, can a single Gaussian adequately represent both plausible poses?}
+\end{frame}
+
+\begin{frame}{AMCL: Localization in a Known Map}
+\lecturevisual[2.35in]{particles.png}
+\small
+\begin{itemize}
+\item Predict particles using odometry; reweight using LiDAR/map likelihoods.
+\item Resample and adapt the population to represent localization uncertainty.
+\item Monitor ambiguity, drift and the kidnapped robot problem; recover when necessary.
+\end{itemize}
+\capstonesource{\href{https://docs.nav2.org/configuration/packages/configuring-amcl.html}{Nav2 AMCL}. Figure is conceptual, not a measured experiment.}
+\end{frame}
+
+\begin{frame}{Kalman Filtering and AMCL Can Work Together}
+\lecturevisual[1.90in]{fusion.png}
+\small
+\begin{itemize}
+\item Fuse encoders and IMU to produce smooth local odometry.
+\item AMCL supplies global map alignment; avoid double-counting correlated evidence.
+\item SLAM is a different problem: jointly estimate pose and an unknown map.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Maintain Multiple Representations of the Same World}
+\small
+\begin{tabular}{@{}p{.27\linewidth}p{.67\linewidth}@{}}
+\toprule Representation & Contents \\ \midrule
+Metric map & Geometry, coordinate frames and physical distances. \\
+Occupancy / costmap & Occupancy estimates, obstacles and traversal costs. \\
+Belief state & Pose, object tracks and uncertainty. \\
+Semantic map & Rooms, doorways, object instances, relationships. \\
+Knowledge base & Permissions, rules and task preconditions. \\
+\bottomrule
+\end{tabular}
+\designquestion{The semantic map says Hallway A is accessible, but LiDAR sees an obstruction. Which representation controls the immediate motion decision, and which must be updated?}
+\end{frame}
+
+\section{Autonomy: Choosing What to Do}
+\begin{frame}{When Nobody Is Giving the Robot Commands}
+\small
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.58\textwidth}
+\lecturevisual[2.25in]{executive_policy.png}
+\end{column}
+\begin{column}{.39\textwidth}
+\begin{itemize}
+\item Deliver supplies or assist staff.
+\item Return to the charging station.
+\item Wait for an assignment.
+\item Request help or suspend an unsafe task.
+\end{itemize}
+\end{column}
+\end{columns}
+\begin{keyidea}Navigation solves how to get somewhere. The executive decides whether going there is useful at all.\end{keyidea}
+\end{frame}
+
+\begin{frame}{Model the Executive as an MDP}
+\small
+\[
+ s=(\text{location},\text{battery},\text{queue},\text{priority},\text{availability})
+\]
+\begin{itemize}
+\item Actions are high-level skills: accept assignment, charge, wait, request assistance.
+\item $P(s'\mid s,a)$ captures uncertain task outcomes, duration and energy use.
+\item $R(s,a,s')$ measures progress, delay and resource consumption.
+\item A state abstraction must retain information relevant to future decisions.
+\end{itemize}
+\[
+ V^*(s)=\max_a\sum_{s'}P(s'\mid s,a)\left[R(s,a,s')+\gamma V^*(s')\right]
+\]
+\begin{keyidea}An MDP is the problem formulation; Q-learning is one method for learning a policy for that problem.\end{keyidea}
+\end{frame}
+
+\begin{frame}{Planning a Policy Versus Learning a Policy}
+\small
+\begin{tabular}{@{}p{.27\linewidth}p{.67\linewidth}@{}}
+\toprule Approach & Engineering decision \\ \midrule
+Value / policy iteration & Known or estimated transition model; tractable abstract state space. \\
+Q-learning / SARSA & Learn from experience without explicitly estimating the full transition model. \\
+Deep Q-learning & Function approximation for larger observations/state spaces. \\
+MCTS & Online lookahead using a simulator or generative model. \\
+POMDP & Decisions based on beliefs when relevant state is only partially observed. \\
+Behavior tree & Explicit task orchestration, recovery and preemption; not an RL solver. \\
+\bottomrule
+\end{tabular}
+\designquestion{If we have a good simulator but limited real-world experience, where would we train and evaluate the policy?}
+\end{frame}
+
+\begin{frame}{Reward Engineering Is Not Safety Engineering}
+\small
+\[
+ r=\alpha\,\text{task completion}-\beta\,\text{delay}-\delta\,\text{energy}
+\]
+\begin{itemize}
+\item Excessive throughput reward can favor rushing or skipping verification.
+\item Excessive energy penalties can make the robot avoid useful tasks.
+\item Exploration in a hospital is not acceptable as an unconstrained training strategy.
+\item Train in simulation; measure generalization, shift, and failure cases before deployment.
+\item Enforce permissions, action masks and independent safety constraints outside the learned reward.
+\end{itemize}
+\begin{keyidea}Optimize performance within a permitted action space; never use learned utility as the sole arbiter of safety.\end{keyidea}
+\end{frame}
+
+\begin{frame}{Hierarchical Autonomy: Different Timescales}
+\small
+\begin{tabular}{@{}p{.21\linewidth}p{.35\linewidth}p{.37\linewidth}@{}}
+\toprule Level & Decision & Candidate method \\ \midrule
+Strategic & Which goal should we pursue? & MDP / RL / scheduling \\
+Tactical & Which skills accomplish the goal? & STRIPS / PDDL / behavior tree \\
+Operational & Which motion is feasible now? & A*, sampling, MPC \\
+Physical & How to execute the command? & Lower-level controls \\
+\bottomrule
+\end{tabular}
+\vspace{.7em}
+\begin{itemize}
+\item A skill has typed inputs, preconditions, success criteria, feedback and failure outcomes.
+\item An executive must support interruption, cancellation and reassignment.
+\item Long-duration skills can be modeled as temporally extended actions (semi-MDP/options).
+\end{itemize}
+\end{frame}
+
+\section{Computer Vision and Manipulation}
+\begin{frame}{What Output Does the Robot Actually Need?}
+\lecturevisual[2.35in]{vision_outputs.png}
+\small
+\begin{itemize}
+\item Classification answers what is present; detection adds image location.
+\item Segmentation identifies the pixels belonging to a class or instance.
+\item Pose estimation and depth connect the image to a physical coordinate frame.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Choosing a Neural Architecture Is a Deployment Decision}
+\small
+\begin{tabular}{@{}p{.28\linewidth}p{.66\linewidth}@{}}
+\toprule Model & Trade-off \\ \midrule
+Dense NN & Flattened pixels; many parameters, weak built-in spatial structure. \\
+CNN & Shared kernels and local spatial structure; efficient visual features. \\
+YOLO-style detector & Direct object detections with a latency/accuracy trade-off. \\
+U-Net-style network & Dense spatial predictions such as segmentation masks. \\
+Vision transformer & Global contextual modeling; compute depends on tokenization and architecture. \\
+Vision-language model & Open-vocabulary interpretation; uncertain grounding and latency. \\
+\bottomrule
+\end{tabular}
+\begin{keyidea}Choose the model by output representation, accuracy, calibration, latency and device constraints, not simply benchmark rank.\end{keyidea}
+\end{frame}
+
+\begin{frame}{From Neural Predictions to Symbolic Facts}
+\small
+\conceptlead{A detection is evidence, not a verified fact.}
+\[
+\text{Image}\rightarrow\text{Detection}\rightarrow\text{Depth/Pose}\rightarrow\text{Track}\rightarrow\text{Semantic fact}
+\]
+\begin{itemize}
+\item Convert observations to the shared spatial frame using timestamped transforms.
+\item Associate detections with persistent identities across frames.
+\item Track uncertainty, confidence calibration, occlusion and stale information.
+\item Use another observation or human clarification when uncertainty affects a consequential action.
+\end{itemize}
+\designquestion{Should a detector with high confidence alone authorize a robot to interact with a person? What additional evidence and rules are needed?}
+\end{frame}
+
+\begin{frame}{Manipulation Is Still a Search Problem}
+\small
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.56\textwidth}
+\lecturevisual[2.25in]{configuration_space.png}
+\end{column}
+\begin{column}{.41\textwidth}
+\begin{itemize}
+\item State $q=(q_1,\ldots,q_n)$ contains joint positions.
+\item Inverse kinematics maps a target pose to candidate configurations.
+\item Reject joint-limit and collision-violating configurations.
+\item RRT/RRT* or PRM search feasible configuration-space paths.
+\end{itemize}
+\end{column}
+\end{columns}
+\begin{keyidea}A feasible task-level action requires a feasible motion-level realization.\end{keyidea}
+\capstonesource{\href{https://moveit.picknik.ai/}{MoveIt 2}: planning scene, collision checking and motion planning.}
+\end{frame}
+
+\section{Natural Language: Human Instructions to Actions}
+\begin{frame}{The Nurse Is Not a Programmer}
+\small
+\begin{block}{Request}
+``Pick up the patient and move them to Room 203.''
+\end{block}
+\begin{itemize}
+\item Which patient? What does ``pick up'' mean in this clinical context?
+\item Is the request authorized? Is the transfer equipment appropriate?
+\item Is Room 203 a valid and available destination?
+\item What if the patient cannot be transferred under current conditions?
+\end{itemize}
+\begin{keyidea}Language specifies an intended goal, not a motor command or evidence of authorization.\end{keyidea}
+\note{This is a hypothetical medically validated patient-transfer system, not a claim about PR2 capabilities. The clinical workflow remains subject to trained staff and equipment requirements.}
+\end{frame}
+
+\begin{frame}{Which NLP System Is Appropriate?}
+\small
+\begin{tabular}{@{}p{.28\linewidth}p{.66\linewidth}@{}}
+\toprule Approach & Trade-off \\ \midrule
+Regex / grammar & Predictable for restricted command syntax; brittle with paraphrases. \\
+Intent classifier + NER & Efficient for finite task types; limited composition and ambiguity handling. \\
+Semantic parsing & Produces formal meaning; requires domain schema and grounding. \\
+Small language model & Flexible interpretation with possible on-device inference; must validate outputs. \\
+Larger LLM / VLM & Richer instructions and context; higher compute, privacy and verification costs. \\
+\bottomrule
+\end{tabular}
+\designquestion{If there are only 30 authorized skills, do we need a large general-purpose model or a small domain-tuned intent parser?}
+\end{frame}
+
+\begin{frame}[fragile]{A Small LLM Should Return a Typed Intent}
+\small
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.48\textwidth}
+\begin{verbatim}
+{
+  "intent": "transfer_patient",
+  "patient": null,
+  "destination": "Room203",
+  "needs_clarification": true
+}
+\end{verbatim}
+\end{column}
+\begin{column}{.49\textwidth}
+\begin{itemize}
+\item Constrained decoding or a schema-defined function interface.
+\item Resolve identifiers against the semantic world model.
+\item Ask for clarification when required arguments are unknown.
+\item Verify identity, authority and feasibility independently of model output.
+\end{itemize}
+\end{column}
+\end{columns}
+\begin{keyidea}No arbitrary generated Python, shell commands, or direct actuator access. Only validated calls to an allowlisted skill interface.\end{keyidea}
+\end{frame}
+
+\begin{frame}{From Intent to Symbolic Task Planning}
+\small
+\textbf{Abstract skill:} $TransferPatient(p,d)$
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.49\textwidth}
+\textbf{Required preconditions}
+\begin{itemize}
+\item Confirmed identity and destination.
+\item Authorized transfer and clinical clearance.
+\item Appropriate validated equipment and qualified supervision as required.
+\item Feasible route and destination readiness.
+\end{itemize}
+\end{column}
+\begin{column}{.48\textwidth}
+\textbf{Effects on verified success}
+\begin{itemize}
+\item $LocatedIn(p,d)$ becomes true.
+\item Prior location fact is removed.
+\item $TransferCompleted(p)$ becomes true.
+\item Execution failure does not assert these effects.
+\end{itemize}
+\end{column}
+\end{columns}
+\begin{keyidea}STRIPS/PDDL-style operators and task-and-motion planning connect goals to feasible skills.\end{keyidea}
+\end{frame}
+
+\begin{frame}{Ground Language in Skills: SayCan as a Research Example}
+\small
+\conceptlead{A plausible action in language may be impossible for the robot.}
+\[
+ a^*=\arg\max_{a\in\mathcal A_{\mathrm{allowed}}}
+ \underbrace{p_{\mathrm{LM}}(a\mid g,h)}_{\text{instruction relevance}}
+ \underbrace{v(a,s)}_{\text{estimated skill feasibility}}
+\]
+\begin{itemize}
+\item $g$: human goal; $h$: prior steps; $s$: observed or estimated world state.
+\item The language model scores candidate skills; an affordance/value model estimates ability to execute them.
+\item Choose from a known skill vocabulary, observe results and repeat.
+\item Our design additionally requires independent authorization and hard safety checks.
+\end{itemize}
+\capstonesource{Ahn et al. (2022), \href{https://say-can.github.io/}{Do As I Can, Not As I Say: Grounding Language in Robotic Affordances}. Equation is a simplified conceptual illustration.}
+\end{frame}
+
+\begin{frame}{The Language Interface We Would Actually Build}
+\lecturevisual[1.80in]{language_pipeline.png}
+\small
+\begin{keyidea}A flexible language interface proposes goals; a bounded skill vocabulary and independent validation control execution.\end{keyidea}
+\end{frame}
+
+\section{Integration: The Complete Case Study}
+\begin{frame}{Trace One Request Through the Entire System}
+\lecturevisual[1.65in]{execution_loop.png}
+\small
+\begin{itemize}
+\item NLP extracts a goal; semantic grounding resolves references.
+\item Logic checks preconditions; task planning chooses an authorized skill sequence.
+\item Inference estimates state; navigation and motion planning execute feasible skills.
+\item Observe outcomes before updating the knowledge base or selecting another task.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{What Happens When the World Changes?}
+\small
+\begin{tabular}{@{}p{.36\linewidth}p{.58\linewidth}@{}}
+\toprule Failure scenario & System response \\ \midrule
+Hallway blocked & Replan or wait; do not force progress. \\
+Pedestrian enters path & Protective stop or safe yield; update motion prediction. \\
+Localization becomes unreliable & Suspend risky motion; relocalize or request help. \\
+Multiple possible patients & Clarify; do not infer identity from language alone. \\
+Battery insufficient & Reject, defer, or preempt using resource-aware policy. \\
+Unsupported LLM action & Reject schema/capability violation. \\
+Emergency task arrives & Assess priority and whether current skill can safely preempt. \\
+\bottomrule
+\end{tabular}
+\begin{keyidea}The recovery behavior is part of the intelligent architecture, not an afterthought.\end{keyidea}
+\end{frame}
+
+\begin{frame}{How Would We Validate Our Architecture?}
+\small
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.48\textwidth}
+\textbf{Subsystem metrics}
+\begin{itemize}
+\item Planning latency and path cost.
+\item Localization error and calibration.
+\item Detection precision/recall, pose error.
+\item Intent accuracy and clarification rate.
+\end{itemize}
+\end{column}
+\begin{column}{.48\textwidth}
+\textbf{System metrics}
+\begin{itemize}
+\item Task completion, energy, intervention rate.
+\item Safety violations and near misses in testing.
+\item Recovery success under injected faults.
+\item Worst-case latency and stale-message behavior.
+\end{itemize}
+\end{column}
+\end{columns}
+\vspace{.5em}
+\begin{keyidea}Start with simulation, unit tests, integration tests and fault injection; deployment around patients requires separate clinical, regulatory and safety validation.\end{keyidea}
+\end{frame}
+
+\begin{frame}{The Whole Course in One Intelligent System}
+\small
+\begin{tabular}{@{}p{.30\linewidth}p{.64\linewidth}@{}}
+\toprule Course topic & Contribution to our robot \\ \midrule
+Search and optimization & Global paths, local trajectories and motion planning. \\
+CSP and logic & Feasible actions, access rules and task preconditions. \\
+Probability and inference & Sensor fusion, belief, localization and world state. \\
+MDPs and RL & Autonomous goal selection and policy improvement. \\
+Neural networks & Visual perception and learned representations. \\
+NLP and language models & Human goals, grounding and structured task intent. \\
+Agents & Coordinate decisions, observations, actions and feedback. \\
+\bottomrule
+\end{tabular}
+\end{frame}
+
+\begin{frame}{What Is Artificial Intelligence?}
+\large
+Is our robot intelligent because it searches? Because it learns? Because it reasons? Because it understands language?
+\vspace{.8em}
+\begin{keyidea}The most important lesson of this course is not how to implement any single AI algorithm, but how to recognize which form of intelligence a problem requires.\end{keyidea}
+\vspace{.6em}
+\small
+The challenge of applied AI is engineering a system in which multiple imperfect algorithms collectively produce useful, reliable and intelligent behavior.
+\end{frame}
+
+\begin{frame}{Further Reading and Implementation Resources}
+\small
+\begin{itemize}
+\item \href{https://robots.ros.org/PR2/}{ROS Robot Catalog: PR2} -- historical platform.
+\item \href{https://docs.ros.org/}{ROS 2 documentation} and \href{https://docs.ros.org/en/rolling/p/rclpy/}{rclpy} -- middleware and Python client.
+\item \href{https://docs.nav2.org/}{Nav2 documentation} -- navigation, behavior trees and AMCL.
+\item \href{https://moveit.picknik.ai/}{MoveIt 2 documentation} -- motion planning and manipulation.
+\item \href{https://arxiv.org/abs/2204.01691}{Ahn et al., Do As I Can, Not As I Say (2022)} -- language grounding and skill affordances.
+\item Russell and Norvig, \emph{Artificial Intelligence: A Modern Approach}, 4th ed. -- course foundations.
+\end{itemize}
+\capstonesource{All 11 figures are original conceptual illustrations; no experimental results or real patient data are depicted.}
+\end{frame}
 \end{document}
