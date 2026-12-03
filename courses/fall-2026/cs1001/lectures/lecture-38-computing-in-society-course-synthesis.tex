@@ -1,54 +1,556 @@
 \documentclass[aspectratio=169]{beamer}
-\input{../../common/preamble.tex}
-
+% Compatible with the CS 1001 shared preamble; standalone fallback below.
+\newif\iflThirtyEightPreamble
+\IfFileExists{../../common/preamble.tex}{\lThirtyEightPreambletrue}{\lThirtyEightPreamblefalse}
+\iflThirtyEightPreamble
+  \input{../../common/preamble.tex}
+\else
+  \usetheme{default}
+  \definecolor{CPGreen}{HTML}{154734}
+  \setbeamercolor{structure}{fg=CPGreen}
+  \setbeamercolor{block title}{fg=white,bg=CPGreen}
+  \setbeamercolor{block body}{bg=CPGreen!6}
+  \setbeamertemplate{navigation symbols}{}
+  \setbeamertemplate{footline}[frame number]
+  \newcommand{\coursenumber}[1]{\def\courseNum{#1}}
+  \newcommand{\coursetitle}[1]{\def\courseTitle{#1}}
+  \newcommand{\lecturenumber}[1]{\def\lectureNum{#1}}
+  \newcommand{\lecturetitle}[1]{\def\lectureTitle{#1}}
+  \newcommand{\lecturedate}[1]{\def\lectureDate{#1}}
+  \newcommand{\courseunit}[1]{\def\courseUnit{#1}}
+  \newcommand{\makedecktitle}{\begin{frame}[plain]\vfill{\large\courseNum\enspace|\enspace\courseTitle}\par\medskip{\Huge\ttfamily Lecture \lectureNum}\par\medskip{\LARGE\lectureTitle}\par\bigskip{\small\courseUnit\par\lectureDate}\vfill\end{frame}}
+  \newcommand{\sectionframe}[1]{\begin{frame}[plain]\vfill{\LARGE\ttfamily #1}\vfill\end{frame}}
+  \newenvironment{keyidea}{\begin{block}{Key idea}}{\end{block}}
+\fi
+\usepackage{fancyvrb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{tabularx}
+\definecolor{LectureGold}{HTML}{BD8B13}
+\setbeamersize{text margin left=.42in,text margin right=.42in}
 \coursenumber{CS 1001}
 \coursetitle{Introduction to Computing}
 \lecturenumber{38}
 \lecturetitle{Computing in Society + Course Synthesis}
-\lecturedate{December 4, 2026}
-\courseunit{14. Large Programs and Computing Applications}
-
+\lecturedate{December 4, 2026} % Assumed from course M/W/F schedule.
+\courseunit{Computing in Society + Course Synthesis}
 \begin{document}
-
 \makedecktitle
-
-\begin{frame}{Today}
-  \begin{itemize}
-    \item Course unit: \CourseUnit
-    \item Big idea: Computing in Society + Course Synthesis
-    \item Placeholder for announcements and context.
-  \end{itemize}
+% Suggested pacing: field map (14 min), society (17 min), synthesis (19 min).
+% The campus shuttle scenario and all diagrams are original teaching examples.
+\begin{frame}[fragile]{Today: the bigger picture}
+\small
+\begin{itemize}
+\item Map the major areas of computer science and recognize how they overlap.
+\item Examine the benefits, risks, and responsibilities of computing in society.
+\item Connect the semester's programming concepts through one realistic system.
+\item Recognize what you can do now and what you can learn next.
+\end{itemize}
+\begin{keyidea}\small Programming is a tool. Computer science is the study of computation and its possibilities, limitations, and consequences.\end{keyidea}
 \end{frame}
-
-\begin{frame}{Learning Goals}
-  \begin{itemize}
-    \item Define the key vocabulary for this lecture.
-    \item Work through one representative example.
-    \item Connect today's idea to the previous and next class meetings.
-  \end{itemize}
+\sectionframe{Part 1: The field of computing}
+% What is computer science, and where does this course fit?  |  14 minutes
+\begin{frame}[fragile]{Computer science is bigger than coding}
+\small
+\begin{itemize}
+\item Programming: expressing a solution so a computer can execute it.
+\item Computer science: studying computation, information, algorithms, systems, and their interaction with people.
+\item Software engineering: building and maintaining useful, reliable software over time.
+\item These are related, not interchangeable.
+\end{itemize}
+\begin{keyidea}\small A programmer writes instructions. A computer scientist also asks which instructions are possible, efficient, reliable, and appropriate.\end{keyidea}
 \end{frame}
-
-\begin{frame}{Core Ideas}
-  \placeholdernote
-  \begin{itemize}
-    \item Main concept 1.
-    \item Main concept 2.
-    \item Main concept 3.
-  \end{itemize}
+\begin{frame}[fragile]{Computing disciplines: related, not identical}
+\small
+\begin{itemize}
+\item Computer science (CS): algorithms, computation, software and systems.
+\item Computer engineering (CE): hardware--software interfaces, embedded systems, processors.
+\item Software engineering (SE): requirements, design, testing, deployment and maintenance.
+\item Information systems (IS) and information technology (IT): organizational needs and technology operations.
+\item Data science: statistical reasoning, data analysis and computational modeling.
+\end{itemize}
+\begin{keyidea}\small Boundaries overlap; departments, degrees and job titles vary.\end{keyidea}
 \end{frame}
-
-\begin{frame}{Example or Activity}
-  \begin{block}{In class}
-    Add a short worked example, code trace, proof sketch, discussion prompt, or board activity here.
-  \end{block}
+\begin{frame}[fragile]{The field map: 17 knowledge areas}
+\small
+\begin{center}\begin{tikzpicture}[x=1cm,y=1cm]
+\node[fill=structure.fg,text=white,font=\scriptsize\bfseries,align=center,minimum width=3.15cm,minimum height=.65cm] at (1.58,0.0){Foundations};
+\node[draw=structure.fg,fill=structure.fg!5,text width=9.5cm,minimum height=.65cm,align=left,font=\scriptsize,anchor=west,inner xsep=5pt] at (3.22,0.0){Algorithms  /  Math/statistics  /  Programming languages};
+\node[fill=structure.fg,text=white,font=\scriptsize\bfseries,align=center,minimum width=3.15cm,minimum height=.65cm] at (1.58,-0.9){Software};
+\node[draw=structure.fg,fill=structure.fg!5,text width=9.5cm,minimum height=.65cm,align=left,font=\scriptsize,anchor=west,inner xsep=5pt] at (3.22,-0.9){Development fundamentals  /  Engineering  /  Specialized platforms};
+\node[fill=structure.fg,text=white,font=\scriptsize\bfseries,align=center,minimum width=3.15cm,minimum height=.65cm] at (1.58,-1.8){Systems};
+\node[draw=structure.fg,fill=structure.fg!5,text width=9.5cm,minimum height=.65cm,align=left,font=\scriptsize,anchor=west,inner xsep=5pt] at (3.22,-1.8){Architecture  /  Systems fundamentals  /  OS  /  Networks  /  Parallel/distributed};
+\node[fill=structure.fg,text=white,font=\scriptsize\bfseries,align=center,minimum width=3.15cm,minimum height=.65cm] at (1.58,-2.7){Data \& intelligence};
+\node[draw=structure.fg,fill=structure.fg!5,text width=9.5cm,minimum height=.65cm,align=left,font=\scriptsize,anchor=west,inner xsep=5pt] at (3.22,-2.7){Data management  /  AI  /  Security};
+\node[fill=structure.fg,text=white,font=\scriptsize\bfseries,align=center,minimum width=3.15cm,minimum height=.65cm] at (1.58,-3.6){People \& visuals};
+\node[draw=structure.fg,fill=structure.fg!5,text width=9.5cm,minimum height=.65cm,align=left,font=\scriptsize,anchor=west,inner xsep=5pt] at (3.22,-3.6){HCI  /  Graphics/interactive techniques  /  Society/ethics/profession};
+\end{tikzpicture}\end{center}
+\begin{keyidea}\small This is a teaching grouping of the CS2023 knowledge areas, not an official hierarchy. Ethics crosses every group.\end{keyidea}
+% Source: https://csed.acm.org/knowledge-areas/
 \end{frame}
-
-\begin{frame}{Wrap-Up}
-  \begin{itemize}
-    \item What should students be able to do after today?
-    \item What should they practice before the next meeting?
-    \item What question should they bring to class next time?
-  \end{itemize}
+\begin{frame}[fragile]{Foundations: what can be computed?}
+\small
+\begin{itemize}
+\item Algorithmic Foundations: design and analyze search, sorting, graphs and other algorithms.
+\item Mathematical and Statistical Foundations: logic, discrete mathematics, probability and statistics.
+\item Foundations of Programming Languages: how languages express computation and what programs mean.
+\end{itemize}
+\begin{keyidea}\small From CS 1001: tracing expressions, searching lists, sorting, recursion and reasoning about correctness.\end{keyidea}
+% Source: https://csed.acm.org/knowledge-areas/
 \end{frame}
-
+\begin{frame}[fragile]{Software: how do we build it?}
+\small
+\begin{itemize}
+\item Software Development Fundamentals: programming, data structures, debugging and testing.
+\item Software Engineering: coordinating requirements, design, teams, quality and maintenance.
+\item Specialized Platform Development: software for particular environments, such as mobile or web platforms.
+\end{itemize}
+\begin{keyidea}\small From CS 1001: functions, interfaces, classes, decomposition, exceptions and tests.\end{keyidea}
+% Source: https://csed.acm.org/knowledge-areas/
+\end{frame}
+\begin{frame}[fragile]{Systems: how does computation run?}
+\small
+\begin{itemize}
+\item Architecture and Organization: processors, memory and machine instructions.
+\item Systems Fundamentals: how hardware and software cooperate.
+\item Operating Systems: scheduling, memory, storage and resource isolation.
+\item Networking and Communication: information exchange between machines.
+\item Parallel and Distributed Computing: cooperating processes, machines and concurrent work.
+\end{itemize}
+\begin{keyidea}\small From CS 1001: variables, references, files and programs that depend on external resources.\end{keyidea}
+% Source: https://csed.acm.org/knowledge-areas/
+\end{frame}
+\begin{frame}[fragile]{Data, intelligence and protection}
+\small
+\begin{itemize}
+\item Data Management: organize, query, preserve and retrieve data.
+\item Artificial Intelligence: search, reasoning, learning, perception and decision-making.
+\item Security: protect confidentiality, integrity and availability of computing resources.
+\end{itemize}
+\begin{keyidea}\small From CS 1001: structured data, CSV/JSON, algorithms, validation and exceptions.\end{keyidea}
+% Source: https://csed.acm.org/knowledge-areas/
+\end{frame}
+\begin{frame}[fragile]{People, interfaces and visual computing}
+\small
+\begin{itemize}
+\item Human-Computer Interaction: design and evaluate interactions for real people.
+\item Graphics and Interactive Techniques: represent, render and manipulate visual information.
+\item Society, Ethics, and the Profession: examine impacts, responsibilities and professional judgment.
+\end{itemize}
+\begin{keyidea}\small From CS 1001: user input, clear output, images, and decisions about what a program should do.\end{keyidea}
+% Source: https://csed.acm.org/knowledge-areas/
+\end{frame}
+\begin{frame}[fragile]{Intersections create specializations}
+\small
+\begin{itemize}
+\item Robotics = AI + systems + graphics/perception + engineering.
+\item Computer vision = images + AI + mathematical foundations.
+\item Cybersecurity = networks + systems + algorithms + human behavior.
+\item Scientific computing = mathematics + algorithms + domain science.
+\item Game development = graphics + AI + systems + software engineering.
+\end{itemize}
+\begin{keyidea}\small A specialization is often a combination of foundations, not a separate island.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{One system, many disciplines}
+\small
+\begin{itemize}
+\item A campus shuttle app shows arrival estimates and accessible vehicle information.
+\item A database stores stops and schedules; network services receive updates.
+\item Algorithms select routes; AI could predict delays.
+\item Interfaces help riders understand uncertain information; security protects the system.
+\item Engineers test, deploy and maintain the service.
+\end{itemize}
+\begin{center}\begin{tikzpicture}[x=1cm,y=1cm]
+\node[draw=structure.fg,rounded corners=2pt,fill=structure.fg!7,align=center,text width=2.18cm,minimum height=1.1cm,font=\scriptsize] (n0) at (0.0,0){\textbf{Vehicle}\\Location and status};
+\node[draw=structure.fg,rounded corners=2pt,fill=structure.fg!7,align=center,text width=2.18cm,minimum height=1.1cm,font=\scriptsize] (n1) at (2.57,0){\textbf{Network}\\Updates};
+\draw[-{Latex[length=1.4mm]},draw=structure.fg] (n0.east)--(n1.west);
+\node[draw=structure.fg,rounded corners=2pt,fill=structure.fg!7,align=center,text width=2.18cm,minimum height=1.1cm,font=\scriptsize] (n2) at (5.14,0){\textbf{Data service}\\Schedules and records};
+\draw[-{Latex[length=1.4mm]},draw=structure.fg] (n1.east)--(n2.west);
+\node[draw=structure.fg,rounded corners=2pt,fill=structure.fg!7,align=center,text width=2.18cm,minimum height=1.1cm,font=\scriptsize] (n3) at (7.709999999999999,0){\textbf{Algorithm}\\Estimate arrivals};
+\draw[-{Latex[length=1.4mm]},draw=structure.fg] (n2.east)--(n3.west);
+\node[draw=structure.fg,rounded corners=2pt,fill=structure.fg!7,align=center,text width=2.18cm,minimum height=1.1cm,font=\scriptsize] (n4) at (10.28,0){\textbf{Rider interface}\\Text and map};
+\draw[-{Latex[length=1.4mm]},draw=structure.fg] (n3.east)--(n4.west);
+\end{tikzpicture}\end{center}
+\end{frame}
+\begin{frame}[fragile]{Activity: match a problem to a field}
+\small
+\begin{itemize}
+\item Which fields would help solve each problem?
+\item A. Make arrival predictions more accurate.
+\item B. Prevent unauthorized access to shuttle telemetry.
+\item C. Design an interface usable with a screen reader.
+\item D. Keep the service running when a server fails.
+\end{itemize}
+\begin{keyidea}\small There is often more than one reasonable answer. Explain the contribution of each field.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Activity: possible answers}
+\small
+\begin{itemize}
+\item A. AI, statistical foundations and data management.
+\item B. Security, networking and software engineering.
+\item C. Human-computer interaction and software engineering.
+\item D. Parallel/distributed computing, operating systems and software engineering.
+\end{itemize}
+\begin{keyidea}\small The point is not memorizing labels; it is understanding how expertise fits together.\end{keyidea}
+\end{frame}
+\sectionframe{Part 2: Computing in society}
+% Technical decisions are also human decisions.  |  17 minutes
+\begin{frame}[fragile]{Software changes the world}
+\small
+\begin{itemize}
+\item Computing supports healthcare, education, transportation, science, entertainment and communication.
+\item It can reduce repetitive work, improve access and enable discoveries.
+\item It can also amplify mistakes, expose sensitive information and create new dependencies.
+\item Scale makes even a small design choice consequential.
+\end{itemize}
+\begin{keyidea}\small A useful system is not automatically a beneficial system for everyone.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Who are the stakeholders?}
+\small
+\begin{itemize}
+\item Stakeholders include people who use a system, maintain it, are affected by it, or cannot access it.
+\item Shuttle riders: reliable arrival estimates and accessible information.
+\item Drivers and operators: safe schedules, manageable workloads and useful diagnostics.
+\item University and community: affordability, privacy, safety and fair access.
+\end{itemize}
+\begin{center}\begin{tikzpicture}[x=1cm,y=1cm]
+\node[draw=structure.fg,rounded corners=2pt,fill=structure.fg!7,align=center,text width=2.18cm,minimum height=1.1cm,font=\scriptsize] (n0) at (0.0,0){\textbf{Riders}\\Access and reliability};
+\node[draw=structure.fg,rounded corners=2pt,fill=structure.fg!7,align=center,text width=2.18cm,minimum height=1.1cm,font=\scriptsize] (n1) at (2.57,0){\textbf{Drivers}\\Safety and workload};
+\node[draw=structure.fg,rounded corners=2pt,fill=structure.fg!7,align=center,text width=2.18cm,minimum height=1.1cm,font=\scriptsize] (n2) at (5.14,0){\textbf{Operators}\\Service and maintenance};
+\node[draw=structure.fg,rounded corners=2pt,fill=structure.fg!7,align=center,text width=2.18cm,minimum height=1.1cm,font=\scriptsize] (n3) at (7.709999999999999,0){\textbf{Community}\\Equity and privacy};
+\end{tikzpicture}\end{center}
+\end{frame}
+\begin{frame}[fragile]{Correctness versus responsibility}
+\small
+\begin{itemize}
+\item A program may execute exactly as specified and still produce an undesirable outcome.
+\item Example: rank bus stops solely by number of current app users.
+\item That rule could systematically favor riders who own smartphones or have reliable connectivity.
+\item The code may be correct; the objective and data may be incomplete.
+\end{itemize}
+\begin{keyidea}\small Ask both: Did we build the system right? Did we build the right system?\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Bias can enter at several points}
+\small
+\begin{itemize}
+\item Data collection: whose experiences are missing?
+\item Representation: which measurements stand in for the real problem?
+\item Algorithm: what objective or rule is optimized?
+\item Deployment: who receives the benefits and who bears errors?
+\item Feedback: can the system reinforce its own previous choices?
+\end{itemize}
+\begin{center}\begin{tikzpicture}[x=1cm,y=1cm]
+\node[draw=structure.fg,rounded corners=2pt,fill=structure.fg!7,align=center,text width=2.18cm,minimum height=1.1cm,font=\scriptsize] (n0) at (0.0,0){\textbf{Collect}\\Who is missing?};
+\node[draw=structure.fg,rounded corners=2pt,fill=structure.fg!7,align=center,text width=2.18cm,minimum height=1.1cm,font=\scriptsize] (n1) at (2.57,0){\textbf{Represent}\\What is measured?};
+\draw[-{Latex[length=1.4mm]},draw=structure.fg] (n0.east)--(n1.west);
+\node[draw=structure.fg,rounded corners=2pt,fill=structure.fg!7,align=center,text width=2.18cm,minimum height=1.1cm,font=\scriptsize] (n2) at (5.14,0){\textbf{Optimize}\\What is rewarded?};
+\draw[-{Latex[length=1.4mm]},draw=structure.fg] (n1.east)--(n2.west);
+\node[draw=structure.fg,rounded corners=2pt,fill=structure.fg!7,align=center,text width=2.18cm,minimum height=1.1cm,font=\scriptsize] (n3) at (7.709999999999999,0){\textbf{Deploy}\\Who is affected?};
+\draw[-{Latex[length=1.4mm]},draw=structure.fg] (n2.east)--(n3.west);
+\node[draw=structure.fg,rounded corners=2pt,fill=structure.fg!7,align=center,text width=2.18cm,minimum height=1.1cm,font=\scriptsize] (n4) at (10.28,0){\textbf{Review}\\What changes?};
+\draw[-{Latex[length=1.4mm]},draw=structure.fg] (n3.east)--(n4.west);
+\end{tikzpicture}\end{center}
+\end{frame}
+\begin{frame}[fragile]{Example: an apparently reasonable rule}
+\small
+\begin{itemize}
+\item Suppose three stops have 40, 30 and 5 recorded app requests per hour.
+\item A policy that prioritizes only requests sends fewer shuttles to the third stop.
+\item But the third stop may serve riders who do not use the app or who need accessible transport.
+\item Collect additional evidence before equating app activity with demand.
+\end{itemize}
+\begin{keyidea}\small An observed number is a measurement, not necessarily the thing we intend to measure.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Fairness: what should we optimize?}
+\small
+\begin{itemize}
+\item Equal frequency: give every stop the same service.
+\item Demand-based frequency: send more vehicles to heavily used stops.
+\item Needs-based frequency: account for mobility needs and alternative transportation.
+\item Each objective has tradeoffs; no single rule resolves every conflict.
+\end{itemize}
+\begin{keyidea}\small Define the goal, identify affected people, measure outcomes and revisit the decision.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Privacy: collect less, protect more}
+\small
+\begin{itemize}
+\item A shuttle app may need a stop identifier to estimate arrival time.
+\item It usually does not need a permanent record of a rider's precise location.
+\item Use data for a specified purpose; limit access and retention.
+\item Consider how combining records could identify someone even without a name.
+\end{itemize}
+\begin{keyidea}\small Data minimization means collecting only what is necessary for a legitimate purpose.\end{keyidea}
+% Source: https://www.acm.org/code-of-ethics
+\end{frame}
+\begin{frame}[fragile]{Security and reliability}
+\small
+\begin{itemize}
+\item Confidentiality: prevent unauthorized disclosure.
+\item Integrity: prevent unauthorized or incorrect changes.
+\item Availability: keep the system usable when needed.
+\item Validate inputs, handle failures, restrict permissions and monitor errors.
+\end{itemize}
+\begin{keyidea}\small Security and reliability require ongoing maintenance, not just a final test.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Accessibility and inclusive design}
+\small
+\begin{itemize}
+\item A map alone may not communicate useful information to everyone.
+\item Offer text arrival estimates, meaningful labels and keyboard navigation.
+\item Do not rely on color alone; support screen readers and readable contrast.
+\item Provide a useful fallback for people without a smartphone or reliable connection.
+\end{itemize}
+\begin{keyidea}\small Accessibility is part of the design, not a decorative feature.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Automation and accountability}
+\small
+\begin{itemize}
+\item Automation can make repetitive decisions faster and more consistent.
+\item It can also make failures difficult to notice or challenge.
+\item Communicate uncertainty and limitations; preserve appropriate human oversight.
+\item Give affected people a way to report problems, appeal decisions or obtain help.
+\end{itemize}
+\begin{keyidea}\small A computer system does not eliminate human responsibility.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{The environmental and economic dimensions}
+\small
+\begin{itemize}
+\item Computing consumes energy, hardware, network resources and human labor.
+\item Efficiency can reduce costs and waste, but cheaper computing can also increase use.
+\item Automation changes tasks, skills and opportunities; impacts differ among groups.
+\item Consider maintainability, repair, accessibility and long-term support.
+\end{itemize}
+\begin{keyidea}\small Evaluate a system across its lifetime, not only at launch.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Professional responsibilities}
+\small
+\begin{itemize}
+\item The ACM Code of Ethics emphasizes public benefit and minimizing harm.
+\item Be honest about what a system can and cannot do.
+\item Respect privacy, fairness, confidentiality and intellectual work.
+\item Seek review, disclose limitations and report serious risks responsibly.
+\end{itemize}
+\begin{keyidea}\small Ethical reasoning belongs throughout design, implementation, testing and deployment.\end{keyidea}
+% Source: https://www.acm.org/code-of-ethics
+\end{frame}
+\begin{frame}[fragile]{Discussion: should we deploy it?}
+\small
+\begin{itemize}
+\item The shuttle team reports a good average arrival prediction error.
+\item Predictions are much worse for a remote stop used by students with limited mobility.
+\item What additional information should the team collect?
+\item What should users see when the prediction is uncertain?
+\item What alternatives are available: fix, limit, delay or redesign the release?
+\end{itemize}
+\begin{keyidea}\small A strong answer identifies stakeholders, evidence, tradeoffs and a concrete mitigation.\end{keyidea}
+\end{frame}
+\sectionframe{Part 3: Course synthesis}
+% Everything we learned is part of a larger design process.  |  19 minutes
+\begin{frame}[fragile]{The semester in one view}
+\small
+\begin{center}\begin{tikzpicture}[x=1cm,y=1cm]
+\node[draw=structure.fg,rounded corners=2pt,fill=structure.fg!6,align=center,text width=3.7cm,minimum height=1.18cm,font=\scriptsize] at (0.0,0.0){\textbf{Evaluate}\\Expressions  /  types  /  tracing};
+\node[draw=structure.fg,rounded corners=2pt,fill=structure.fg!6,align=center,text width=3.7cm,minimum height=1.18cm,font=\scriptsize] at (4.3,0.0){\textbf{Compose}\\Functions  /  decisions  /  tests};
+\node[draw=structure.fg,rounded corners=2pt,fill=structure.fg!6,align=center,text width=3.7cm,minimum height=1.18cm,font=\scriptsize] at (8.6,0.0){\textbf{Represent}\\Lists  /  objects  /  mutation};
+\node[draw=structure.fg,rounded corners=2pt,fill=structure.fg!6,align=center,text width=3.7cm,minimum height=1.18cm,font=\scriptsize] at (0.0,-1.45){\textbf{Process}\\Iteration  /  search  /  sort  /  fold};
+\node[draw=structure.fg,rounded corners=2pt,fill=structure.fg!6,align=center,text width=3.7cm,minimum height=1.18cm,font=\scriptsize] at (4.3,-1.45){\textbf{Integrate}\\Strings  /  files  /  exceptions};
+\node[draw=structure.fg,rounded corners=2pt,fill=structure.fg!6,align=center,text width=3.7cm,minimum height=1.18cm,font=\scriptsize] at (8.6,-1.45){\textbf{Design}\\Decomposition  /  images  /  recursion};
+\end{tikzpicture}\end{center}
+\begin{keyidea}\small We moved from evaluating expressions to designing robust programs that transform data and serve a purpose.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Case study: shuttle arrival report}
+\small
+\begin{itemize}
+\item Input: a simple CSV-like file containing stop names and estimated minutes.
+\item Goal: report the earliest valid arrival estimate and flag invalid rows.
+\item Constraints: nonempty stop names, nonnegative integer minutes, invalid rows reported.
+\item Never treat missing or invalid data as a shuttle arriving now.
+\end{itemize}
+\begin{keyidea}\small This is a small educational subsystem, not a real-time prediction engine.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Step 1: choose a representation}
+\small
+\begin{itemize}
+\item A record contains a stop name and a number of minutes.
+\item A list represents a collection of records; order and duplicates may matter.
+\item A tuple can represent a simple immutable record; a class can represent richer behavior.
+\item The data representation determines which operations are natural.
+\end{itemize}
+\begin{Verbatim}[fontsize=\scriptsize]
+Arrival = tuple[str, int]
+arrivals: list[Arrival] = [
+    ("Library", 8), ("Union", 3), ("Gym", 12)
+]
+\end{Verbatim}
+\end{frame}
+\begin{frame}[fragile]{Step 2: parse and validate a record}
+\small
+\begin{itemize}
+\item Split the string, strip whitespace, convert the numeric field.
+\item Raise ValueError if the name is missing or the minutes are negative.
+\item Conversion and unpacking also raise ValueError for invalid input.
+\end{itemize}
+\begin{Verbatim}[fontsize=\scriptsize]
+def parse_arrival(line: str) -> Arrival:
+    stop, raw_minutes = line.strip().split(",")
+    stop = stop.strip()
+    minutes = int(raw_minutes)
+    if not stop or minutes < 0:
+        raise ValueError("Invalid arrival")
+    return (stop, minutes)
+\end{Verbatim}
+\end{frame}
+\begin{frame}[fragile]{Step 3: load data with error handling}
+\small
+\begin{itemize}
+\item Loop through the file, parse each record, preserve valid results.
+\item Catch expected row-level failures; do not silently discard them.
+\item File-level errors still propagate to the caller.
+\end{itemize}
+\begin{Verbatim}[fontsize=\scriptsize]
+def load_arrivals(path: str) -> list[Arrival]:
+    arrivals: list[Arrival] = []
+    with open(path, "r", encoding="utf-8") as f:
+        for line in f:
+            try:
+                arrivals.append(parse_arrival(line))
+            except ValueError as exc:
+                print(f"Skipped invalid row: {exc}")
+    return arrivals
+\end{Verbatim}
+\end{frame}
+\begin{frame}[fragile]{Step 4: search for the earliest arrival}
+\small
+\begin{itemize}
+\item Use a running best value; compare each record against it.
+\item An empty list is meaningful: no valid estimate is available.
+\item A single pass is enough; sorting the whole list is unnecessary.
+\end{itemize}
+\begin{Verbatim}[fontsize=\scriptsize]
+def earliest(arrivals: list[Arrival]) -> Arrival | None:
+    best = None
+    for arrival in arrivals:
+        if best is None or arrival[1] < best[1]:
+            best = arrival
+    return best
+\end{Verbatim}
+\begin{keyidea}\small Loop invariant: best is the earliest arrival among the records processed so far.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Trace: how the running best changes}
+\small
+\begin{center}\begin{tikzpicture}[x=1cm,y=1cm]
+\node[draw=structure.fg,rounded corners=2pt,fill=structure.fg!7,align=center,text width=2.18cm,minimum height=1.1cm,font=\scriptsize] (n0) at (0.0,0){\textbf{Start}\\None};
+\node[draw=structure.fg,rounded corners=2pt,fill=structure.fg!7,align=center,text width=2.18cm,minimum height=1.1cm,font=\scriptsize] (n1) at (2.57,0){\textbf{Library, 8}\\Library, 8};
+\draw[-{Latex[length=1.4mm]},draw=structure.fg] (n0.east)--(n1.west);
+\node[draw=structure.fg,rounded corners=2pt,fill=structure.fg!7,align=center,text width=2.18cm,minimum height=1.1cm,font=\scriptsize] (n2) at (5.14,0){\textbf{Union, 3}\\Union, 3};
+\draw[-{Latex[length=1.4mm]},draw=structure.fg] (n1.east)--(n2.west);
+\node[draw=structure.fg,rounded corners=2pt,fill=structure.fg!7,align=center,text width=2.18cm,minimum height=1.1cm,font=\scriptsize] (n3) at (7.709999999999999,0){\textbf{Gym, 12}\\Union, 3};
+\draw[-{Latex[length=1.4mm]},draw=structure.fg] (n2.east)--(n3.west);
+\end{tikzpicture}\end{center}
+\begin{keyidea}\small For ties, this implementation preserves the first encountered record.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Step 5: communicate uncertainty}
+\small
+\begin{itemize}
+\item Keep presentation separate from loading and searching.
+\item Distinguish an empty valid-data set from a zero-minute estimate.
+\item A file failure should be communicated, not disguised as normal operation.
+\end{itemize}
+\begin{Verbatim}[fontsize=\scriptsize]
+def main() -> None:
+    try:
+        arrivals = load_arrivals("arrivals.txt")
+    except OSError:
+        print("Arrival data unavailable.")
+        return
+    best = earliest(arrivals)
+    if best is None:
+        print("No valid estimates available.")
+    else:
+        print(f"{best[0]}: {best[1]} minutes (estimate)")
+\end{Verbatim}
+\end{frame}
+\begin{frame}[fragile]{Step 6: test our assumptions}
+\small
+\begin{itemize}
+\item Normal cases, boundary cases, invalid values and empty collections.
+\item Tests document intended behavior and protect against regressions. Assume unittest is imported.
+\end{itemize}
+\begin{Verbatim}[fontsize=\scriptsize]
+class TestArrivals(unittest.TestCase):
+    def test_parse(self):
+        self.assertEqual(parse_arrival("Library,0"),
+                         ("Library", 0))
+    def test_invalid(self):
+        with self.assertRaises(ValueError):
+            parse_arrival("Gym,-1")
+    def test_empty(self):
+        self.assertEqual(earliest([]), None)
+    def test_search(self):
+        self.assertEqual(earliest([("A", 8), ("B", 3)]),
+                         ("B", 3))
+\end{Verbatim}
+\end{frame}
+\begin{frame}[fragile]{Step 7: decompose and extend}
+\small
+\begin{center}\begin{tikzpicture}[x=1cm,y=1cm]
+\node[draw=structure.fg,rounded corners=2pt,fill=structure.fg!6,align=center,text width=3.7cm,minimum height=1.18cm,font=\scriptsize] at (0.0,0.0){\textbf{main()}\\Coordinate and report};
+\node[draw=structure.fg,rounded corners=2pt,fill=structure.fg!6,align=center,text width=3.7cm,minimum height=1.18cm,font=\scriptsize] at (4.3,0.0){\textbf{load\_arrivals()}\\Read records};
+\node[draw=structure.fg,rounded corners=2pt,fill=structure.fg!6,align=center,text width=3.7cm,minimum height=1.18cm,font=\scriptsize] at (8.6,0.0){\textbf{parse\_arrival()}\\Validate each row};
+\node[draw=structure.fg,rounded corners=2pt,fill=structure.fg!6,align=center,text width=3.7cm,minimum height=1.18cm,font=\scriptsize] at (0.0,-1.45){\textbf{earliest()}\\Search records};
+\node[draw=structure.fg,rounded corners=2pt,fill=structure.fg!6,align=center,text width=3.7cm,minimum height=1.18cm,font=\scriptsize] at (4.3,-1.45){\textbf{tests}\\Check contracts};
+\end{tikzpicture}\end{center}
+\begin{keyidea}\small As the system grows, modules and interfaces let us replace parts without rewriting everything.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{What is still missing?}
+\small
+\begin{itemize}
+\item Real CSV quoting, headers and malformed records need a more robust parser (e.g., the csv module).
+\item A real system needs timestamps, freshness checks, reliable networking and monitoring.
+\item Accessibility, privacy, security and evaluation across routes are not solved by this script.
+\item A larger test suite should cover malformed rows, ties, missing files and file encoding.
+\end{itemize}
+\begin{keyidea}\small A working prototype is the beginning of a system, not evidence that it is ready for deployment.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Where could you go next?}
+\small
+\begin{itemize}
+\item Algorithms and data structures: improve the efficiency and correctness of computation.
+\item Systems and architecture: understand what happens beneath Python.
+\item Software engineering: develop larger programs in teams.
+\item AI, data science, graphics, security and HCI: apply the foundations in specialized areas.
+\item Ethics and professional practice: consider the purpose and impacts of every system.
+\end{itemize}
+\begin{keyidea}\small Choose problems that interest you. The foundations travel with you.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{What you can do now}
+\small
+\begin{itemize}
+\item Read and trace code, reason about evaluation, and predict behavior.
+\item Design functions, choose data representations, and compose programs.
+\item Use conditionals, loops, recursion, search, sort and folds.
+\item Test, debug, process files, validate data and handle errors.
+\item Explain assumptions, limitations and the human consequences of design choices.
+\end{itemize}
+\begin{keyidea}\small You can now turn an unfamiliar problem into smaller problems that you know how to solve.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Final thought}
+\small
+\begin{itemize}
+\item You are not expected to know every area of computer science.
+\item You are expected to ask good questions, reason carefully, test your assumptions, and keep learning.
+\item The next time you see a computing system, ask: how does it work, who does it serve, and what could be better?
+\end{itemize}
+\begin{keyidea}\small The real accomplishment is not learning Python syntax. It is learning to think computationally and responsibly.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{References and next steps}
+\small
+\begin{itemize}
+\item ACM/IEEE-CS/AAAI, Computer Science Curricula 2023: Knowledge Areas.
+\item ACM Code of Ethics and Professional Conduct (2018).
+\item Next: final review during Dead Week; revisit tracing, problem solving, design and testing.
+\end{itemize}
+\begin{keyidea}\small Sources: csed.acm.org/knowledge-areas/ and acm.org/code-of-ethics\end{keyidea}
+% Source: https://csed.acm.org/knowledge-areas/ https://www.acm.org/code-of-ethics
+\end{frame}
 \end{document}
