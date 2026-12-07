@@ -1,0 +1,685 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+\input{../../common/preamble.tex}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{fancyvrb}
+\usepackage{xcolor}
+\definecolor{ReviewGreen}{HTML}{154734}
+\setbeamersize{text margin left=.42in,text margin right=.42in}
+\newcommand{\reviewimage}[2][1.5in]{%
+  \begin{center}
+    \includegraphics[width=.94\linewidth,height=#1,keepaspectratio]{#2}
+  \end{center}%
+}
+\DefineVerbatimEnvironment{ReviewCode}{Verbatim}{fontsize=\small,frame=single,rulecolor=\color{ReviewGreen!45},framesep=5pt}
+\coursenumber{CS 1001}
+\coursetitle{Introduction to Computing}
+\graphicspath{{../assets/lecture-40/}}
+\lecturenumber{40}
+\lecturetitle{Cumulative Review II: Iteration, Data, and Algorithms}
+\lecturedate{December 9, 2026}
+\courseunit{Cumulative Review}
+\begin{document}
+\makedecktitle
+\begin{frame}[fragile]{Review roadmap}
+\small
+\begin{itemize}
+\item Iteration and structured data
+\item Objects, searching, sorting and algorithm design
+\item Input, files, exceptions, decomposition, images, recursion and computing in society
+\end{itemize}
+\begin{keyidea}Focus on choosing the right pattern and tracing the state.\end{keyidea}
+\end{frame}
+\sectionframe{1. Iteration and sequence patterns}
+\begin{frame}[fragile]{For loops over values}
+\small
+Use direct iteration when the index is unnecessary.\par\medskip
+\begin{ReviewCode}
+total = 0
+for n in [3, 5, 2]:
+    total += n
+print(total)      # 10
+\end{ReviewCode}
+\begin{keyidea}Accumulator trace: 0 -\textgreater{} 3 -\textgreater{} 8 -\textgreater{} 10.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Range and indexed iteration}
+\small
+range(start, stop, step) excludes stop. Use indices when position is needed.\par\medskip
+\begin{ReviewCode}
+list(range(2, 8, 2))  # [2, 4, 6]
+xs = [3, 5, 2]
+for i in range(len(xs)):
+    xs[i] *= 2
+print(xs)              # [6, 10, 4]
+\end{ReviewCode}
+\begin{keyidea}Reassigning a loop variable alone does not replace a list element.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{While loops}
+\small
+Initialize state, test the condition, and update toward termination.\par\medskip
+\begin{ReviewCode}
+n = 5
+while n > 1:
+    n //= 2
+print(n)          # 1
+\end{ReviewCode}
+\begin{keyidea}Trace: 5 -\textgreater{} 2 -\textgreater{} 1. A missing update can cause an infinite loop.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Count and filter}
+\small
+Counting accumulates a number; filtering builds a collection.\par\medskip
+\begin{ReviewCode}
+count = 0
+evens = []
+for x in [2, 5, 8, 9]:
+    if x % 2 == 0:
+        count += 1
+        evens.append(x)
+\end{ReviewCode}
+\begin{keyidea}count = 2; evens = [2, 8].\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Map and accumulate}
+\small
+Transform each element or combine elements into one result.\par\medskip
+\begin{ReviewCode}
+xs = [1, 2, 3]
+squares = [x*x for x in xs]
+total = 0
+for x in squares:
+    total += x
+\end{ReviewCode}
+\begin{keyidea}squares = [1, 4, 9]; total = 14.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Finding a minimum or maximum}
+\small
+Initialize from an actual element after handling empty input.\par\medskip
+\begin{ReviewCode}
+def largest(xs):
+    if not xs:
+        return None
+    best = xs[0]
+    for x in xs[1:]:
+        if x > best:
+            best = x
+    return best
+\end{ReviewCode}
+\begin{keyidea}largest([-5, -2, -7]) returns -2. Starting at zero would be incorrect.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Early exit}
+\small
+Return early when a target is found.\par\medskip
+\begin{ReviewCode}
+def first_negative(xs):
+    for x in xs:
+        if x < 0:
+            return x
+    return None
+
+first_negative([3, -2, -4])  # -2
+\end{ReviewCode}
+\begin{keyidea}Return None only after checking every candidate.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Nested loops and mutation}
+\small
+A nested loop runs once per inner iteration for each outer iteration.\par\medskip
+\begin{ReviewCode}
+pairs = []
+for x in [1, 2]:
+    for y in ["a", "b"]:
+        pairs.append((x, y))
+\end{ReviewCode}
+\begin{keyidea}[(1, "a"), (1, "b"), (2, "a"), (2, "b")]. Avoid removing items from a list while iterating over it.\end{keyidea}
+\end{frame}
+\sectionframe{2. Structured data and objects}
+\begin{frame}[fragile]{Tuples and dictionaries}
+\small
+Tuples group positional values; dictionaries associate keys with values.\par\medskip
+\begin{ReviewCode}
+point = (3, 4)
+x, y = point
+grades = {"Ada": 90, "Lin": 85}
+grades["Ada"]       # 90
+grades.get("Sam", 0) # 0
+\end{ReviewCode}
+\begin{keyidea}Tuple elements cannot be reassigned; dictionary entries can.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Dictionary updates and iteration}
+\small
+Iterate over keys, values, or key-value pairs.\par\medskip
+\begin{ReviewCode}
+counts = {}
+for ch in "banana":
+    counts[ch] = counts.get(ch, 0) + 1
+for ch, count in counts.items():
+    print(ch, count)
+\end{ReviewCode}
+\begin{keyidea}counts = \{"b": 1, "a": 3, "n": 2\}.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Nested collections}
+\small
+Work from the outer container to the inner container.\par\medskip
+\begin{ReviewCode}
+grid = [[1, 2, 3], [4, 5, 6]]
+grid[1][2]       # 6
+grid[0][1] = 9
+\end{ReviewCode}
+\reviewimage[1.2in]{nested.png}
+\end{frame}
+\begin{frame}[fragile]{Building independent rows}
+\small
+Avoid multiplying an outer list containing a mutable row.\par\medskip
+\begin{ReviewCode}
+bad = [[0] * 3] * 2
+bad[0][0] = 7  # both rows change
+good = [[0] * 3 for _ in range(2)]
+good[0][0] = 7
+\end{ReviewCode}
+\begin{keyidea}good == [[7, 0, 0], [0, 0, 0]].\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Functions over nested data}
+\small
+Use a helper to process one element or row, then combine results.\par\medskip
+\begin{ReviewCode}
+def row_totals(grid):
+    result = []
+    for row in grid:
+        result.append(sum(row))
+    return result
+
+row_totals([[1, 2], [3, 4]])  # [3, 7]
+\end{ReviewCode}
+\begin{keyidea}Do not assume every row has equal length unless the specification says so.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Classes, instances, and attributes}
+\small
+A class defines a type; an instance holds its own state.\par\medskip
+\begin{ReviewCode}
+class Student:
+    def __init__(self, name, scores):
+        self.name = name
+        self.scores = scores
+
+s = Student("Ada", [80, 90])
+\end{ReviewCode}
+\reviewimage[1.05in]{object.png}
+\end{frame}
+\begin{frame}[fragile]{Methods and self}
+\small
+self is the particular instance on which a method was called.\par\medskip
+\begin{ReviewCode}
+class Counter:
+    def __init__(self):
+        self.value = 0
+    def increment(self):
+        self.value += 1
+    def get(self):
+        return self.value
+\end{ReviewCode}
+\begin{keyidea}Counter().get() returns 0. increment mutates; get queries.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Object aliasing}
+\small
+Assignment shares a reference, not a copy of the object.\par\medskip
+\begin{ReviewCode}
+a = Counter()
+b = a
+b.increment()
+print(a.get())    # 1
+print(a is b)     # True
+\end{ReviewCode}
+\begin{keyidea}The two names identify the same instance.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Identity and value equality}
+\small
+is checks identity; == invokes equality behavior. Define \_\_eq\_\_ when value equality is desired.\par\medskip
+\begin{ReviewCode}
+class Point:
+    def __init__(self, x, y):
+        self.x, self.y = x, y
+    def __eq__(self, other):
+        return (isinstance(other, Point) and
+                self.x == other.x and self.y == other.y)
+a, b = Point(1, 2), Point(1, 2)
+\end{ReviewCode}
+\begin{keyidea}a == b is True; a is b is False.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{String representations}
+\small
+\_\_str\_\_ provides a readable description; \_\_repr\_\_ is a developer-facing representation.\par\medskip
+\begin{ReviewCode}
+class Point:
+    def __init__(self, x, y):
+        self.x, self.y = x, y
+    def __str__(self):
+        return f"({self.x}, {self.y})"
+    def __repr__(self):
+        return f"Point({self.x}, {self.y})"
+\end{ReviewCode}
+\begin{keyidea}str(Point(1, 2)) is "(1, 2)".\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Collections of objects}
+\small
+Access attributes of each instance, not attributes of the collection itself.\par\medskip
+\begin{ReviewCode}
+students = [Student("Ada", [80, 90]),
+            Student("Lin", [95, 85])]
+names = [s.name for s in students]
+by_name = {s.name: s for s in students}
+\end{ReviewCode}
+\begin{keyidea}names = ["Ada", "Lin"]; by\_name["Lin"].scores is [95, 85].\end{keyidea}
+\end{frame}
+\sectionframe{3. Searching, sorting, and algorithm design}
+\begin{frame}[fragile]{Linear search}
+\small
+Inspect candidates in sequence; works on unsorted data.\par\medskip
+\begin{ReviewCode}
+def linear_search(xs, target):
+    for i in range(len(xs)):
+        if xs[i] == target:
+            return i
+    return -1
+
+linear_search([8, 2, 5], 2)  # 1
+\end{ReviewCode}
+\begin{keyidea}For this contract, -1 signals no match.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Binary search: idea}
+\small
+Requires sorted data. Compare the target with the middle value and discard the impossible half.\par\medskip
+\reviewimage{binary_search.png}
+\begin{keyidea}The bounds must shrink after every unsuccessful comparison.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Binary search: implementation}
+\small
+Maintain inclusive bounds lo and hi.\par\smallskip
+\begin{ReviewCode}[framesep=3pt]
+def binary_search(xs, target):
+    lo, hi = 0, len(xs) - 1
+    while lo <= hi:
+        mid = (lo + hi) // 2
+        if xs[mid] == target:
+            return mid
+        if xs[mid] < target:
+            lo = mid + 1
+        else:
+            hi = mid - 1
+    return -1
+\end{ReviewCode}
+\begin{keyidea}binary\_search([2, 4, 6, 8, 10], 8) returns 3.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Selection sort: idea}
+\small
+Find the smallest value in the unsorted region and swap it into the next position.\par\medskip
+\reviewimage{selection_sort.png}
+\begin{keyidea}After pass i, the prefix through i is in final sorted position.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Selection sort: implementation}
+\small
+The outer loop selects the next position; the inner loop finds the minimum index.\par\medskip
+\begin{ReviewCode}
+def selection_sort(xs):
+    for i in range(len(xs) - 1):
+        m = i
+        for j in range(i + 1, len(xs)):
+            if xs[j] < xs[m]:
+                m = j
+        xs[i], xs[m] = xs[m], xs[i]
+\end{ReviewCode}
+\begin{keyidea}[4, 3, 2, 1] becomes [1, 2, 3, 4]; the list is mutated.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Insertion sort}
+\small
+Insert the current element into its correct place in the already sorted prefix.\par\medskip
+\begin{ReviewCode}
+def insertion_sort(xs):
+    for i in range(1, len(xs)):
+        value = xs[i]
+        j = i - 1
+        while j >= 0 and xs[j] > value:
+            xs[j + 1] = xs[j]
+            j -= 1
+        xs[j + 1] = value
+\end{ReviewCode}
+\begin{keyidea}[3, 1, 2] -\textgreater{} [1, 3, 2] -\textgreater{} [1, 2, 3].\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Python sorting and keys}
+\small
+sorted returns a new list; list.sort mutates. key computes the comparison value.\par\medskip
+\begin{ReviewCode}
+xs = [3, 1, 2]
+ys = sorted(xs)          # [1, 2, 3]
+xs.sort(reverse=True)   # [3, 2, 1]
+
+# Sort Student objects by their names
+ordered = sorted(students, key=lambda s: s.name)
+\end{ReviewCode}
+\begin{keyidea}Do not assign the result of xs.sort(): it returns None.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Loop invariants}
+\small
+An invariant is a property that holds before and after each iteration.\par\medskip
+\begin{ReviewCode}
+total = 0
+for i in range(len(xs)):
+    total += xs[i]
+\end{ReviewCode}
+\begin{keyidea}Before iteration i, total == sum(xs[:i]); after the loop total == sum(xs).\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Algorithm design and edge cases}
+\small
+State the contract, choose the data representation, identify the loop pattern, and test edge cases.\par\medskip
+\begin{ReviewCode}
+def contains(xs, target):
+    for x in xs:
+        if x == target:
+            return True
+    return False
+\end{ReviewCode}
+\begin{keyidea}Test empty input, first/last match, no match, and repeated values.\end{keyidea}
+\end{frame}
+\sectionframe{4. Input, files, and robust programs}
+\begin{frame}[fragile]{Console input and output}
+\small
+input returns a string; convert only when a numeric value is needed.\par\medskip
+\begin{ReviewCode}
+name = input("Name: ")
+score = int(input("Score: "))
+print(f"{name}: {score}")
+\end{ReviewCode}
+\begin{keyidea}If the input is "90", score becomes the integer 90.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{String processing and mixed data}
+\small
+Split fields, strip whitespace, and convert each field to the intended type.\par\medskip
+\begin{ReviewCode}
+line = " Ada , 90, 3.5 "
+name, score, gpa = line.strip().split(",")
+record = (name.strip(), int(score), float(gpa))
+\end{ReviewCode}
+\begin{keyidea}record == ("Ada", 90, 3.5).\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Command-line arguments and main}
+\small
+sys.argv is a list of strings; element 0 is the script name.\par\medskip
+\begin{ReviewCode}
+import sys
+def main():
+    print(int(sys.argv[1]) * 2)
+
+if __name__ == "__main__":
+    main()
+\end{ReviewCode}
+\begin{keyidea}python app.py 7 prints 14 (assuming the argument exists).\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Files: read, write, append}
+\small
+Use with to close the file automatically. r reads, w truncates or creates, a appends or creates.\par\medskip
+\begin{ReviewCode}
+with open("scores.txt", "r") as f:
+    scores = [int(line.strip()) for line in f]
+with open("report.txt", "w") as f:
+    f.write(str(sum(scores)) + "\n")
+with open("report.txt", "a") as f:
+    f.write("done\n")
+\end{ReviewCode}
+\begin{keyidea}If scores.txt contains 3 and 5 on separate lines, the report contains 8 then done.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{CSV}
+\small
+Use csv rather than splitting comma-separated data manually when quoted fields may occur.\par\medskip
+\begin{ReviewCode}
+import csv
+with open("scores.csv", newline="") as f:
+    rows = csv.DictReader(f)
+    scores = [int(row["score"]) for row in rows]
+\end{ReviewCode}
+\begin{keyidea}CSV headers name columns. Values read from CSV are strings.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{JSON}
+\small
+JSON represents structured values such as lists and dictionaries.\par\medskip
+\begin{ReviewCode}
+import json
+data = {"name": "Ada", "scores": [80, 90]}
+with open("student.json", "w") as f:
+    json.dump(data, f)
+with open("student.json", "r") as f:
+    loaded = json.load(f)
+\end{ReviewCode}
+\begin{keyidea}loaded == data. JSON does not automatically recreate a custom Student instance.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Reconstructing objects from files}
+\small
+Serialize attributes; reconstruct instances using the class constructor.\par\medskip
+\begin{ReviewCode}
+def to_dict(s):
+    return {"name": s.name, "scores": s.scores}
+
+def from_dict(d):
+    return Student(d["name"], d["scores"])
+\end{ReviewCode}
+\begin{keyidea}Read JSON -\textgreater{} dictionaries -\textgreater{} Student instances; reverse the process to save.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{File system operations}
+\small
+Use pathlib for paths and shutil for copying. Check assumptions about existing paths.\par\medskip
+\begin{ReviewCode}
+from pathlib import Path
+import shutil
+p = Path("report.txt")
+if p.exists():
+    shutil.copy(p, "backup.txt")
+# Path("old.txt").unlink()  # delete if intended
+\end{ReviewCode}
+\begin{keyidea}Path.rename moves/renames; os.walk traverses directory trees.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Exceptions: handling specific failures}
+\small
+Catch the exception type you expect, not every possible programming error.\par\medskip
+\begin{ReviewCode}
+try:
+    n = int("abc")
+except ValueError as err:
+    print("Invalid integer:", err)
+except TypeError:
+    print("Wrong input type")
+\end{ReviewCode}
+\begin{keyidea}The ValueError handler executes. as err binds the exception object.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Generic handling, else, finally}
+\small
+A broad Exception handler catches many runtime exceptions; specific handlers should come first.\par\medskip
+\begin{ReviewCode}
+try:
+    n = int("42")
+except Exception as err:
+    print(err)
+else:
+    print(n)
+finally:
+    print("Finished")
+\end{ReviewCode}
+\begin{keyidea}Prints 42 then Finished. finally runs whether or not an exception occurs.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Raising and propagation}
+\small
+Raise a meaningful exception when a function cannot satisfy its contract; callers may handle it.\par\medskip
+\begin{ReviewCode}
+def parse_score(text):
+    score = int(text)
+    if not 0 <= score <= 100:
+        raise ValueError("score out of range")
+    return score
+
+parse_score("105")  # raises ValueError
+\end{ReviewCode}
+\begin{keyidea}Without a handler, the exception propagates to the caller.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Custom exceptions}
+\small
+Define an exception type when callers need to distinguish a domain-specific failure.\par\medskip
+\begin{ReviewCode}
+class InvalidScoreError(ValueError):
+    pass
+
+def validate(score):
+    if not 0 <= score <= 100:
+        raise InvalidScoreError("invalid score")
+\end{ReviewCode}
+\begin{keyidea}InvalidScoreError is also a ValueError.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Testing exceptions: two forms}
+\small
+unittest supports passing a callable and arguments or using a context manager.\par\medskip
+\begin{ReviewCode}
+# Inside a unittest.TestCase method
+self.assertRaises(ValueError, parse_score, "105")
+
+with self.assertRaises(ValueError):
+    parse_score("abc")
+\end{ReviewCode}
+\begin{keyidea}Do not call parse\_score before passing it to assertRaises in the first form.\end{keyidea}
+\end{frame}
+\sectionframe{5. Larger programs, images, and recursion}
+\begin{frame}[fragile]{Decomposition and data flow}
+\small
+Separate reading, parsing, analysis, and reporting. Each part should have a clear contract.\par\medskip
+\reviewimage{pipeline.png}
+\begin{keyidea}Top-down design refines the overall problem into independently testable functions.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Top-down, bottom-up, iterative design}
+\small
+Top-down starts with responsibilities; bottom-up starts with reusable helpers; iteration improves a working version.\par\medskip
+\begin{ReviewCode}
+def main():
+    records = load_records("scores.csv")
+    summary = summarize(records)
+    write_report(summary, "report.txt")
+\end{ReviewCode}
+\begin{keyidea}Implement and test each helper independently, then integrate.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Images as data}
+\small
+Raster images contain rows and columns of RGB or RGBA pixels. A vector image represents geometry.\par\medskip
+\reviewimage{pixels.png}
+\begin{keyidea}Width = columns; height = rows. Uncompressed RGB needs three bytes per pixel at 8 bits per channel.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Pixel transformations}
+\small
+Operate on each pixel using nested iteration.\par\medskip
+\begin{ReviewCode}
+def grayscale(pixel):
+    r, g, b = pixel
+    v = (r + g + b) // 3
+    return (v, v, v)
+
+def gray_image(img):
+    return [[grayscale(p) for p in row] for row in img]
+\end{ReviewCode}
+\begin{keyidea}grayscale((30, 60, 90)) returns (60, 60, 60).\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Image operations and Pillow}
+\small
+Reverse each row to mirror horizontally; slice rows and columns to crop. Pillow uses (x, y) coordinates.\par\medskip
+\begin{ReviewCode}
+from PIL import Image
+with Image.open("photo.png") as im:
+    rgb = im.convert("RGB")
+    mirrored = rgb.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+    mirrored.save("mirror.png")
+\end{ReviewCode}
+\begin{keyidea}For nested lists use image[y][x]; for Pillow getpixel use (x, y).\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Recursion: structure}
+\small
+A recursive function solves a smaller instance of the same problem and has a terminating base case.\par\medskip
+\begin{ReviewCode}
+def fact(n):
+    if n == 0:
+        return 1
+    return n * fact(n - 1)
+\end{ReviewCode}
+\reviewimage[1.3in]{recursion.png}
+\end{frame}
+\begin{frame}[fragile]{Recursive tracing and termination}
+\small
+Track each call separately; evaluate returns from the base case upward.\par\medskip
+\begin{ReviewCode}
+def count_down(n):
+    if n <= 0:
+        return
+    print(n)
+    count_down(n - 1)
+
+count_down(3)  # 3, 2, 1
+\end{ReviewCode}
+\begin{keyidea}The recursive input must progress toward a reachable base case.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Recursion on lists and strings}
+\small
+Reduce the sequence size until the empty sequence or a one-element sequence is reached.\par\medskip
+\begin{ReviewCode}
+def palindrome(s):
+    if len(s) <= 1:
+        return True
+    return s[0] == s[-1] and palindrome(s[1:-1])
+
+palindrome("level")  # True
+\end{ReviewCode}
+\begin{keyidea}Test empty string, one character, and both matching and nonmatching ends.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Recursive branching}
+\small
+Some recursive functions make multiple calls; trace both branches.\par\medskip
+\begin{ReviewCode}
+def fib(n):
+    if n <= 1:
+        return n
+    return fib(n - 1) + fib(n - 2)
+
+fib(4)  # 3
+\end{ReviewCode}
+\begin{keyidea}This direct implementation repeats subproblems; assume n is nonnegative.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Computing in society}
+\small
+Computing combines algorithms, software, systems, data, AI, security, and human interaction.\par\medskip
+\begin{ReviewCode}
+Example: a campus shuttle app
+- Data: location and arrival estimates
+- Algorithm: choose the next route
+- Interface: display accessible directions
+- Responsibility: protect location history
+\end{ReviewCode}
+\begin{keyidea}Ask who benefits, who may be excluded, what data is collected, and how errors affect people.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Review II: integrated practice}
+\small
+Trace how parsing, objects, filtering, and exceptions work together.\par\medskip
+\begin{ReviewCode}
+def read_student(line):
+    name, score = line.strip().split(",")
+    return Student(name, [parse_score(score)])
+
+records = [read_student(s) for s in ["Ada,90", "Lin,70"]]
+passing = [s.name for s in records if s.scores[0] >= 80]
+\end{ReviewCode}
+\begin{keyidea}passing == ["Ada"]. A malformed line or invalid score raises ValueError; test both.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Final synthesis}
+\small
+Given a problem, identify representation, operations, control flow, and failure cases.\par\medskip
+\begin{ReviewCode}
+# Example: sum valid scores from a file
+with open("scores.txt") as f:
+    total = 0
+    for line in f:
+        try:
+            total += parse_score(line.strip())
+        except ValueError:
+            continue
+\end{ReviewCode}
+\begin{keyidea}Be able to trace state, design helpers, test boundaries, and explain the behavior of code.\end{keyidea}
+\end{frame}
+\end{document}

@@ -1,0 +1,538 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+\input{../../common/preamble.tex}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{fancyvrb}
+\usepackage{xcolor}
+\definecolor{ReviewGreen}{HTML}{154734}
+\setbeamersize{text margin left=.42in,text margin right=.42in}
+\newcommand{\reviewimage}[2][1.5in]{%
+  \begin{center}
+    \includegraphics[width=.94\linewidth,height=#1,keepaspectratio]{#2}
+  \end{center}%
+}
+\DefineVerbatimEnvironment{ReviewCode}{Verbatim}{fontsize=\small,frame=single,rulecolor=\color{ReviewGreen!45},framesep=5pt}
+\coursenumber{CS 1001}
+\coursetitle{Introduction to Computing}
+\graphicspath{{../assets/lecture-39/}}
+\lecturenumber{39}
+\lecturetitle{Cumulative Review I: Foundations, Functions, and Sequences}
+\lecturedate{December 7, 2026}
+\courseunit{Cumulative Review}
+\begin{document}
+\makedecktitle
+\begin{frame}[fragile]{Review roadmap}
+\small
+\begin{itemize}
+\item Computing, expressions, state, Boolean logic and tracing
+\item Functions, scope, conditionals, design and testing
+\item Lists, strings, references and mutation
+\end{itemize}
+\begin{keyidea}Review by predicting results and explaining why, not memorizing syntax.\end{keyidea}
+\end{frame}
+\sectionframe{1. Computing, expressions, and state}
+\begin{frame}[fragile]{Computing and execution}
+\small
+A program represents an algorithm in instructions; the interpreter evaluates Python code. CPU executes instructions, memory stores working data, and storage persists data.\par\medskip
+\reviewimage{execution.png}
+\begin{keyidea}Input -\textgreater{} computation -\textgreater{} output; state changes during execution.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Binary representation}
+\small
+Bits encode information. Each binary position represents a power of two.\par\medskip
+\reviewimage{binary.png}
+\begin{keyidea}1011 (base 2) = 11 (base 10). Eight bits form a byte.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Expressions and precedence}
+\small
+Parentheses, exponentiation, multiplicative operators, then additive operators.\par\medskip
+\begin{ReviewCode}
+2 + 3 * 4       # 14
+(2 + 3) * 4     # 20
+2 ** 3 ** 2     # 512
+17 // 5         # 3
+17 % 5          # 2
+\end{ReviewCode}
+\begin{keyidea}Floor division and remainder satisfy 17 = 5 * 3 + 2.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Types and operators}
+\small
+Values have types. Operators depend on the operand types.\par\medskip
+\begin{ReviewCode}
+3 + 2.5         # 5.5 (float)
+"3" + "2"       # "32" (str)
+"ha" * 3        # "hahaha"
+5 / 2           # 2.5
+5 // 2          # 2
+\end{ReviewCode}
+\begin{keyidea}"3" + 2 raises TypeError; Python does not silently convert it.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Conversions}
+\small
+Convert explicitly when the required representation changes.\par\medskip
+\begin{ReviewCode}
+int("42")       # 42
+float("3.5")    # 3.5
+int(-3.9)       # -3
+str(42)         # "42"
+bool(0)         # False
+\end{ReviewCode}
+\begin{keyidea}int("3.5") raises ValueError. int(float("3.5")) returns 3.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Variables and assignment}
+\small
+Evaluate the right-hand side first; then bind the name to the resulting value.\par\medskip
+\begin{ReviewCode}
+x = 5
+y = x
+x = x + 2
+print(x, y)     # 7 5
+\end{ReviewCode}
+\begin{keyidea}Assignment is not an algebraic equation. Rebinding x does not rebind y.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{State tracing}
+\small
+Record values after each statement. Do not execute a later line early.\par\medskip
+\begin{ReviewCode}
+a = 2           # a=2
+b = a + 3       # a=2, b=5
+a = b * 2       # a=10, b=5
+b = a - b       # a=10, b=5
+\end{ReviewCode}
+\begin{keyidea}Final state: a = 10, b = 5.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Comparison and Boolean values}
+\small
+Comparisons produce bool values; equality is different from assignment.\par\medskip
+\begin{ReviewCode}
+x = 7
+x == 7          # True
+x != 7          # False
+3 < x <= 10     # True
+"cat" < "dog"   # True
+\end{ReviewCode}
+\begin{keyidea}Use == to compare; use = to assign.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Boolean operators and precedence}
+\small
+not binds more tightly than and, which binds more tightly than or.\par\medskip
+\begin{ReviewCode}
+a = True
+b = False
+not a or b      # False
+a or b and b    # True
+(a or b) and b  # False
+\end{ReviewCode}
+\begin{keyidea}Use parentheses when the intended grouping is not obvious.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Short-circuit evaluation}
+\small
+and stops at the first falsey operand; or stops at the first truthy operand.\par\medskip
+\begin{ReviewCode}
+n = 0
+n != 0 and 10 / n > 2    # False
+n == 0 or 10 / n > 2    # True
+\end{ReviewCode}
+\begin{keyidea}Neither expression divides by zero.\end{keyidea}
+\end{frame}
+\sectionframe{2. Functions and control flow}
+\begin{frame}[fragile]{Functions: abstraction and calls}
+\small
+A function encapsulates a computation with parameters and a return value.\par\medskip
+\begin{ReviewCode}
+def area(w, h):
+    return w * h
+
+result = area(4, 3)
+print(result)   # 12
+\end{ReviewCode}
+\begin{keyidea}Parameters are names in the definition; arguments are values supplied at the call.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Return versus print}
+\small
+return sends a value to the caller and ends the function. print displays text.\par\medskip
+\begin{ReviewCode}
+def f(x):
+    print(x + 1)
+
+def g(x):
+    return x + 1
+
+a = f(3)        # prints 4; a is None
+b = g(3)        # b is 4
+\end{ReviewCode}
+\begin{keyidea}A function that reaches its end without return produces None.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Function composition}
+\small
+A returned value can become an argument to another call.\par\medskip
+\begin{ReviewCode}
+def double(x):
+    return 2 * x
+def add_one(x):
+    return x + 1
+
+add_one(double(3))  # 7
+\end{ReviewCode}
+\begin{keyidea}Evaluate inner calls before outer calls.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Scope and call frames}
+\small
+Each call creates local bindings for its parameters and local names.\par\medskip
+\begin{ReviewCode}
+def double(n):
+    return 2 * n
+x = 4
+y = double(x)
+\end{ReviewCode}
+\reviewimage[1.2in]{call_frames.png}
+\end{frame}
+\begin{frame}[fragile]{Local names and shadowing}
+\small
+A local assignment does not change a same-named global variable.\par\medskip
+\begin{ReviewCode}
+x = 10
+def f(x):
+    x = x + 1
+    return x
+
+y = f(3)
+print(x, y)      # 10 4
+\end{ReviewCode}
+\begin{keyidea}Track separate call frames, not one shared variable table.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Tracing nested calls}
+\small
+Trace arguments, local state, returned value, and caller state in order.\par\medskip
+\begin{ReviewCode}
+def f(x):
+    return x + 2
+def g(y):
+    z = f(y)
+    return z * 3
+a = g(4)         # 18
+\end{ReviewCode}
+\begin{keyidea}g(4) calls f(4); f returns 6; g returns 18.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Conditionals}
+\small
+Only the first true branch in an if/elif/else chain executes.\par\medskip
+\begin{ReviewCode}
+score = 85
+if score >= 90:
+    grade = "A"
+elif score >= 80:
+    grade = "B"
+else:
+    grade = "C"
+\end{ReviewCode}
+\begin{keyidea}grade is "B". Branch order matters.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Independent if statements}
+\small
+Separate if statements are evaluated independently.\par\medskip
+\begin{ReviewCode}
+x = 8
+if x > 0:
+    print("positive")
+if x % 2 == 0:
+    print("even")
+\end{ReviewCode}
+\begin{keyidea}Both lines print. An elif chain would select at most one branch.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Nested conditionals}
+\small
+Indentation defines which statements belong to a branch.\par\medskip
+\begin{ReviewCode}
+x = -4
+if x >= 0:
+    if x % 2 == 0:
+        print("nonnegative even")
+else:
+    print("negative")
+\end{ReviewCode}
+\begin{keyidea}Only "negative" prints.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Multiple return paths}
+\small
+return exits immediately; code after an executed return does not run.\par\medskip
+\begin{ReviewCode}
+def sign(n):
+    if n < 0:
+        return -1
+    if n > 0:
+        return 1
+    return 0
+\end{ReviewCode}
+\begin{keyidea}sign(-4) = -1, sign(0) = 0, sign(9) = 1.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Trace a conditional function}
+\small
+Predict the result by following exactly one execution path.\par\medskip
+\begin{ReviewCode}
+def fee(age, member):
+    if age < 12:
+        return 5
+    if member:
+        return 8
+    return 12
+
+fee(10, True)   # 5
+fee(20, True)   # 8
+\end{ReviewCode}
+\begin{keyidea}The first return takes priority over all later statements.\end{keyidea}
+\end{frame}
+\sectionframe{3. Design, testing, and debugging}
+\begin{frame}[fragile]{Function design}
+\small
+Identify inputs, outputs, constraints and examples before implementation.\par\medskip
+\begin{ReviewCode}
+def clamp(n, lo, hi):
+    """Return n restricted to [lo, hi]; lo <= hi."""
+    if n < lo:
+        return lo
+    if n > hi:
+        return hi
+    return n
+\end{ReviewCode}
+\begin{keyidea}Examples: clamp(9, 0, 5) = 5; clamp(3, 0, 5) = 3.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Unit testing}
+\small
+A test specifies an input and the expected result independently of implementation.\par\medskip
+\begin{ReviewCode}
+import unittest
+class TestClamp(unittest.TestCase):
+    def test_above(self):
+        self.assertEqual(clamp(9, 0, 5), 5)
+    def test_inside(self):
+        self.assertEqual(clamp(3, 0, 5), 3)
+\end{ReviewCode}
+\begin{keyidea}Test normal, boundary, and unusual valid inputs.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Boundary cases}
+\small
+Choose inputs at the decision boundary and just to either side.\par\medskip
+\begin{ReviewCode}
+def passing(score):
+    return score >= 70
+
+# Test cases
+passing(69)      # False
+passing(70)      # True
+passing(71)      # True
+\end{ReviewCode}
+\begin{keyidea}Testing 70 catches an accidental \textgreater{} instead of \textgreater{}=.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Floating-point comparisons}
+\small
+Some decimal values have no exact binary floating-point representation.\par\medskip
+\begin{ReviewCode}
+0.1 + 0.2 == 0.3       # False
+
+# In unittest:
+self.assertAlmostEqual(0.1 + 0.2, 0.3)
+\end{ReviewCode}
+\begin{keyidea}Use an appropriate tolerance for floating-point results.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Debugging and reasoning}
+\small
+Syntax errors prevent parsing; runtime errors interrupt execution; logic errors produce incorrect results.\par\medskip
+\begin{ReviewCode}
+def average(a, b):
+    return a + b / 2  # logic error
+
+# Correct:
+def average(a, b):
+    return (a + b) / 2
+\end{ReviewCode}
+\begin{keyidea}Find the first point where actual and expected state differ.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Decompose a problem}
+\small
+Use small helpers with clear responsibilities; test them independently.\par\medskip
+\begin{ReviewCode}
+def subtotal(qty, price):
+    return qty * price
+def total(qty, price, rate):
+    sub = subtotal(qty, price)
+    return sub * (1 + rate)
+\end{ReviewCode}
+\begin{keyidea}total(2, 10, 0.1) returns 22.0.\end{keyidea}
+\end{frame}
+\sectionframe{4. Sequential data: lists and strings}
+\begin{frame}[fragile]{Lists and indexing}
+\small
+A list is an ordered, mutable collection. Indexing begins at zero.\par\medskip
+\begin{ReviewCode}
+nums = [10, 20, 30, 40]
+nums[0]         # 10
+nums[-1]        # 40
+len(nums)       # 4
+nums[4]         # IndexError
+\end{ReviewCode}
+\begin{keyidea}Valid nonnegative indices range from 0 to len(nums) - 1.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Slicing}
+\small
+A slice selects a range: start is inclusive, stop is exclusive.\par\medskip
+\begin{ReviewCode}
+s = "abcd"
+s[1:3]          # "bc"
+s[:2]           # "ab"
+s[::2]          # "ac"
+s[::-1]         # "dcba"
+\end{ReviewCode}
+\reviewimage[1.2in]{sequence.png}
+\end{frame}
+\begin{frame}[fragile]{List construction and combination}
+\small
+Concatenation creates a new list; repetition repeats references to elements.\par\medskip
+\begin{ReviewCode}
+a = [1, 2]
+b = a + [3]     # [1, 2, 3]
+c = [0] * 4     # [0, 0, 0, 0]
+a               # [1, 2]
+\end{ReviewCode}
+\begin{keyidea}The + operation does not mutate a.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{List methods}
+\small
+Mutating methods change the existing list; most return None.\par\medskip
+\begin{ReviewCode}
+xs = [3, 1]
+xs.append(2)    # [3, 1, 2]
+xs.insert(0, 9) # [9, 3, 1, 2]
+xs.remove(3)    # [9, 1, 2]
+x = xs.pop()    # x=2; xs=[9, 1]
+\end{ReviewCode}
+\begin{keyidea}append adds one element; extend adds each element of an iterable.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Built-in sequence operations}
+\small
+Use built-ins when they directly express the required operation.\par\medskip
+\begin{ReviewCode}
+xs = [4, 2, 9]
+len(xs)          # 3
+sum(xs)          # 15
+min(xs)          # 2
+max(xs)          # 9
+2 in xs          # True
+\end{ReviewCode}
+\begin{keyidea}min([]) and max([]) raise ValueError.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Strings are immutable sequences}
+\small
+Indexing, slicing, membership and concatenation work on strings.\par\medskip
+\begin{ReviewCode}
+s = "cat"
+s[0]             # "c"
+"at" in s        # True
+s = "b" + s[1:]  # "bat"
+\end{ReviewCode}
+\begin{keyidea}s[0] = "b" raises TypeError; construct a new string instead.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{String methods}
+\small
+String methods return new strings rather than changing the original.\par\medskip
+\begin{ReviewCode}
+s = "  Ada Lovelace  "
+s.strip()              # "Ada Lovelace"
+s.strip().lower()      # "ada lovelace"
+"a,b,c".split(",")     # ["a", "b", "c"]
+"-".join(["a", "b"])   # "a-b"
+\end{ReviewCode}
+\begin{keyidea}Save the return value if you need it later.\end{keyidea}
+\end{frame}
+\sectionframe{5. References, aliasing, and mutation}
+\begin{frame}[fragile]{References and aliasing}
+\small
+Two names can refer to the same mutable object. A change through either name is visible through both.\par\medskip
+\begin{ReviewCode}
+a = [2, 5]
+b = a
+c = a.copy()
+b.append(9)
+\end{ReviewCode}
+\reviewimage[1.2in]{aliasing.png}
+\end{frame}
+\begin{frame}[fragile]{Rebinding versus mutation}
+\small
+Rebinding changes a name; mutation changes an existing object.\par\medskip
+\begin{ReviewCode}
+a = [1, 2]
+b = a
+a = [7, 8]
+b.append(3)
+print(a, b)      # [7, 8] [1, 2, 3]
+\end{ReviewCode}
+\begin{keyidea}a and b initially alias; the new assignment breaks that alias.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Copying a list}
+\small
+A slice or copy makes a new outer list, but nested objects are still shared.\par\medskip
+\begin{ReviewCode}
+a = [[1], [2]]
+b = a.copy()
+b[0].append(9)
+print(a)         # [[1, 9], [2]]
+b.append([3])
+print(a)         # [[1, 9], [2]]
+\end{ReviewCode}
+\begin{keyidea}A shallow copy is not a deep copy.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Passing mutable data to a function}
+\small
+Parameters are local names, but they can refer to the caller's object.\par\medskip
+\begin{ReviewCode}
+def add_score(scores):
+    scores.append(100)
+
+a = [80, 90]
+add_score(a)
+print(a)         # [80, 90, 100]
+\end{ReviewCode}
+\begin{keyidea}Mutating the object is visible to the caller; rebinding the parameter is not.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Mutation and return values}
+\small
+Decide whether a function modifies an input or returns a new value.\par\medskip
+\begin{ReviewCode}
+def with_bonus(xs):
+    return xs + [10]
+
+a = [1, 2]
+b = with_bonus(a)
+# a == [1, 2]; b == [1, 2, 10]
+\end{ReviewCode}
+\begin{keyidea}Document whether an operation mutates its arguments.\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Trace practice: functions + aliases}
+\small
+Predict the final lists before reading the answer.\par\medskip
+\begin{ReviewCode}
+def change(xs):
+    xs.append(4)
+    xs = [9]
+    return xs
+a = [1, 2]
+b = a
+c = change(b)
+\end{ReviewCode}
+\begin{keyidea}a and b are [1, 2, 4]; c is [9].\end{keyidea}
+\end{frame}
+\begin{frame}[fragile]{Review I: integrated example}
+\small
+Trace, test, and explain the result.\par\medskip
+\begin{ReviewCode}
+def replace_first(xs, value):
+    if len(xs) == 0:
+        return []
+    return [value] + xs[1:]
+a = [2, 4, 6]
+b = replace_first(a, 9)
+\end{ReviewCode}
+\begin{keyidea}a remains [2, 4, 6]; b is [9, 4, 6]. Test empty and one-element lists.\end{keyidea}
+\end{frame}
+\end{document}
