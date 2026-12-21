@@ -63,12 +63,14 @@
                 <ul>
                   <li>Why it matters — <ul><li>agents in professional practice</li><li>engineering accountability</li></ul></li>
                   <li>What it is not — <ul><li>prompt tricks</li><li>model training</li><li>a single methodology</li></ul></li>
+                  <li>Course arc — <ul><li>grounding and constraining the agent</li><li>engineering intent, autonomy, and judgment</li></ul></li>
                 </ul>
               </li>
               <li><strong>Neural networks</strong>
                 <ul>
                   <li>Learned approximation — <ul><li>weights fit to examples</li><li>errors outside the training data</li></ul></li>
                   <li>Predicting text — <ul><li>next-word prediction</li><li>fixed context windows</li></ul></li>
+                  <li>Limits of prediction alone — <ul><li>no notion of truth</li><li>fluent but wrong output</li></ul></li>
                 </ul>
               </li>
             </ul>
@@ -92,12 +94,14 @@
                 <ul>
                   <li>Tokens — <ul><li>subword pieces</li><li>token budgets and cost</li></ul></li>
                   <li>Embeddings — <ul><li>word vectors</li><li>one meaning per word</li></ul></li>
+                  <li>Positional information — <ul><li>word order</li><li>context length limits</li></ul></li>
                 </ul>
               </li>
               <li><strong>Transformers</strong>
                 <ul>
                   <li>Attention — <ul><li>meaning from context</li><li>long-range dependencies</li></ul></li>
                   <li>Generation — <ul><li>next-token probabilities</li><li>sampling and temperature</li></ul></li>
+                  <li>Stochastic output — <ul><li>different answers to the same prompt</li><li>consequences for testing agents</li></ul></li>
                 </ul>
               </li>
             </ul>
@@ -123,12 +127,14 @@
                 <ul>
                   <li>Post-training — <ul><li>instruction following</li><li>preference tuning</li></ul></li>
                   <li>Conversations — <ul><li>system instructions</li><li>whole history resent each turn</li></ul></li>
+                  <li>Known weaknesses — <ul><li>knowledge cutoff</li><li>invented APIs and facts</li></ul></li>
                 </ul>
               </li>
               <li><strong>Tool use</strong>
                 <ul>
                   <li>Tool calls — <ul><li>structured requests</li><li>results returned to the model</li></ul></li>
                   <li>Agent loop — <ul><li>action selection</li><li>stopping decisions</li></ul></li>
+                  <li>Coding-agent tools — <ul><li>file reads and edits</li><li>shell commands and test runs</li></ul></li>
                 </ul>
               </li>
             </ul>
@@ -157,12 +163,14 @@
                 <ul>
                   <li>Misunderstood intent — <ul><li>ambiguous requirements</li><li>invented assumptions</li></ul></li>
                   <li>False success — <ul><li>incomplete changes</li><li>unsupported completion claims</li></ul></li>
+                  <li>Unintended changes — <ul><li>edits outside the task scope</li><li>removed or weakened tests</li></ul></li>
                 </ul>
               </li>
               <li><strong>Engineering safeguards</strong>
                 <ul>
                   <li>Stating intent — <ul><li>requirements</li><li>acceptance criteria</li></ul></li>
                   <li>Producing evidence — <ul><li>tests and continuous integration</li><li>version control and code review</li></ul></li>
+                  <li>Design principles — <ul><li>modularity</li><li>information hiding</li></ul></li>
                 </ul>
               </li>
             </ul>
@@ -188,12 +196,14 @@
                 <ul>
                   <li>Project structure — <ul><li>packages</li><li>entry points</li></ul></li>
                   <li>Development workflow — <ul><li>build configuration</li><li>test commands</li></ul></li>
+                  <li>Project documentation — <ul><li>README and contributing guides</li><li>architecture notes</li></ul></li>
                 </ul>
               </li>
               <li><strong>Evidence retrieval</strong>
                 <ul>
                   <li>Symbol search — <ul><li>definitions</li><li>references</li></ul></li>
                   <li>Change history — <ul><li>prior fixes</li><li>design rationale</li></ul></li>
+                  <li>Executable evidence — <ul><li>running existing tests</li><li>reproducing current behavior</li></ul></li>
                 </ul>
               </li>
             </ul>
@@ -215,12 +225,14 @@
                 <ul>
                   <li>Direct evidence — <ul><li>target interfaces</li><li>nearby tests</li></ul></li>
                   <li>Indirect evidence — <ul><li>caller assumptions</li><li>shared conventions</li></ul></li>
+                  <li>Retrieval strategies — <ul><li>agent-driven search</li><li>preloaded context</li></ul></li>
                 </ul>
               </li>
               <li><strong>Context budget</strong>
                 <ul>
                   <li>Selection — <ul><li>ranking</li><li>redundant files</li></ul></li>
                   <li>Compression — <ul><li>summaries</li><li>omitted constraints</li></ul></li>
+                  <li>Long contexts — <ul><li>position effects</li><li>degraded recall</li></ul></li>
                 </ul>
               </li>
             </ul>
@@ -243,12 +255,14 @@
                 <ul>
                   <li>Change location — <ul><li>owning module</li><li>extension points</li></ul></li>
                   <li>Supporting evidence — <ul><li>existing examples</li><li>file and symbol references</li></ul></li>
+                  <li>Plan review — <ul><li>stated assumptions</li><li>approval before editing</li></ul></li>
                 </ul>
               </li>
               <li><strong>Grounding failures</strong>
                 <ul>
                   <li>Context quality — <ul><li>obsolete examples</li><li>conflicting documentation</li></ul></li>
                   <li>Context sensitivity — <ul><li>missing dependencies</li><li>distracting details</li></ul></li>
+                  <li>Warning signs — <ul><li>references to nonexistent code</li><li>reinvented existing utilities</li></ul></li>
                 </ul>
               </li>
             </ul>
@@ -269,12 +283,14 @@
                 <ul>
                   <li>Module structure — <ul><li>packages and layers</li><li>public interfaces</li></ul></li>
                   <li>Dependency graphs — <ul><li>imports</li><li>cycles and boundary violations</li></ul></li>
+                  <li>Coupling — <ul><li>shared state</li><li>change amplification</li></ul></li>
                 </ul>
               </li>
               <li><strong>Change impact</strong>
                 <ul>
                   <li>Execution paths — <ul><li>call chains</li><li>data flow and shared state</li></ul></li>
                   <li>Impact analysis — <ul><li>transitive dependents</li><li>runtime evidence</li></ul></li>
+                  <li>Communicating impact — <ul><li>scoping the change</li><li>risk notes for reviewers</li></ul></li>
                 </ul>
               </li>
             </ul>
@@ -304,12 +320,14 @@
                 <ul>
                   <li>Syntax and types — <ul><li>parsing</li><li>type checking</li></ul></li>
                   <li>Architecture — <ul><li>forbidden imports</li><li>dependency direction</li></ul></li>
+                  <li>Static analysis — <ul><li>linters</li><li>security scanners</li></ul></li>
                 </ul>
               </li>
               <li><strong>Enforcement points</strong>
                 <ul>
                   <li>Local checks — <ul><li>formatters</li><li>pre-commit hooks</li></ul></li>
                   <li>Shared checks — <ul><li>required CI jobs</li><li>merge restrictions</li></ul></li>
+                  <li>Agent-time checks — <ul><li>checks after each edit</li><li>blocked actions</li></ul></li>
                 </ul>
               </li>
             </ul>
@@ -332,12 +350,14 @@
                 <ul>
                   <li>Reproducibility — <ul><li>pinned dependencies</li><li>clean environments</li></ul></li>
                   <li>Check ordering — <ul><li>fast checks</li><li>integration checks</li></ul></li>
+                  <li>Pipeline as code — <ul><li>versioned configuration</li><li>reviewed pipeline changes</li></ul></li>
                 </ul>
               </li>
               <li><strong>Failure semantics</strong>
                 <ul>
                   <li>Outcomes — <ul><li>failed checks</li><li>skipped checks</li></ul></li>
                   <li>Agent feedback — <ul><li>exit codes</li><li>actionable diagnostics</li></ul></li>
+                  <li>Flaky checks — <ul><li>nondeterministic failures</li><li>retries that hide defects</li></ul></li>
                 </ul>
               </li>
             </ul>
@@ -360,12 +380,14 @@
                 <ul>
                   <li>Input selection — <ul><li>equivalence classes</li><li>boundary values</li></ul></li>
                   <li>Expected behavior — <ul><li>acceptance examples</li><li>reference outputs</li></ul></li>
+                  <li>Agent-generated tests — <ul><li>assertions of current behavior</li><li>trivial assertions</li></ul></li>
                 </ul>
               </li>
               <li><strong>Oracle independence</strong>
                 <ul>
                   <li>Correlated errors — <ul><li>shared prompts</li><li>copied implementation logic</li></ul></li>
                   <li>Independent evidence — <ul><li>held-out cases</li><li>external specifications</li></ul></li>
+                  <li>Alternative oracles — <ul><li>differential testing</li><li>metamorphic relations</li></ul></li>
                 </ul>
               </li>
             </ul>
@@ -389,12 +411,14 @@
                 <ul>
                   <li>Unit tests — <ul><li>isolated logic</li><li>test doubles</li></ul></li>
                   <li>Integration tests — <ul><li>persistence</li><li>service contracts</li></ul></li>
+                  <li>End-to-end tests — <ul><li>user workflows</li><li>slow and brittle checks</li></ul></li>
                 </ul>
               </li>
               <li><strong>Regression protection</strong>
                 <ul>
                   <li>Defect reproduction — <ul><li>minimal failing case</li><li>initial state</li></ul></li>
                   <li>Fix validation — <ul><li>failure before repair</li><li>success after repair</li></ul></li>
+                  <li>Suite maintenance — <ul><li>test selection</li><li>obsolete tests</li></ul></li>
                 </ul>
               </li>
             </ul>
@@ -416,12 +440,14 @@
                 <ul>
                   <li>Execution measures — <ul><li>statements</li><li>branches</li></ul></li>
                   <li>Blind spots — <ul><li>missing assertions</li><li>untested combinations</li></ul></li>
+                  <li>Coverage targets — <ul><li>thresholds in CI</li><li>gaming the metric</li></ul></li>
                 </ul>
               </li>
               <li><strong>Fault detection</strong>
                 <ul>
                   <li>Mutation operators — <ul><li>changed comparisons</li><li>negated conditions</li></ul></li>
                   <li>Mutation outcomes — <ul><li>killed mutants</li><li>surviving and equivalent mutants</li></ul></li>
+                  <li>Using mutation results — <ul><li>strengthening assertions</li><li>cost of mutation runs</li></ul></li>
                 </ul>
               </li>
             </ul>
@@ -443,12 +469,14 @@
                 <ul>
                   <li>Invariants — <ul><li>range constraints</li><li>conservation laws</li></ul></li>
                   <li>Relations — <ul><li>round trips</li><li>idempotence</li></ul></li>
+                  <li>Finding properties — <ul><li>from specifications</li><li>reviewing agent-proposed properties</li></ul></li>
                 </ul>
               </li>
               <li><strong>Input generation</strong>
                 <ul>
                   <li>Data domains — <ul><li>valid inputs</li><li>boundary distributions</li></ul></li>
                   <li>Stateful generators — <ul><li>operation sequences</li><li>preconditions</li></ul></li>
+                  <li>Generator quality — <ul><li>distribution of generated inputs</li><li>rejected invalid inputs</li></ul></li>
                 </ul>
               </li>
             </ul>
@@ -470,12 +498,14 @@
                 <ul>
                   <li>Generation strategies — <ul><li>structured generators</li><li>seed mutation</li></ul></li>
                   <li>Feedback signals — <ul><li>crashes</li><li>invariant violations</li></ul></li>
+                  <li>Coverage guidance — <ul><li>new paths as feedback</li><li>corpus growth</li></ul></li>
                 </ul>
               </li>
               <li><strong>Reproduction</strong>
                 <ul>
                   <li>Failure capture — <ul><li>random seeds</li><li>execution environment</li></ul></li>
                   <li>Minimization — <ul><li>input shrinking</li><li>sequence reduction</li></ul></li>
+                  <li>Triage — <ul><li>duplicate failures</li><li>severity</li></ul></li>
                 </ul>
               </li>
             </ul>
@@ -498,12 +528,14 @@
                 <ul>
                   <li>Diagnosis — <ul><li>failing trace</li><li>fault localization</li></ul></li>
                   <li>Patch generation — <ul><li>candidate fixes</li><li>change limits</li></ul></li>
+                  <li>Iteration — <ul><li>feeding results back</li><li>attempt limits</li></ul></li>
                 </ul>
               </li>
               <li><strong>Repair validation</strong>
                 <ul>
                   <li>Overfitting — <ul><li>special cases</li><li>weakened assertions</li></ul></li>
                   <li>Generalization — <ul><li>fresh inputs</li><li>regression suite</li></ul></li>
+                  <li>Patch review — <ul><li>minimal diffs</li><li>root-cause explanations</li></ul></li>
                 </ul>
               </li>
             </ul>
@@ -525,12 +557,14 @@
                 <ul>
                   <li>Repository guidance — <ul><li>instruction files</li><li>build and test commands</li></ul></li>
                   <li>Local conventions — <ul><li>directory rules</li><li>module-specific constraints</li></ul></li>
+                  <li>Personal and organizational guidance — <ul><li>user-level preferences</li><li>team-wide policies</li></ul></li>
                 </ul>
               </li>
               <li><strong>Instruction design</strong>
                 <ul>
                   <li>Durable guidance — <ul><li>architectural rules</li><li>coding conventions</li></ul></li>
                   <li>Task context — <ul><li>temporary exceptions</li><li>task-specific goals</li></ul></li>
+                  <li>Writing style — <ul><li>specific, checkable rules</li><li>examples over adjectives</li></ul></li>
                 </ul>
               </li>
             </ul>
@@ -553,12 +587,14 @@
                 <ul>
                   <li>Sources — <ul><li>nested instructions</li><li>task requests</li></ul></li>
                   <li>Resolution — <ul><li>precedence</li><li>clarification</li></ul></li>
+                  <li>Drift within a session — <ul><li>early instructions forgotten</li><li>summarized or truncated history</li></ul></li>
                 </ul>
               </li>
               <li><strong>Instruction maintenance</strong>
                 <ul>
                   <li>Staleness — <ul><li>renamed commands</li><li>outdated examples</li></ul></li>
                   <li>Consistency — <ul><li>duplicated rules</li><li>conflicts with automation</li></ul></li>
+                  <li>Ownership — <ul><li>reviewing instruction changes</li><li>updates alongside code changes</li></ul></li>
                 </ul>
               </li>
             </ul>
@@ -580,12 +616,14 @@
                 <ul>
                   <li>Advisory controls — <ul><li>written rules</li><li>worked examples</li></ul></li>
                   <li>Enforced controls — <ul><li>automated checks</li><li>restricted actions</li></ul></li>
+                  <li>Moving rules into automation — <ul><li>when advice becomes a check</li><li>rules that cannot be enforced</li></ul></li>
                 </ul>
               </li>
               <li><strong>Effectiveness</strong>
                 <ul>
                   <li>Compliance — <ul><li>repeated violations</li><li>unnecessary edits</li></ul></li>
                   <li>Maintenance cost — <ul><li>instruction length</li><li>review burden</li></ul></li>
+                  <li>Measuring steering — <ul><li>before-and-after task runs</li><li>violation counts</li></ul></li>
                 </ul>
               </li>
             </ul>
@@ -612,12 +650,14 @@
                 <ul>
                   <li>Functional intent — <ul><li>user goals</li><li>observable outcomes</li></ul></li>
                   <li>Quality constraints — <ul><li>latency targets</li><li>reliability requirements</li></ul></li>
+                  <li>Scope limits — <ul><li>non-goals</li><li>out-of-scope changes</li></ul></li>
                 </ul>
               </li>
               <li><strong>Specification precision</strong>
                 <ul>
                   <li>Ambiguity — <ul><li>undefined terms</li><li>implicit assumptions</li></ul></li>
                   <li>Acceptance criteria — <ul><li>positive examples</li><li>counterexamples</li></ul></li>
+                  <li>Specification review — <ul><li>clarifying questions</li><li>agent critique of a draft</li></ul></li>
                 </ul>
               </li>
             </ul>
@@ -640,12 +680,14 @@
                 <ul>
                   <li>Operation boundaries — <ul><li>preconditions</li><li>postconditions</li></ul></li>
                   <li>Exceptional behavior — <ul><li>invalid inputs</li><li>failure guarantees</li></ul></li>
+                  <li>Checking contracts — <ul><li>runtime assertions</li><li>contract tests</li></ul></li>
                 </ul>
               </li>
               <li><strong>Task structure</strong>
                 <ul>
                   <li>Work breakdown — <ul><li>vertical slices</li><li>interface dependencies</li></ul></li>
                   <li>Integration — <ul><li>task ordering</li><li>acceptance checks</li></ul></li>
+                  <li>Task sizing — <ul><li>tasks an agent can verify</li><li>handoffs between tasks</li></ul></li>
                 </ul>
               </li>
             </ul>
@@ -668,12 +710,14 @@
                 <ul>
                   <li>Raw prompting — <ul><li>feature request</li><li>implicit assumptions</li></ul></li>
                   <li>Repository grounding — <ul><li>code references</li><li>existing conventions</li></ul></li>
+                  <li>Information gaps — <ul><li>what each input leaves out</li><li>where the agent guesses</li></ul></li>
                 </ul>
               </li>
               <li><strong>Explicit specifications</strong>
                 <ul>
                   <li>Added constraints — <ul><li>behavioral contracts</li><li>acceptance examples</li></ul></li>
                   <li>Comparison criteria — <ul><li>requirement coverage</li><li>rework</li></ul></li>
+                  <li>Costs of specification — <ul><li>writing effort</li><li>over-specification</li></ul></li>
                 </ul>
               </li>
             </ul>
@@ -694,12 +738,14 @@
                 <ul>
                   <li>Model purpose — <ul><li>descriptive views</li><li>prescriptive constraints</li></ul></li>
                   <li>Model scope — <ul><li>system boundaries</li><li>abstraction level</li></ul></li>
+                  <li>Model representations — <ul><li>diagrams</li><li>machine-readable models</li></ul></li>
                 </ul>
               </li>
               <li><strong>Architectural guidance</strong>
                 <ul>
                   <li>Component models — <ul><li>responsibilities</li><li>allowed interactions</li></ul></li>
                   <li>Change planning — <ul><li>affected components</li><li>interface preservation</li></ul></li>
+                  <li>Conformance to the model — <ul><li>architecture checks</li><li>flagged violations</li></ul></li>
                 </ul>
               </li>
             </ul>
@@ -723,12 +769,14 @@
                 <ul>
                   <li>State space — <ul><li>initial states</li><li>terminal states</li></ul></li>
                   <li>Transitions — <ul><li>triggering events</li><li>guards</li></ul></li>
+                  <li>State machines with agents — <ul><li>code generated from models</li><li>tests generated from transitions</li></ul></li>
                 </ul>
               </li>
               <li><strong>Axiomatic engineering</strong>
                 <ul>
                   <li>Behavioral rules — <ul><li>invariants</li><li>forbidden outcomes</li></ul></li>
                   <li>Comparison with state machines — <ul><li>reachable states</li><li>rule completeness</li></ul></li>
+                  <li>Checking axioms — <ul><li>property tests from axioms</li><li>counterexamples to rules</li></ul></li>
                 </ul>
               </li>
             </ul>
@@ -752,12 +800,14 @@
                 <ul>
                   <li>Intended and modeled behavior — <ul><li>requirements</li><li>model predictions</li></ul></li>
                   <li>Implemented and observed behavior — <ul><li>source logic</li><li>execution traces</li></ul></li>
+                  <li>Documentation — <ul><li>design documents</li><li>comments and docstrings</li></ul></li>
                 </ul>
               </li>
               <li><strong>Divergence</strong>
                 <ul>
                   <li>Model limitations — <ul><li>simplifying assumptions</li><li>omitted states</li></ul></li>
                   <li>Drift over time — <ul><li>changed requirements</li><li>undocumented behavior</li></ul></li>
+                  <li>Agent-introduced drift — <ul><li>code changed without the model</li><li>models edited to match code</li></ul></li>
                 </ul>
               </li>
             </ul>
@@ -781,12 +831,14 @@
                 <ul>
                   <li>Traceability — <ul><li>requirement links</li><li>test coverage</li></ul></li>
                   <li>Resolution — <ul><li>authoritative evidence</li><li>unresolved intent</li></ul></li>
+                  <li>Classifying discrepancies — <ul><li>model errors</li><li>implementation defects</li></ul></li>
                 </ul>
               </li>
               <li><strong>Ongoing checks</strong>
                 <ul>
                   <li>Conformance — <ul><li>contract tests</li><li>trace validation</li></ul></li>
                   <li>Change propagation — <ul><li>model updates</li><li>regression checks</li></ul></li>
+                  <li>Automating consistency — <ul><li>CI checks for drift</li><li>agent-proposed updates for review</li></ul></li>
                 </ul>
               </li>
             </ul>
@@ -813,12 +865,14 @@
                 <ul>
                   <li>Identities — <ul><li>developer</li><li>agent process</li></ul></li>
                   <li>Protected resources — <ul><li>source files</li><li>credentials</li></ul></li>
+                  <li>Delegated authority — <ul><li>acting on a developer’s behalf</li><li>inherited permissions</li></ul></li>
                 </ul>
               </li>
               <li><strong>Information flow</strong>
                 <ul>
                   <li>Untrusted inputs — <ul><li>repository text</li><li>tool responses</li></ul></li>
                   <li>Boundary crossings — <ul><li>external services</li><li>privileged operations</li></ul></li>
+                  <li>Prompt injection — <ul><li>instructions hidden in data</li><li>data exfiltration</li></ul></li>
                 </ul>
               </li>
             </ul>
@@ -841,12 +895,14 @@
                 <ul>
                   <li>Capabilities — <ul><li>read access</li><li>write access</li></ul></li>
                   <li>Scope — <ul><li>permitted paths</li><li>time limits</li></ul></li>
+                  <li>Credentials — <ul><li>scoped tokens</li><li>secret isolation</li></ul></li>
                 </ul>
               </li>
               <li><strong>Execution isolation</strong>
                 <ul>
                   <li>Sandbox boundaries — <ul><li>filesystem</li><li>network</li></ul></li>
                   <li>Policy validation — <ul><li>permitted operations</li><li>denied operations</li></ul></li>
+                  <li>Isolation mechanisms — <ul><li>containers</li><li>virtual machines</li></ul></li>
                 </ul>
               </li>
             </ul>
@@ -868,12 +924,14 @@
                 <ul>
                   <li>Risk classes — <ul><li>reversible edits</li><li>external side effects</li></ul></li>
                   <li>Approval scope — <ul><li>specific actions</li><li>expiration</li></ul></li>
+                  <li>Approval fatigue — <ul><li>rubber-stamp approvals</li><li>batching low-risk actions</li></ul></li>
                 </ul>
               </li>
               <li><strong>Accountability</strong>
                 <ul>
                   <li>Audit records — <ul><li>requesting identity</li><li>decision evidence</li></ul></li>
                   <li>Exceptions — <ul><li>escalation paths</li><li>revocation</li></ul></li>
+                  <li>Policy as code — <ul><li>versioned policies</li><li>reviewed policy changes</li></ul></li>
                 </ul>
               </li>
             </ul>
@@ -895,12 +953,14 @@
                 <ul>
                   <li>Planning — <ul><li>task selection</li><li>dependencies</li></ul></li>
                   <li>Execution — <ul><li>patch generation</li><li>verification feedback</li></ul></li>
+                  <li>Reporting — <ul><li>change summaries</li><li>evidence of verification</li></ul></li>
                 </ul>
               </li>
               <li><strong>Termination</strong>
                 <ul>
                   <li>Success criteria — <ul><li>required checks</li><li>acceptance conditions</li></ul></li>
                   <li>Resource limits — <ul><li>retry count</li><li>time and token budgets</li></ul></li>
+                  <li>Runaway behavior — <ul><li>loops without progress</li><li>scope expansion</li></ul></li>
                 </ul>
               </li>
             </ul>
@@ -923,12 +983,14 @@
                 <ul>
                   <li>Failure classes — <ul><li>transient errors</li><li>persistent defects</li></ul></li>
                   <li>Recovery — <ul><li>checkpoints</li><li>rollback</li></ul></li>
+                  <li>Detecting stalls — <ul><li>repeated identical actions</li><li>no progress between attempts</li></ul></li>
                 </ul>
               </li>
               <li><strong>Escalation</strong>
                 <ul>
                   <li>Triggers — <ul><li>repeated failures</li><li>ambiguous requirements</li></ul></li>
                   <li>Handoff evidence — <ul><li>attempted fixes</li><li>unresolved risks</li></ul></li>
+                  <li>Resuming after handoff — <ul><li>recorded human decisions</li><li>restarting from a checkpoint</li></ul></li>
                 </ul>
               </li>
             </ul>
@@ -950,12 +1012,14 @@
                 <ul>
                   <li>Coordination — <ul><li>task queues</li><li>job ownership</li></ul></li>
                   <li>Artifacts — <ul><li>versioned inputs</li><li>candidate releases</li></ul></li>
+                  <li>Agent roles — <ul><li>planning, implementation, and review</li><li>handoff formats</li></ul></li>
                 </ul>
               </li>
               <li><strong>Product and process verification</strong>
                 <ul>
                   <li>Product quality — <ul><li>functional behavior</li><li>regressions</li></ul></li>
                   <li>Factory reliability — <ul><li>rejected good patches</li><li>accepted bad patches</li></ul></li>
+                  <li>Factory monitoring — <ul><li>throughput</li><li>failure rates over time</li></ul></li>
                 </ul>
               </li>
             </ul>
@@ -982,6 +1046,7 @@
             <ul>
               <li><strong>Comparative hypotheses</strong>
                 <ul>
+                  <li>Stating hypotheses — <ul><li>predicted outcomes</li><li>measurable variables</li></ul></li>
                   <li>Baselines — <ul><li>raw prompts</li><li>repository context</li></ul></li>
                   <li>Alternatives — <ul><li>specification-driven and hybrid workflows</li><li>model-based and axiomatic workflows</li></ul></li>
                 </ul>
@@ -990,6 +1055,7 @@
                 <ul>
                   <li>Matched conditions — <ul><li>task set</li><li>starting revision and model</li></ul></li>
                   <li>Variability — <ul><li>repeated trials</li><li>randomized run order</li></ul></li>
+                  <li>Threats to validity — <ul><li>contaminated benchmarks</li><li>task selection bias</li></ul></li>
                 </ul>
               </li>
             </ul>
@@ -1014,12 +1080,14 @@
                 <ul>
                   <li>Correctness — <ul><li>independent acceptance rate</li><li>residual defects</li></ul></li>
                   <li>Maintainability — <ul><li>change complexity</li><li>reviewer assessments</li></ul></li>
+                  <li>Security — <ul><li>introduced vulnerabilities</li><li>dependency risks</li></ul></li>
                 </ul>
               </li>
               <li><strong>Resource measures</strong>
                 <ul>
                   <li>Human effort — <ul><li>review time</li><li>interventions</li></ul></li>
                   <li>Computational cost — <ul><li>token usage and runtime</li><li>cost per accepted change</li></ul></li>
+                  <li>Pilot measurement — <ul><li>cost-per-task estimates</li><li>budgets for repeated runs</li></ul></li>
                 </ul>
               </li>
             </ul>
@@ -1043,12 +1111,14 @@
                 <ul>
                   <li>Paired outcomes — <ul><li>per-task differences</li><li>effect sizes</li></ul></li>
                   <li>Uncertainty — <ul><li>run-to-run variation</li><li>small samples</li></ul></li>
+                  <li>Statistical tests — <ul><li>paired tests</li><li>confidence intervals</li></ul></li>
                 </ul>
               </li>
               <li><strong>Qualitative analysis</strong>
                 <ul>
                   <li>Failure patterns — <ul><li>trace inspection</li><li>defect categories</li></ul></li>
                   <li>Reproducibility — <ul><li>environment records</li><li>independent replay</li></ul></li>
+                  <li>Reporting — <ul><li>negative results</li><li>shared transcripts and artifacts</li></ul></li>
                 </ul>
               </li>
             </ul>
@@ -1069,12 +1139,14 @@
                 <ul>
                   <li>Model choice — <ul><li>capability</li><li>operating cost</li></ul></li>
                   <li>Verification strength — <ul><li>defect detection</li><li>maintenance effort</li></ul></li>
+                  <li>Workflow cost — <ul><li>specification effort</li><li>review time</li></ul></li>
                 </ul>
               </li>
               <li><strong>Autonomy decisions</strong>
                 <ul>
                   <li>Consequence of failure — <ul><li>severity</li><li>reversibility</li></ul></li>
                   <li>Oversight level — <ul><li>review thresholds</li><li>approval requirements</li></ul></li>
+                  <li>Risk matrices — <ul><li>likelihood and impact</li><li>controls matched to risk</li></ul></li>
                 </ul>
               </li>
             </ul>
@@ -1096,12 +1168,14 @@
                 <ul>
                   <li>Sensitive context — <ul><li>user records</li><li>proprietary code</li></ul></li>
                   <li>Data handling — <ul><li>minimization</li><li>retention</li></ul></li>
+                  <li>Third-party model services — <ul><li>data-use terms</li><li>hosted versus local models</li></ul></li>
                 </ul>
               </li>
               <li><strong>Professional accountability</strong>
                 <ul>
                   <li>Decision ownership — <ul><li>review duties</li><li>release authority</li></ul></li>
                   <li>Organizational response — <ul><li>incident reporting</li><li>remediation</li></ul></li>
+                  <li>Professional codes — <ul><li>ACM Code of Ethics</li><li>licensing and attribution of generated code</li></ul></li>
                 </ul>
               </li>
             </ul>
@@ -1125,12 +1199,14 @@
                 <ul>
                   <li>Comparative claims — <ul><li>measured benefits</li><li>observed failures</li></ul></li>
                   <li>Limits of evidence — <ul><li>task representativeness</li><li>confounding factors</li></ul></li>
+                  <li>Weighing evidence — <ul><li>measured versus anecdotal</li><li>conflicting results</li></ul></li>
                 </ul>
               </li>
               <li><strong>Engineering recommendation</strong>
                 <ul>
                   <li>Selection rationale — <ul><li>acceptable risk</li><li>cost and reliability</li></ul></li>
                   <li>Reassessment — <ul><li>counterexamples</li><li>conditions for changing the decision</li></ul></li>
+                  <li>Presenting the case — <ul><li>written recommendation</li><li>anticipated objections</li></ul></li>
                 </ul>
               </li>
             </ul>
