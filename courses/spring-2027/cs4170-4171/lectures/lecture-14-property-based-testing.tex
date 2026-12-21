@@ -1,0 +1,91 @@
+\documentclass[aspectratio=169]{beamer}
+\input{../../../fall-2026/common/preamble.tex}
+
+\coursenumber{CSC 4170}
+\coursetitle{Agentic Software Development}
+\lecturenumber{14}
+\lecturetitle{Property-based testing}
+\lecturedate{March 1, 2027}
+\courseunit{3. Constraining the agent}
+
+\begin{document}
+
+\makedecktitle
+
+\begin{frame}{Today}
+  \begin{itemize}
+    \item Course unit: \CourseUnit
+    \item Properties
+    \item Input generation
+  \end{itemize}
+  \vspace{0.1in}
+  \begin{keyidea}
+    Testing rules the code should always obey, such as "sorting never loses items," against thousands of automatically generated inputs.
+  \end{keyidea}
+\end{frame}
+
+% ============================================================
+\sectionframe{Part 1: Properties}
+% ============================================================
+
+\begin{frame}{Invariants}
+  \begin{itemize}
+    \item Range constraints.
+    \item Conservation laws.
+  \end{itemize}
+  \vspace{0.1in}
+  \placeholdernote
+\end{frame}
+
+\begin{frame}{Relations}
+  \begin{itemize}
+    \item Round trips.
+    \item Idempotence.
+  \end{itemize}
+  \vspace{0.1in}
+  \placeholdernote
+\end{frame}
+
+% ============================================================
+\sectionframe{Part 2: Input generation}
+% ============================================================
+
+\begin{frame}{Data domains}
+  \begin{itemize}
+    \item Valid inputs.
+    \item Boundary distributions.
+  \end{itemize}
+  \vspace{0.1in}
+  \placeholdernote
+\end{frame}
+
+\begin{frame}{Stateful generators}
+  \begin{itemize}
+    \item Operation sequences.
+    \item Preconditions.
+  \end{itemize}
+  \vspace{0.1in}
+  \placeholdernote
+\end{frame}
+
+\begin{frame}{Example or Activity}
+  \begin{activity}
+    Add a worked example, agent transcript, or in-class exercise here.
+  \end{activity}
+\end{frame}
+
+\begin{frame}{Readings}
+  \small
+  \begin{itemize}
+    \item Claessen \& Hughes (2000). \href{https://doi.org/10.1145/351240.351266}{QuickCheck: a lightweight tool for random testing of Haskell programs}. \emph{ICFP 2000}.
+    \item MacIver et al. (2019). \href{https://doi.org/10.21105/joss.01891}{Hypothesis: A new approach to property-based testing}. \emph{Journal of Open Source Software}.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Next Time}
+  \begin{center}
+    {\Huge Fuzzing and counterexample reduction}
+  \end{center}
+\end{frame}
+
+\end{document}

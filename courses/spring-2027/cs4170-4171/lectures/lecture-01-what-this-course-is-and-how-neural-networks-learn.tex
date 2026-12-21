@@ -1,0 +1,94 @@
+\documentclass[aspectratio=169]{beamer}
+\input{../../../fall-2026/common/preamble.tex}
+
+\coursenumber{CSC 4170}
+\coursetitle{Agentic Software Development}
+\lecturenumber{1}
+\lecturetitle{What this course is, and how neural networks learn}
+\lecturedate{January 25, 2027}
+\courseunit{1. Understanding the agent}
+
+\begin{document}
+
+\makedecktitle
+
+\begin{frame}{Today}
+  \begin{itemize}
+    \item Course unit: \CourseUnit
+    \item Course scope
+    \item Neural networks
+  \end{itemize}
+  \vspace{0.1in}
+  \begin{keyidea}
+    What the course covers and why it matters, then how a neural network learns to approximate answers from examples, including guessing the next word.
+  \end{keyidea}
+\end{frame}
+
+% ============================================================
+\sectionframe{Part 1: Course scope}
+% ============================================================
+
+\begin{frame}{Why it matters}
+  \begin{itemize}
+    \item Agents in professional practice.
+    \item Engineering accountability.
+  \end{itemize}
+  \vspace{0.1in}
+  \placeholdernote
+\end{frame}
+
+\begin{frame}{What it is not}
+  \begin{itemize}
+    \item Prompt tricks.
+    \item Model training.
+    \item A single methodology.
+  \end{itemize}
+  \vspace{0.1in}
+  \placeholdernote
+\end{frame}
+
+% ============================================================
+\sectionframe{Part 2: Neural networks}
+% ============================================================
+
+\begin{frame}{Learned approximation}
+  \begin{itemize}
+    \item Weights fit to examples.
+    \item Errors outside the training data.
+  \end{itemize}
+  \vspace{0.1in}
+  \placeholdernote
+\end{frame}
+
+\begin{frame}{Predicting text}
+  \begin{itemize}
+    \item Next-word prediction.
+    \item Fixed context windows.
+  \end{itemize}
+  \vspace{0.1in}
+  \placeholdernote
+\end{frame}
+
+\begin{frame}{Example or Activity}
+  \begin{activity}
+    Add a worked example, agent transcript, or in-class exercise here.
+  \end{activity}
+\end{frame}
+
+\begin{frame}{Readings}
+  \small
+  \begin{itemize}
+    \item MAGE §2.1 \href{https://davisjam.github.io/model-based-agentic-software-engineering/book/mage-book/2.1-the-printer.html}{The Printer}
+    \item Jurafsky \& Martin (2026), ch. 1 \href{https://web.stanford.edu/~jurafsky/slp3/1.pdf}{Introduction}, ch. 6 \href{https://web.stanford.edu/~jurafsky/slp3/6.pdf}{Neural Networks}. \emph{Speech and Language Processing}, 3rd ed. draft.
+    \item Hornik, Stinchcombe \& White (1989). \href{https://doi.org/10.1016/0893-6080(89)90020-8}{Multilayer feedforward networks are universal approximators}. \emph{Neural Networks}.
+    \item Bengio et al. (2003). \href{https://www.jmlr.org/papers/v3/bengio03a.html}{A Neural Probabilistic Language Model}. \emph{Journal of Machine Learning Research}.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Next Time}
+  \begin{center}
+    {\Huge Tokens, embeddings, and transformers}
+  \end{center}
+\end{frame}
+
+\end{document}

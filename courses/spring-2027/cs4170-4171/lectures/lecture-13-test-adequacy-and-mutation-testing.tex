@@ -1,0 +1,91 @@
+\documentclass[aspectratio=169]{beamer}
+\input{../../../fall-2026/common/preamble.tex}
+
+\coursenumber{CSC 4170}
+\coursetitle{Agentic Software Development}
+\lecturenumber{13}
+\lecturetitle{Test adequacy and mutation testing}
+\lecturedate{February 26, 2027}
+\courseunit{3. Constraining the agent}
+
+\begin{document}
+
+\makedecktitle
+
+\begin{frame}{Today}
+  \begin{itemize}
+    \item Course unit: \CourseUnit
+    \item Structural coverage
+    \item Fault detection
+  \end{itemize}
+  \vspace{0.1in}
+  \begin{keyidea}
+    How to tell whether a set of tests is actually good, including planting deliberate bugs to see if the tests catch them.
+  \end{keyidea}
+\end{frame}
+
+% ============================================================
+\sectionframe{Part 1: Structural coverage}
+% ============================================================
+
+\begin{frame}{Execution measures}
+  \begin{itemize}
+    \item Statements.
+    \item Branches.
+  \end{itemize}
+  \vspace{0.1in}
+  \placeholdernote
+\end{frame}
+
+\begin{frame}{Blind spots}
+  \begin{itemize}
+    \item Missing assertions.
+    \item Untested combinations.
+  \end{itemize}
+  \vspace{0.1in}
+  \placeholdernote
+\end{frame}
+
+% ============================================================
+\sectionframe{Part 2: Fault detection}
+% ============================================================
+
+\begin{frame}{Mutation operators}
+  \begin{itemize}
+    \item Changed comparisons.
+    \item Negated conditions.
+  \end{itemize}
+  \vspace{0.1in}
+  \placeholdernote
+\end{frame}
+
+\begin{frame}{Mutation outcomes}
+  \begin{itemize}
+    \item Killed mutants.
+    \item Surviving and equivalent mutants.
+  \end{itemize}
+  \vspace{0.1in}
+  \placeholdernote
+\end{frame}
+
+\begin{frame}{Example or Activity}
+  \begin{activity}
+    Add a worked example, agent transcript, or in-class exercise here.
+  \end{activity}
+\end{frame}
+
+\begin{frame}{Readings}
+  \small
+  \begin{itemize}
+    \item Jia \& Harman (2011). \href{https://doi.org/10.1109/TSE.2010.62}{An Analysis and Survey of the Development of Mutation Testing}. \emph{IEEE Transactions on Software Engineering}.
+    \item Inozemtseva \& Holmes (2014). \href{https://doi.org/10.1145/2568225.2568271}{Coverage is not strongly correlated with test suite effectiveness}. \emph{ICSE 2014}.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Next Time}
+  \begin{center}
+    {\Huge Property-based testing}
+  \end{center}
+\end{frame}
+
+\end{document}

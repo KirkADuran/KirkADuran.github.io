@@ -1,0 +1,93 @@
+\documentclass[aspectratio=169]{beamer}
+\input{../../../fall-2026/common/preamble.tex}
+
+\coursenumber{CSC 4170}
+\coursetitle{Agentic Software Development}
+\lecturenumber{25}
+\lecturetitle{Model fidelity and specification drift}
+\lecturedate{April 5, 2027}
+\courseunit{4. Engineering intent}
+
+\begin{document}
+
+\makedecktitle
+
+\begin{frame}{Today}
+  \begin{itemize}
+    \item Course unit: \CourseUnit
+    \item Sources of evidence
+    \item Divergence
+  \end{itemize}
+  \vspace{0.1in}
+  \begin{keyidea}
+    Noticing when the plan, the model, the code, and what the software actually does have drifted apart.
+  \end{keyidea}
+\end{frame}
+
+% ============================================================
+\sectionframe{Part 1: Sources of evidence}
+% ============================================================
+
+\begin{frame}{Intended and modeled behavior}
+  \begin{itemize}
+    \item Requirements.
+    \item Model predictions.
+  \end{itemize}
+  \vspace{0.1in}
+  \placeholdernote
+\end{frame}
+
+\begin{frame}{Implemented and observed behavior}
+  \begin{itemize}
+    \item Source logic.
+    \item Execution traces.
+  \end{itemize}
+  \vspace{0.1in}
+  \placeholdernote
+\end{frame}
+
+% ============================================================
+\sectionframe{Part 2: Divergence}
+% ============================================================
+
+\begin{frame}{Model limitations}
+  \begin{itemize}
+    \item Simplifying assumptions.
+    \item Omitted states.
+  \end{itemize}
+  \vspace{0.1in}
+  \placeholdernote
+\end{frame}
+
+\begin{frame}{Drift over time}
+  \begin{itemize}
+    \item Changed requirements.
+    \item Undocumented behavior.
+  \end{itemize}
+  \vspace{0.1in}
+  \placeholdernote
+\end{frame}
+
+\begin{frame}{Example or Activity}
+  \begin{activity}
+    Add a worked example, agent transcript, or in-class exercise here.
+  \end{activity}
+\end{frame}
+
+\begin{frame}{Readings}
+  \small
+  \begin{itemize}
+    \item MAGE §5.2 \href{https://davisjam.github.io/model-based-agentic-software-engineering/book/mage-book/5.2-one-problem-many-models.html}{One Problem, Many Models}
+    \item MAGE §5.3 \href{https://davisjam.github.io/model-based-agentic-software-engineering/book/mage-book/5.3-brownfield-engineering.html}{Brownfield Engineering}
+    \item Murphy, Notkin \& Sullivan (1995). \href{https://doi.org/10.1145/222124.222136}{Software reflexion models: bridging the gap between source and high-level models}. \emph{FSE 1995}.
+    \item Perry \& Wolf (1992). \href{https://doi.org/10.1145/141874.141884}{Foundations for the study of software architecture}. \emph{ACM SIGSOFT Software Engineering Notes}.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Next Time}
+  \begin{center}
+    {\Huge Restoring consistency across engineering artifacts}
+  \end{center}
+\end{frame}
+
+\end{document}

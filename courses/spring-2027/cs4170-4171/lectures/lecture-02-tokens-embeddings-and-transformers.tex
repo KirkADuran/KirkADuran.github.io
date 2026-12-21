@@ -1,0 +1,95 @@
+\documentclass[aspectratio=169]{beamer}
+\input{../../../fall-2026/common/preamble.tex}
+
+\coursenumber{CSC 4170}
+\coursetitle{Agentic Software Development}
+\lecturenumber{2}
+\lecturetitle{Tokens, embeddings, and transformers}
+\lecturedate{January 27, 2027}
+\courseunit{1. Understanding the agent}
+
+\begin{document}
+
+\makedecktitle
+
+\begin{frame}{Today}
+  \begin{itemize}
+    \item Course unit: \CourseUnit
+    \item Representing text
+    \item Transformers
+  \end{itemize}
+  \vspace{0.1in}
+  \begin{keyidea}
+    How text is turned into numbers, how transformers use the surrounding words to work out meaning, and why the same question can get different answers.
+  \end{keyidea}
+\end{frame}
+
+% ============================================================
+\sectionframe{Part 1: Representing text}
+% ============================================================
+
+\begin{frame}{Tokens}
+  \begin{itemize}
+    \item Subword pieces.
+    \item Token budgets and cost.
+  \end{itemize}
+  \vspace{0.1in}
+  \placeholdernote
+\end{frame}
+
+\begin{frame}{Embeddings}
+  \begin{itemize}
+    \item Word vectors.
+    \item One meaning per word.
+  \end{itemize}
+  \vspace{0.1in}
+  \placeholdernote
+\end{frame}
+
+% ============================================================
+\sectionframe{Part 2: Transformers}
+% ============================================================
+
+\begin{frame}{Attention}
+  \begin{itemize}
+    \item Meaning from context.
+    \item Long-range dependencies.
+  \end{itemize}
+  \vspace{0.1in}
+  \placeholdernote
+\end{frame}
+
+\begin{frame}{Generation}
+  \begin{itemize}
+    \item Next-token probabilities.
+    \item Sampling and temperature.
+  \end{itemize}
+  \vspace{0.1in}
+  \placeholdernote
+\end{frame}
+
+\begin{frame}{Example or Activity}
+  \begin{activity}
+    Add a worked example, agent transcript, or in-class exercise here.
+  \end{activity}
+\end{frame}
+
+\begin{frame}{Readings}
+  \small
+  \begin{itemize}
+    \item Jurafsky \& Martin (2026), ch. 2 \href{https://web.stanford.edu/~jurafsky/slp3/2.pdf}{Words and Tokens}, ch. 5 \href{https://web.stanford.edu/~jurafsky/slp3/5.pdf}{Embeddings}, ch. 7 \href{https://web.stanford.edu/~jurafsky/slp3/7.pdf}{Transformers and Pretraining}. \emph{Speech and Language Processing}, 3rd ed. draft.
+    \item Sennrich, Haddow \& Birch (2016). \href{https://doi.org/10.18653/v1/P16-1162}{Neural Machine Translation of Rare Words with Subword Units}. \emph{ACL 2016}.
+    \item Mikolov et al. (2013). \href{https://arxiv.org/abs/1301.3781}{Efficient Estimation of Word Representations in Vector Space}. \emph{arXiv:1301.3781}.
+    \item Vaswani et al. (2017). \href{https://arxiv.org/abs/1706.03762}{Attention Is All You Need}. \emph{NeurIPS 2017}.
+    \item Holtzman et al. (2020). \href{https://arxiv.org/abs/1904.09751}{The Curious Case of Neural Text Degeneration}. \emph{ICLR 2020}.
+    \item \textsc{practitioner}: Alammar (2018). \href{https://jalammar.github.io/illustrated-transformer/}{The Illustrated Transformer}. \emph{jalammar.github.io}.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Next Time}
+  \begin{center}
+    {\Huge From chat models to coding agents}
+  \end{center}
+\end{frame}
+
+\end{document}

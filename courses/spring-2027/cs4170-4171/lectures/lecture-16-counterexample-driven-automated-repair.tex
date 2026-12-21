@@ -1,0 +1,91 @@
+\documentclass[aspectratio=169]{beamer}
+\input{../../../fall-2026/common/preamble.tex}
+
+\coursenumber{CSC 4170}
+\coursetitle{Agentic Software Development}
+\lecturenumber{16}
+\lecturetitle{Counterexample-driven automated repair}
+\lecturedate{March 5, 2027}
+\courseunit{3. Constraining the agent}
+
+\begin{document}
+
+\makedecktitle
+
+\begin{frame}{Today}
+  \begin{itemize}
+    \item Course unit: \CourseUnit
+    \item Repair loop
+    \item Repair validation
+  \end{itemize}
+  \vspace{0.1in}
+  \begin{keyidea}
+    Letting the agent fix bugs on its own from failing examples, and checking that the fix really works rather than just gaming the test.
+  \end{keyidea}
+\end{frame}
+
+% ============================================================
+\sectionframe{Part 1: Repair loop}
+% ============================================================
+
+\begin{frame}{Diagnosis}
+  \begin{itemize}
+    \item Failing trace.
+    \item Fault localization.
+  \end{itemize}
+  \vspace{0.1in}
+  \placeholdernote
+\end{frame}
+
+\begin{frame}{Patch generation}
+  \begin{itemize}
+    \item Candidate fixes.
+    \item Change limits.
+  \end{itemize}
+  \vspace{0.1in}
+  \placeholdernote
+\end{frame}
+
+% ============================================================
+\sectionframe{Part 2: Repair validation}
+% ============================================================
+
+\begin{frame}{Overfitting}
+  \begin{itemize}
+    \item Special cases.
+    \item Weakened assertions.
+  \end{itemize}
+  \vspace{0.1in}
+  \placeholdernote
+\end{frame}
+
+\begin{frame}{Generalization}
+  \begin{itemize}
+    \item Fresh inputs.
+    \item Regression suite.
+  \end{itemize}
+  \vspace{0.1in}
+  \placeholdernote
+\end{frame}
+
+\begin{frame}{Example or Activity}
+  \begin{activity}
+    Add a worked example, agent transcript, or in-class exercise here.
+  \end{activity}
+\end{frame}
+
+\begin{frame}{Readings}
+  \small
+  \begin{itemize}
+    \item Le Goues et al. (2012). \href{https://doi.org/10.1109/TSE.2011.104}{GenProg: A Generic Method for Automatic Software Repair}. \emph{IEEE Transactions on Software Engineering}.
+    \item Smith et al. (2015). \href{https://doi.org/10.1145/2786805.2786825}{Is the cure worse than the disease? Overfitting in automated program repair}. \emph{ESEC/FSE 2015}.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Next Time}
+  \begin{center}
+    {\Huge Persistent agent instructions}
+  \end{center}
+\end{frame}
+
+\end{document}

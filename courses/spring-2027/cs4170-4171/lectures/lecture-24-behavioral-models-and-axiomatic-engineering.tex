@@ -1,0 +1,93 @@
+\documentclass[aspectratio=169]{beamer}
+\input{../../../fall-2026/common/preamble.tex}
+
+\coursenumber{CSC 4170}
+\coursetitle{Agentic Software Development}
+\lecturenumber{24}
+\lecturetitle{Behavioral models and axiomatic engineering}
+\lecturedate{April 1, 2027}
+\courseunit{4. Engineering intent}
+
+\begin{document}
+
+\makedecktitle
+
+\begin{frame}{Today}
+  \begin{itemize}
+    \item Course unit: \CourseUnit
+    \item State machines
+    \item Axiomatic engineering
+  \end{itemize}
+  \vspace{0.1in}
+  \begin{keyidea}
+    Describing how the system may behave, either as a set of states and the moves between them, or as a list of rules that must always hold.
+  \end{keyidea}
+\end{frame}
+
+% ============================================================
+\sectionframe{Part 1: State machines}
+% ============================================================
+
+\begin{frame}{State space}
+  \begin{itemize}
+    \item Initial states.
+    \item Terminal states.
+  \end{itemize}
+  \vspace{0.1in}
+  \placeholdernote
+\end{frame}
+
+\begin{frame}{Transitions}
+  \begin{itemize}
+    \item Triggering events.
+    \item Guards.
+  \end{itemize}
+  \vspace{0.1in}
+  \placeholdernote
+\end{frame}
+
+% ============================================================
+\sectionframe{Part 2: Axiomatic engineering}
+% ============================================================
+
+\begin{frame}{Behavioral rules}
+  \begin{itemize}
+    \item Invariants.
+    \item Forbidden outcomes.
+  \end{itemize}
+  \vspace{0.1in}
+  \placeholdernote
+\end{frame}
+
+\begin{frame}{Comparison with state machines}
+  \begin{itemize}
+    \item Reachable states.
+    \item Rule completeness.
+  \end{itemize}
+  \vspace{0.1in}
+  \placeholdernote
+\end{frame}
+
+\begin{frame}{Example or Activity}
+  \begin{activity}
+    Add a worked example, agent transcript, or in-class exercise here.
+  \end{activity}
+\end{frame}
+
+\begin{frame}{Readings}
+  \small
+  \begin{itemize}
+    \item MAGE §3.4 \href{https://davisjam.github.io/model-based-agentic-software-engineering/book/mage-book/3.4-behavioral.html}{Behavioral Models: What May Happen?}
+    \item Harel (1987). \href{https://doi.org/10.1016/0167-6423(87)90035-9}{Statecharts: a visual formalism for complex systems}. \emph{Science of Computer Programming}.
+    \item Hoare (1969). \href{https://doi.org/10.1145/363235.363259}{An axiomatic basis for computer programming}. \emph{Communications of the ACM}.
+    \item Guttag \& Horning (1978). \href{https://doi.org/10.1007/BF00260922}{The algebraic specification of abstract data types}. \emph{Acta Informatica}.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Next Time}
+  \begin{center}
+    {\Huge Model fidelity and specification drift}
+  \end{center}
+\end{frame}
+
+\end{document}

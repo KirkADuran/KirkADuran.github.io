@@ -1,0 +1,95 @@
+\documentclass[aspectratio=169]{beamer}
+\input{../../../fall-2026/common/preamble.tex}
+
+\coursenumber{CSC 4170}
+\coursetitle{Agentic Software Development}
+\lecturenumber{3}
+\lecturetitle{From chat models to coding agents}
+\lecturedate{January 29, 2027}
+\courseunit{1. Understanding the agent}
+
+\begin{document}
+
+\makedecktitle
+
+\begin{frame}{Today}
+  \begin{itemize}
+    \item Course unit: \CourseUnit
+    \item Chat models
+    \item Tool use
+  \end{itemize}
+  \vspace{0.1in}
+  \begin{keyidea}
+    How a text predictor becomes a chat assistant, and how it can take actions, like reading files or running commands, by asking other software to do them.
+  \end{keyidea}
+\end{frame}
+
+% ============================================================
+\sectionframe{Part 1: Chat models}
+% ============================================================
+
+\begin{frame}{Post-training}
+  \begin{itemize}
+    \item Instruction following.
+    \item Preference tuning.
+  \end{itemize}
+  \vspace{0.1in}
+  \placeholdernote
+\end{frame}
+
+\begin{frame}{Conversations}
+  \begin{itemize}
+    \item System instructions.
+    \item Whole history resent each turn.
+  \end{itemize}
+  \vspace{0.1in}
+  \placeholdernote
+\end{frame}
+
+% ============================================================
+\sectionframe{Part 2: Tool use}
+% ============================================================
+
+\begin{frame}{Tool calls}
+  \begin{itemize}
+    \item Structured requests.
+    \item Results returned to the model.
+  \end{itemize}
+  \vspace{0.1in}
+  \placeholdernote
+\end{frame}
+
+\begin{frame}{Agent loop}
+  \begin{itemize}
+    \item Action selection.
+    \item Stopping decisions.
+  \end{itemize}
+  \vspace{0.1in}
+  \placeholdernote
+\end{frame}
+
+\begin{frame}{Example or Activity}
+  \begin{activity}
+    Add a worked example, agent transcript, or in-class exercise here.
+  \end{activity}
+\end{frame}
+
+\begin{frame}{Readings}
+  \small
+  \begin{itemize}
+    \item MAGE §2.4 \href{https://davisjam.github.io/model-based-agentic-software-engineering/book/mage-book/2.4-the-agentic-substrate.html}{Agentic Machinery and Its Properties}
+    \item Jurafsky \& Martin (2026), ch. 8 \href{https://web.stanford.edu/~jurafsky/slp3/8.pdf}{Post-training}. \emph{Speech and Language Processing}, 3rd ed. draft.
+    \item Ouyang et al. (2022). \href{https://arxiv.org/abs/2203.02155}{Training language models to follow instructions with human feedback}. \emph{NeurIPS 2022}.
+    \item Schick et al. (2023). \href{https://arxiv.org/abs/2302.04761}{Toolformer: Language Models Can Teach Themselves to Use Tools}. \emph{NeurIPS 2023}.
+    \item Yao et al. (2023). \href{https://arxiv.org/abs/2210.03629}{ReAct: Synergizing Reasoning and Acting in Language Models}. \emph{ICLR 2023}.
+    \item Yang et al. (2024). \href{https://arxiv.org/abs/2405.15793}{SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering}. \emph{NeurIPS 2024}.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Next Time}
+  \begin{center}
+    {\Huge Failure modes and the engineering practices that catch them}
+  \end{center}
+\end{frame}
+
+\end{document}

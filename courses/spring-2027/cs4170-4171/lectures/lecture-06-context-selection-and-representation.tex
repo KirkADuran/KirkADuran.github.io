@@ -1,0 +1,92 @@
+\documentclass[aspectratio=169]{beamer}
+\input{../../../fall-2026/common/preamble.tex}
+
+\coursenumber{CSC 4170}
+\coursetitle{Agentic Software Development}
+\lecturenumber{6}
+\lecturetitle{Context selection and representation}
+\lecturedate{February 5, 2027}
+\courseunit{2. Grounding the agent}
+
+\begin{document}
+
+\makedecktitle
+
+\begin{frame}{Today}
+  \begin{itemize}
+    \item Course unit: \CourseUnit
+    \item Relevance
+    \item Context budget
+  \end{itemize}
+  \vspace{0.1in}
+  \begin{keyidea}
+    Choosing what information to give the agent, since it can only take in so much at once and the wrong details can mislead it.
+  \end{keyidea}
+\end{frame}
+
+% ============================================================
+\sectionframe{Part 1: Relevance}
+% ============================================================
+
+\begin{frame}{Direct evidence}
+  \begin{itemize}
+    \item Target interfaces.
+    \item Nearby tests.
+  \end{itemize}
+  \vspace{0.1in}
+  \placeholdernote
+\end{frame}
+
+\begin{frame}{Indirect evidence}
+  \begin{itemize}
+    \item Caller assumptions.
+    \item Shared conventions.
+  \end{itemize}
+  \vspace{0.1in}
+  \placeholdernote
+\end{frame}
+
+% ============================================================
+\sectionframe{Part 2: Context budget}
+% ============================================================
+
+\begin{frame}{Selection}
+  \begin{itemize}
+    \item Ranking.
+    \item Redundant files.
+  \end{itemize}
+  \vspace{0.1in}
+  \placeholdernote
+\end{frame}
+
+\begin{frame}{Compression}
+  \begin{itemize}
+    \item Summaries.
+    \item Omitted constraints.
+  \end{itemize}
+  \vspace{0.1in}
+  \placeholdernote
+\end{frame}
+
+\begin{frame}{Example or Activity}
+  \begin{activity}
+    Add a worked example, agent transcript, or in-class exercise here.
+  \end{activity}
+\end{frame}
+
+\begin{frame}{Readings}
+  \small
+  \begin{itemize}
+    \item MAGE §3.1 \href{https://davisjam.github.io/model-based-agentic-software-engineering/book/mage-book/3.1-context-is-the-first-modeling-problem.html}{From Context to Engineering Models}
+    \item Liu et al. (2024). \href{https://doi.org/10.1162/tacl_a_00638}{Lost in the Middle: How Language Models Use Long Contexts}. \emph{Transactions of the ACL}.
+    \item Zhang et al. (2023). \href{https://doi.org/10.18653/v1/2023.emnlp-main.151}{RepoCoder: Repository-Level Code Completion Through Iterative Retrieval and Generation}. \emph{EMNLP 2023}.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Next Time}
+  \begin{center}
+    {\Huge Repository-grounded feature development}
+  \end{center}
+\end{frame}
+
+\end{document}

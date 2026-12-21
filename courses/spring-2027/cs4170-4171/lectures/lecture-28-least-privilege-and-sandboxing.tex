@@ -1,0 +1,91 @@
+\documentclass[aspectratio=169]{beamer}
+\input{../../../fall-2026/common/preamble.tex}
+
+\coursenumber{CSC 4170}
+\coursetitle{Agentic Software Development}
+\lecturenumber{28}
+\lecturetitle{Least privilege and sandboxing}
+\lecturedate{April 14, 2027}
+\courseunit{5. Engineering autonomy}
+
+\begin{document}
+
+\makedecktitle
+
+\begin{frame}{Today}
+  \begin{itemize}
+    \item Course unit: \CourseUnit
+    \item Permission design
+    \item Execution isolation
+  \end{itemize}
+  \vspace{0.1in}
+  \begin{keyidea}
+    Giving the agent only the access it needs, and running it in a sealed-off space so its mistakes can't spread.
+  \end{keyidea}
+\end{frame}
+
+% ============================================================
+\sectionframe{Part 1: Permission design}
+% ============================================================
+
+\begin{frame}{Capabilities}
+  \begin{itemize}
+    \item Read access.
+    \item Write access.
+  \end{itemize}
+  \vspace{0.1in}
+  \placeholdernote
+\end{frame}
+
+\begin{frame}{Scope}
+  \begin{itemize}
+    \item Permitted paths.
+    \item Time limits.
+  \end{itemize}
+  \vspace{0.1in}
+  \placeholdernote
+\end{frame}
+
+% ============================================================
+\sectionframe{Part 2: Execution isolation}
+% ============================================================
+
+\begin{frame}{Sandbox boundaries}
+  \begin{itemize}
+    \item Filesystem.
+    \item Network.
+  \end{itemize}
+  \vspace{0.1in}
+  \placeholdernote
+\end{frame}
+
+\begin{frame}{Policy validation}
+  \begin{itemize}
+    \item Permitted operations.
+    \item Denied operations.
+  \end{itemize}
+  \vspace{0.1in}
+  \placeholdernote
+\end{frame}
+
+\begin{frame}{Example or Activity}
+  \begin{activity}
+    Add a worked example, agent transcript, or in-class exercise here.
+  \end{activity}
+\end{frame}
+
+\begin{frame}{Readings}
+  \small
+  \begin{itemize}
+    \item Saltzer \& Schroeder (1975). \href{https://doi.org/10.1109/PROC.1975.9939}{The protection of information in computer systems}. \emph{Proceedings of the IEEE}.
+    \item \textsc{practitioner}: Willison (2025). \href{https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/}{The lethal trifecta for AI agents: private data, untrusted content, and external communication}. \emph{simonwillison.net}.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Next Time}
+  \begin{center}
+    {\Huge Governance and human approval}
+  \end{center}
+\end{frame}
+
+\end{document}

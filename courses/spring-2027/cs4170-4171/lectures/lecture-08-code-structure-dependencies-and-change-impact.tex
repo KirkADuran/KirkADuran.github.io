@@ -1,0 +1,94 @@
+\documentclass[aspectratio=169]{beamer}
+\input{../../../fall-2026/common/preamble.tex}
+
+\coursenumber{CSC 4170}
+\coursetitle{Agentic Software Development}
+\lecturenumber{8}
+\lecturetitle{Code structure, dependencies, and change impact}
+\lecturedate{February 10, 2027}
+\courseunit{2. Grounding the agent}
+
+\begin{document}
+
+\makedecktitle
+
+\begin{frame}{Today}
+  \begin{itemize}
+    \item Course unit: \CourseUnit
+    \item Structural dependencies
+    \item Change impact
+  \end{itemize}
+  \vspace{0.1in}
+  \begin{keyidea}
+    Seeing how the parts of a program connect and depend on each other, so you can predict what else a change might break.
+  \end{keyidea}
+\end{frame}
+
+% ============================================================
+\sectionframe{Part 1: Structural dependencies}
+% ============================================================
+
+\begin{frame}{Module structure}
+  \begin{itemize}
+    \item Packages and layers.
+    \item Public interfaces.
+  \end{itemize}
+  \vspace{0.1in}
+  \placeholdernote
+\end{frame}
+
+\begin{frame}{Dependency graphs}
+  \begin{itemize}
+    \item Imports.
+    \item Cycles and boundary violations.
+  \end{itemize}
+  \vspace{0.1in}
+  \placeholdernote
+\end{frame}
+
+% ============================================================
+\sectionframe{Part 2: Change impact}
+% ============================================================
+
+\begin{frame}{Execution paths}
+  \begin{itemize}
+    \item Call chains.
+    \item Data flow and shared state.
+  \end{itemize}
+  \vspace{0.1in}
+  \placeholdernote
+\end{frame}
+
+\begin{frame}{Impact analysis}
+  \begin{itemize}
+    \item Transitive dependents.
+    \item Runtime evidence.
+  \end{itemize}
+  \vspace{0.1in}
+  \placeholdernote
+\end{frame}
+
+\begin{frame}{Example or Activity}
+  \begin{activity}
+    Add a worked example, agent transcript, or in-class exercise here.
+  \end{activity}
+\end{frame}
+
+\begin{frame}{Readings}
+  \small
+  \begin{itemize}
+    \item MAGE §3.3 \href{https://davisjam.github.io/model-based-agentic-software-engineering/book/mage-book/3.3-structural.html}{Structural Models: What Is Connected to What?}
+    \item MAGE §3.6 \href{https://davisjam.github.io/model-based-agentic-software-engineering/book/mage-book/3.6-system-knowledge.html}{System Knowledge: Connecting the Models}
+    \item Parnas (1972). \href{https://doi.org/10.1145/361598.361623}{On the criteria to be used in decomposing systems into modules}. \emph{Communications of the ACM}.
+    \item Ferrante, Ottenstein \& Warren (1987). \href{https://doi.org/10.1145/24039.24041}{The program dependence graph and its use in optimization}. \emph{ACM TOPLAS}.
+    \item Weiser (1984). \href{https://doi.org/10.1109/TSE.1984.5010248}{Program Slicing}. \emph{IEEE Transactions on Software Engineering}.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Next Time}
+  \begin{center}
+    {\Huge Deterministic guardrails}
+  \end{center}
+\end{frame}
+
+\end{document}

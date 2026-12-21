@@ -1,0 +1,91 @@
+\documentclass[aspectratio=169]{beamer}
+\input{../../../fall-2026/common/preamble.tex}
+
+\coursenumber{CSC 4170}
+\coursetitle{Agentic Software Development}
+\lecturenumber{12}
+\lecturetitle{Regression testing across system boundaries}
+\lecturedate{February 24, 2027}
+\courseunit{3. Constraining the agent}
+
+\begin{document}
+
+\makedecktitle
+
+\begin{frame}{Today}
+  \begin{itemize}
+    \item Course unit: \CourseUnit
+    \item Test scope
+    \item Regression protection
+  \end{itemize}
+  \vspace{0.1in}
+  \begin{keyidea}
+    Making sure fixes and new features don't break things that used to work, including where different parts of the system meet.
+  \end{keyidea}
+\end{frame}
+
+% ============================================================
+\sectionframe{Part 1: Test scope}
+% ============================================================
+
+\begin{frame}{Unit tests}
+  \begin{itemize}
+    \item Isolated logic.
+    \item Test doubles.
+  \end{itemize}
+  \vspace{0.1in}
+  \placeholdernote
+\end{frame}
+
+\begin{frame}{Integration tests}
+  \begin{itemize}
+    \item Persistence.
+    \item Service contracts.
+  \end{itemize}
+  \vspace{0.1in}
+  \placeholdernote
+\end{frame}
+
+% ============================================================
+\sectionframe{Part 2: Regression protection}
+% ============================================================
+
+\begin{frame}{Defect reproduction}
+  \begin{itemize}
+    \item Minimal failing case.
+    \item Initial state.
+  \end{itemize}
+  \vspace{0.1in}
+  \placeholdernote
+\end{frame}
+
+\begin{frame}{Fix validation}
+  \begin{itemize}
+    \item Failure before repair.
+    \item Success after repair.
+  \end{itemize}
+  \vspace{0.1in}
+  \placeholdernote
+\end{frame}
+
+\begin{frame}{Example or Activity}
+  \begin{activity}
+    Add a worked example, agent transcript, or in-class exercise here.
+  \end{activity}
+\end{frame}
+
+\begin{frame}{Readings}
+  \small
+  \begin{itemize}
+    \item MAGE App. A.6 \href{https://davisjam.github.io/model-based-agentic-software-engineering/book/mage-book/appendix-a-model-based-test-selection.html}{Blueprint: Model-Based Regression-Test Selection}
+    \item Yoo \& Harman (2012). \href{https://doi.org/10.1002/stvr.430}{Regression testing minimization, selection and prioritization: a survey}. \emph{Software Testing, Verification and Reliability}.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Next Time}
+  \begin{center}
+    {\Huge Test adequacy and mutation testing}
+  \end{center}
+\end{frame}
+
+\end{document}

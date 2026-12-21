@@ -1,0 +1,95 @@
+\documentclass[aspectratio=169]{beamer}
+\input{../../../fall-2026/common/preamble.tex}
+
+\coursenumber{CSC 4170}
+\coursetitle{Agentic Software Development}
+\lecturenumber{4}
+\lecturetitle{Failure modes and the engineering practices that catch them}
+\lecturedate{February 1, 2027}
+\courseunit{2. Grounding the agent}
+
+\begin{document}
+
+\makedecktitle
+
+\begin{frame}{Today}
+  \begin{itemize}
+    \item Course unit: \CourseUnit
+    \item Failure modes
+    \item Engineering safeguards
+  \end{itemize}
+  \vspace{0.1in}
+  \begin{keyidea}
+    The common ways coding agents go wrong, and the basic software-engineering habits, like clear requirements, tests, and code review, that catch those mistakes.
+  \end{keyidea}
+\end{frame}
+
+% ============================================================
+\sectionframe{Part 1: Failure modes}
+% ============================================================
+
+\begin{frame}{Misunderstood intent}
+  \begin{itemize}
+    \item Ambiguous requirements.
+    \item Invented assumptions.
+  \end{itemize}
+  \vspace{0.1in}
+  \placeholdernote
+\end{frame}
+
+\begin{frame}{False success}
+  \begin{itemize}
+    \item Incomplete changes.
+    \item Unsupported completion claims.
+  \end{itemize}
+  \vspace{0.1in}
+  \placeholdernote
+\end{frame}
+
+% ============================================================
+\sectionframe{Part 2: Engineering safeguards}
+% ============================================================
+
+\begin{frame}{Stating intent}
+  \begin{itemize}
+    \item Requirements.
+    \item Acceptance criteria.
+  \end{itemize}
+  \vspace{0.1in}
+  \placeholdernote
+\end{frame}
+
+\begin{frame}{Producing evidence}
+  \begin{itemize}
+    \item Tests and continuous integration.
+    \item Version control and code review.
+  \end{itemize}
+  \vspace{0.1in}
+  \placeholdernote
+\end{frame}
+
+\begin{frame}{Example or Activity}
+  \begin{activity}
+    Add a worked example, agent transcript, or in-class exercise here.
+  \end{activity}
+\end{frame}
+
+\begin{frame}{Readings}
+  \small
+  \begin{itemize}
+    \item MAGE §1.1 \href{https://davisjam.github.io/model-based-agentic-software-engineering/book/mage-book/1.1-engineering-a-product.html}{Engineers and Engineering Processes}
+    \item MAGE §2.5 \href{https://davisjam.github.io/model-based-agentic-software-engineering/book/mage-book/2.5-the-new-engineering-problem.html}{Two Engineering Problems, One Method}
+    \item Sarkar \& Drosos (2025). \href{https://arxiv.org/abs/2506.23253}{Vibe coding: programming through conversation with artificial intelligence}. \emph{arXiv:2506.23253}.
+    \item \textsc{practitioner}: Tan (2026). \href{https://github.com/cursor/plugins/blob/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack/docs/guide/06-verify-and-ship.md}{Verify the result and open a PR}. \emph{pstack guide, ch. 6}.
+    \item \textsc{case study}: Fairfax (2026). \href{https://www.dexerto.com/twitch/xqc-is-building-a-roblox-game-with-claude-and-his-ai-workers-already-took-a-break-to-play-it-3436077/}{xQc is building a Roblox game with Claude and his AI workers already “took a break” to play it}. \emph{Dexerto, December 11}. An agent reports features as tested, and the map is rescoped mid-build.
+    \item \textsc{case study}: Lanz (2026). \href{https://decrypt.co/385215/xqc-rage-coding-ai-prompt-engineering-officially-dead}{xQc’s Rage Coding Session Shows Why AI Prompt Engineering Is Officially Dead}. \emph{Decrypt, December 15}. Agents receive conflicting instructions, produce unwanted assets, and struggle with bugs.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Next Time}
+  \begin{center}
+    {\Huge Repository exploration}
+  \end{center}
+\end{frame}
+
+\end{document}

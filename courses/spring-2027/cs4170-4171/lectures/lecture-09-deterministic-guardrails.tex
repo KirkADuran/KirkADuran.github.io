@@ -1,0 +1,92 @@
+\documentclass[aspectratio=169]{beamer}
+\input{../../../fall-2026/common/preamble.tex}
+
+\coursenumber{CSC 4170}
+\coursetitle{Agentic Software Development}
+\lecturenumber{9}
+\lecturetitle{Deterministic guardrails}
+\lecturedate{February 17, 2027}
+\courseunit{3. Constraining the agent}
+
+\begin{document}
+
+\makedecktitle
+
+\begin{frame}{Today}
+  \begin{itemize}
+    \item Course unit: \CourseUnit
+    \item Enforceable constraints
+    \item Enforcement points
+  \end{itemize}
+  \vspace{0.1in}
+  \begin{keyidea}
+    Automatic rules that reject bad changes outright, like code that doesn't compile or breaks the design, instead of trusting the agent to remember.
+  \end{keyidea}
+\end{frame}
+
+% ============================================================
+\sectionframe{Part 1: Enforceable constraints}
+% ============================================================
+
+\begin{frame}{Syntax and types}
+  \begin{itemize}
+    \item Parsing.
+    \item Type checking.
+  \end{itemize}
+  \vspace{0.1in}
+  \placeholdernote
+\end{frame}
+
+\begin{frame}{Architecture}
+  \begin{itemize}
+    \item Forbidden imports.
+    \item Dependency direction.
+  \end{itemize}
+  \vspace{0.1in}
+  \placeholdernote
+\end{frame}
+
+% ============================================================
+\sectionframe{Part 2: Enforcement points}
+% ============================================================
+
+\begin{frame}{Local checks}
+  \begin{itemize}
+    \item Formatters.
+    \item Pre-commit hooks.
+  \end{itemize}
+  \vspace{0.1in}
+  \placeholdernote
+\end{frame}
+
+\begin{frame}{Shared checks}
+  \begin{itemize}
+    \item Required CI jobs.
+    \item Merge restrictions.
+  \end{itemize}
+  \vspace{0.1in}
+  \placeholdernote
+\end{frame}
+
+\begin{frame}{Example or Activity}
+  \begin{activity}
+    Add a worked example, agent transcript, or in-class exercise here.
+  \end{activity}
+\end{frame}
+
+\begin{frame}{Readings}
+  \small
+  \begin{itemize}
+    \item MAGE §4.1 \href{https://davisjam.github.io/model-based-agentic-software-engineering/book/mage-book/4.1-from-engineering-models-to-enforcement.html}{From Engineering Models to Enforcement}
+    \item MAGE §4.3 \href{https://davisjam.github.io/model-based-agentic-software-engineering/book/mage-book/4.3-where-obligations-can-be-enforced.html}{Where Requirements Can Be Enforced}
+    \item Bessey et al. (2010). \href{https://doi.org/10.1145/1646353.1646374}{A few billion lines of code later: using static analysis to find bugs in the real world}. \emph{Communications of the ACM}.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Next Time}
+  \begin{center}
+    {\Huge Automated verification pipelines}
+  \end{center}
+\end{frame}
+
+\end{document}

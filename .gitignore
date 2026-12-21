@@ -1,4 +1,5 @@
 courses/fall-2026/build/
+courses/spring-2027/build/
 *.aux
 *.fdb_latexmk
 *.fls

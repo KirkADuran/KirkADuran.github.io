@@ -1,0 +1,92 @@
+\documentclass[aspectratio=169]{beamer}
+\input{../../../fall-2026/common/preamble.tex}
+
+\coursenumber{CSC 4170}
+\coursetitle{Agentic Software Development}
+\lecturenumber{21}
+\lecturetitle{Design contracts and task decomposition}
+\lecturedate{March 24, 2027}
+\courseunit{4. Engineering intent}
+
+\begin{document}
+
+\makedecktitle
+
+\begin{frame}{Today}
+  \begin{itemize}
+    \item Course unit: \CourseUnit
+    \item Contracts
+    \item Task structure
+  \end{itemize}
+  \vspace{0.1in}
+  \begin{keyidea}
+    Spelling out exactly what each piece of code promises to do, and breaking a big job into smaller tasks an agent can finish and check.
+  \end{keyidea}
+\end{frame}
+
+% ============================================================
+\sectionframe{Part 1: Contracts}
+% ============================================================
+
+\begin{frame}{Operation boundaries}
+  \begin{itemize}
+    \item Preconditions.
+    \item Postconditions.
+  \end{itemize}
+  \vspace{0.1in}
+  \placeholdernote
+\end{frame}
+
+\begin{frame}{Exceptional behavior}
+  \begin{itemize}
+    \item Invalid inputs.
+    \item Failure guarantees.
+  \end{itemize}
+  \vspace{0.1in}
+  \placeholdernote
+\end{frame}
+
+% ============================================================
+\sectionframe{Part 2: Task structure}
+% ============================================================
+
+\begin{frame}{Work breakdown}
+  \begin{itemize}
+    \item Vertical slices.
+    \item Interface dependencies.
+  \end{itemize}
+  \vspace{0.1in}
+  \placeholdernote
+\end{frame}
+
+\begin{frame}{Integration}
+  \begin{itemize}
+    \item Task ordering.
+    \item Acceptance checks.
+  \end{itemize}
+  \vspace{0.1in}
+  \placeholdernote
+\end{frame}
+
+\begin{frame}{Example or Activity}
+  \begin{activity}
+    Add a worked example, agent transcript, or in-class exercise here.
+  \end{activity}
+\end{frame}
+
+\begin{frame}{Readings}
+  \small
+  \begin{itemize}
+    \item MAGE §1.4 \href{https://davisjam.github.io/model-based-agentic-software-engineering/book/mage-book/1.4-architecture-design-and-realization.html}{Architecture, Design, and Realization}
+    \item Meyer (1992). \href{https://doi.org/10.1109/2.161279}{Applying “design by contract”}. \emph{IEEE Computer}.
+    \item Endres et al. (2023). \href{https://arxiv.org/abs/2310.01831}{Can Large Language Models Transform Natural Language Intent into Formal Method Postconditions?} \emph{arXiv:2310.01831}.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Next Time}
+  \begin{center}
+    {\Huge Comparing raw, grounded, and specification-driven workflows}
+  \end{center}
+\end{frame}
+
+\end{document}

@@ -1,0 +1,95 @@
+\documentclass[aspectratio=169]{beamer}
+\input{../../../fall-2026/common/preamble.tex}
+
+\coursenumber{CSC 4170}
+\coursetitle{Agentic Software Development}
+\lecturenumber{32}
+\lecturetitle{Agentic software factories}
+\lecturedate{April 23, 2027}
+\courseunit{5. Engineering autonomy}
+
+\begin{document}
+
+\makedecktitle
+
+\begin{frame}{Today}
+  \begin{itemize}
+    \item Course unit: \CourseUnit
+    \item Factory architecture
+    \item Product and process verification
+  \end{itemize}
+  \vspace{0.1in}
+  \begin{keyidea}
+    Setting up many agents to work together like a production line, and checking both the software they make and the setup itself.
+  \end{keyidea}
+\end{frame}
+
+% ============================================================
+\sectionframe{Part 1: Factory architecture}
+% ============================================================
+
+\begin{frame}{Coordination}
+  \begin{itemize}
+    \item Task queues.
+    \item Job ownership.
+  \end{itemize}
+  \vspace{0.1in}
+  \placeholdernote
+\end{frame}
+
+\begin{frame}{Artifacts}
+  \begin{itemize}
+    \item Versioned inputs.
+    \item Candidate releases.
+  \end{itemize}
+  \vspace{0.1in}
+  \placeholdernote
+\end{frame}
+
+% ============================================================
+\sectionframe{Part 2: Product and process verification}
+% ============================================================
+
+\begin{frame}{Product quality}
+  \begin{itemize}
+    \item Functional behavior.
+    \item Regressions.
+  \end{itemize}
+  \vspace{0.1in}
+  \placeholdernote
+\end{frame}
+
+\begin{frame}{Factory reliability}
+  \begin{itemize}
+    \item Rejected good patches.
+    \item Accepted bad patches.
+  \end{itemize}
+  \vspace{0.1in}
+  \placeholdernote
+\end{frame}
+
+\begin{frame}{Example or Activity}
+  \begin{activity}
+    Add a worked example, agent transcript, or in-class exercise here.
+  \end{activity}
+\end{frame}
+
+\begin{frame}{Readings}
+  \small
+  \begin{itemize}
+    \item MAGE §6.1 \href{https://davisjam.github.io/model-based-agentic-software-engineering/book/mage-book/6.1-software-factory.html}{The Software Factory}
+    \item MAGE §6.2 \href{https://davisjam.github.io/model-based-agentic-software-engineering/book/mage-book/6.2-inside-docables-software-factory.html}{Inside DocAble’s Software Factory}
+    \item MAGE §6.4 \href{https://davisjam.github.io/model-based-agentic-software-engineering/book/mage-book/6.4-other-agentic-software-factories.html}{Other Agentic Engineering Factories}
+    \item MAGE §6.5 \href{https://davisjam.github.io/model-based-agentic-software-engineering/book/mage-book/6.5-engineering-the-factory.html}{Coda: Engineering the Factory}
+    \item Cemri et al. (2025). \href{https://arxiv.org/abs/2503.13657}{Why Do Multi-Agent LLM Systems Fail?} \emph{arXiv:2503.13657}.
+    \item \textsc{case study}: Awan (2026). \href{https://www.datacamp.com/blog/lessons-from-xqc-vibe-coding-sessions}{7 Lessons From xQc’s Vibe Coding Sessions: An AI Engineer’s Perspective}. \emph{DataCamp, December 18}. Dozens of parallel agents, some working on outdated versions of the game, and a reported \$8,215 in extra usage charges for one stream.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Next Time}
+  \begin{center}
+    {\Huge Experimental design for coding agents}
+  \end{center}
+\end{frame}
+
+\end{document}

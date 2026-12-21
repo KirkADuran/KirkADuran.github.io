@@ -1,0 +1,92 @@
+\documentclass[aspectratio=169]{beamer}
+\input{../../../fall-2026/common/preamble.tex}
+
+\coursenumber{CSC 4170}
+\coursetitle{Agentic Software Development}
+\lecturenumber{27}
+\lecturetitle{Agent authority and trust boundaries}
+\lecturedate{April 12, 2027}
+\courseunit{5. Engineering autonomy}
+
+\begin{document}
+
+\makedecktitle
+
+\begin{frame}{Today}
+  \begin{itemize}
+    \item Course unit: \CourseUnit
+    \item Principals and resources
+    \item Information flow
+  \end{itemize}
+  \vspace{0.1in}
+  \begin{keyidea}
+    Deciding what the agent can trust, and where outside content, like text in a file or a web page, could trick it.
+  \end{keyidea}
+\end{frame}
+
+% ============================================================
+\sectionframe{Part 1: Principals and resources}
+% ============================================================
+
+\begin{frame}{Identities}
+  \begin{itemize}
+    \item Developer.
+    \item Agent process.
+  \end{itemize}
+  \vspace{0.1in}
+  \placeholdernote
+\end{frame}
+
+\begin{frame}{Protected resources}
+  \begin{itemize}
+    \item Source files.
+    \item Credentials.
+  \end{itemize}
+  \vspace{0.1in}
+  \placeholdernote
+\end{frame}
+
+% ============================================================
+\sectionframe{Part 2: Information flow}
+% ============================================================
+
+\begin{frame}{Untrusted inputs}
+  \begin{itemize}
+    \item Repository text.
+    \item Tool responses.
+  \end{itemize}
+  \vspace{0.1in}
+  \placeholdernote
+\end{frame}
+
+\begin{frame}{Boundary crossings}
+  \begin{itemize}
+    \item External services.
+    \item Privileged operations.
+  \end{itemize}
+  \vspace{0.1in}
+  \placeholdernote
+\end{frame}
+
+\begin{frame}{Example or Activity}
+  \begin{activity}
+    Add a worked example, agent transcript, or in-class exercise here.
+  \end{activity}
+\end{frame}
+
+\begin{frame}{Readings}
+  \small
+  \begin{itemize}
+    \item Greshake et al. (2023). \href{https://doi.org/10.1145/3605764.3623985}{Not What You’ve Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection}. \emph{AISec 2023}.
+    \item Perry et al. (2023). \href{https://doi.org/10.1145/3576915.3623157}{Do Users Write More Insecure Code with AI Assistants?} \emph{ACM CCS 2023}.
+    \item \textsc{practitioner}: OWASP (2025). \href{https://genai.owasp.org/llmrisk/llm01-prompt-injection/}{LLM01:2025 Prompt Injection}. \emph{OWASP Top 10 for LLM Applications}.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Next Time}
+  \begin{center}
+    {\Huge Least privilege and sandboxing}
+  \end{center}
+\end{frame}
+
+\end{document}

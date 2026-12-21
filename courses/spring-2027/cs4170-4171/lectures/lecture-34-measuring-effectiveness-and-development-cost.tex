@@ -1,0 +1,93 @@
+\documentclass[aspectratio=169]{beamer}
+\input{../../../fall-2026/common/preamble.tex}
+
+\coursenumber{CSC 4170}
+\coursetitle{Agentic Software Development}
+\lecturenumber{34}
+\lecturetitle{Measuring effectiveness and development cost}
+\lecturedate{April 28, 2027}
+\courseunit{6. Engineering judgment}
+
+\begin{document}
+
+\makedecktitle
+
+\begin{frame}{Today}
+  \begin{itemize}
+    \item Course unit: \CourseUnit
+    \item Quality measures
+    \item Resource measures
+  \end{itemize}
+  \vspace{0.1in}
+  \begin{keyidea}
+    Deciding what to measure: whether the software works, how much human time it took, and what the agents cost to run.
+  \end{keyidea}
+\end{frame}
+
+% ============================================================
+\sectionframe{Part 1: Quality measures}
+% ============================================================
+
+\begin{frame}{Correctness}
+  \begin{itemize}
+    \item Independent acceptance rate.
+    \item Residual defects.
+  \end{itemize}
+  \vspace{0.1in}
+  \placeholdernote
+\end{frame}
+
+\begin{frame}{Maintainability}
+  \begin{itemize}
+    \item Change complexity.
+    \item Reviewer assessments.
+  \end{itemize}
+  \vspace{0.1in}
+  \placeholdernote
+\end{frame}
+
+% ============================================================
+\sectionframe{Part 2: Resource measures}
+% ============================================================
+
+\begin{frame}{Human effort}
+  \begin{itemize}
+    \item Review time.
+    \item Interventions.
+  \end{itemize}
+  \vspace{0.1in}
+  \placeholdernote
+\end{frame}
+
+\begin{frame}{Computational cost}
+  \begin{itemize}
+    \item Token usage and runtime.
+    \item Cost per accepted change.
+  \end{itemize}
+  \vspace{0.1in}
+  \placeholdernote
+\end{frame}
+
+\begin{frame}{Example or Activity}
+  \begin{activity}
+    Add a worked example, agent transcript, or in-class exercise here.
+  \end{activity}
+\end{frame}
+
+\begin{frame}{Readings}
+  \small
+  \begin{itemize}
+    \item MAGE §6.3 \href{https://davisjam.github.io/model-based-agentic-software-engineering/book/mage-book/6.3-evaluating-docable.html}{Evaluating the Product and Factory}
+    \item MAGE App. B.4 \href{https://davisjam.github.io/model-based-agentic-software-engineering/book/mage-book/appendix-b-measuring-mage.html}{Measuring MAGE}
+    \item Forsgren et al. (2021). \href{https://doi.org/10.1145/3454122.3454124}{The SPACE of Developer Productivity}. \emph{ACM Queue}.
+    \item Peng et al. (2023). \href{https://arxiv.org/abs/2302.06590}{The Impact of AI on Developer Productivity: Evidence from GitHub Copilot}. \emph{arXiv:2302.06590}.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Next Time}
+  \begin{center}
+    {\Huge Interpreting results and reproducing failures}
+  \end{center}
+\end{frame}
+
+\end{document}

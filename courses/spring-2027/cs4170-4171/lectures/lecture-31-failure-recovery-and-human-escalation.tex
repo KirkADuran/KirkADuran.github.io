@@ -1,0 +1,91 @@
+\documentclass[aspectratio=169]{beamer}
+\input{../../../fall-2026/common/preamble.tex}
+
+\coursenumber{CSC 4170}
+\coursetitle{Agentic Software Development}
+\lecturenumber{31}
+\lecturetitle{Failure recovery and human escalation}
+\lecturedate{April 21, 2027}
+\courseunit{5. Engineering autonomy}
+
+\begin{document}
+
+\makedecktitle
+
+\begin{frame}{Today}
+  \begin{itemize}
+    \item Course unit: \CourseUnit
+    \item Failure handling
+    \item Escalation
+  \end{itemize}
+  \vspace{0.1in}
+  \begin{keyidea}
+    What should happen when the agent gets stuck or keeps failing: undo safely, and hand the problem to a person with a clear explanation.
+  \end{keyidea}
+\end{frame}
+
+% ============================================================
+\sectionframe{Part 1: Failure handling}
+% ============================================================
+
+\begin{frame}{Failure classes}
+  \begin{itemize}
+    \item Transient errors.
+    \item Persistent defects.
+  \end{itemize}
+  \vspace{0.1in}
+  \placeholdernote
+\end{frame}
+
+\begin{frame}{Recovery}
+  \begin{itemize}
+    \item Checkpoints.
+    \item Rollback.
+  \end{itemize}
+  \vspace{0.1in}
+  \placeholdernote
+\end{frame}
+
+% ============================================================
+\sectionframe{Part 2: Escalation}
+% ============================================================
+
+\begin{frame}{Triggers}
+  \begin{itemize}
+    \item Repeated failures.
+    \item Ambiguous requirements.
+  \end{itemize}
+  \vspace{0.1in}
+  \placeholdernote
+\end{frame}
+
+\begin{frame}{Handoff evidence}
+  \begin{itemize}
+    \item Attempted fixes.
+    \item Unresolved risks.
+  \end{itemize}
+  \vspace{0.1in}
+  \placeholdernote
+\end{frame}
+
+\begin{frame}{Example or Activity}
+  \begin{activity}
+    Add a worked example, agent transcript, or in-class exercise here.
+  \end{activity}
+\end{frame}
+
+\begin{frame}{Readings}
+  \small
+  \begin{itemize}
+    \item MAGE §5.4 \href{https://davisjam.github.io/model-based-agentic-software-engineering/book/mage-book/5.4-engineering-the-environment.html}{Engineering the Environment}
+    \item Beyer et al. (eds.) (2016). \href{https://sre.google/sre-book/postmortem-culture/}{Postmortem Culture: Learning from Failure}. \emph{Site Reliability Engineering, O’Reilly}.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Next Time}
+  \begin{center}
+    {\Huge Agentic software factories}
+  \end{center}
+\end{frame}
+
+\end{document}

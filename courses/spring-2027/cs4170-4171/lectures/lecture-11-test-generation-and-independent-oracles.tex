@@ -1,0 +1,93 @@
+\documentclass[aspectratio=169]{beamer}
+\input{../../../fall-2026/common/preamble.tex}
+
+\coursenumber{CSC 4170}
+\coursetitle{Agentic Software Development}
+\lecturenumber{11}
+\lecturetitle{Test generation and independent oracles}
+\lecturedate{February 22, 2027}
+\courseunit{3. Constraining the agent}
+
+\begin{document}
+
+\makedecktitle
+
+\begin{frame}{Today}
+  \begin{itemize}
+    \item Course unit: \CourseUnit
+    \item Test construction
+    \item Oracle independence
+  \end{itemize}
+  \vspace{0.1in}
+  \begin{keyidea}
+    Writing tests to check the agent's work, and why tests written by the same agent that wrote the code can share its mistakes.
+  \end{keyidea}
+\end{frame}
+
+% ============================================================
+\sectionframe{Part 1: Test construction}
+% ============================================================
+
+\begin{frame}{Input selection}
+  \begin{itemize}
+    \item Equivalence classes.
+    \item Boundary values.
+  \end{itemize}
+  \vspace{0.1in}
+  \placeholdernote
+\end{frame}
+
+\begin{frame}{Expected behavior}
+  \begin{itemize}
+    \item Acceptance examples.
+    \item Reference outputs.
+  \end{itemize}
+  \vspace{0.1in}
+  \placeholdernote
+\end{frame}
+
+% ============================================================
+\sectionframe{Part 2: Oracle independence}
+% ============================================================
+
+\begin{frame}{Correlated errors}
+  \begin{itemize}
+    \item Shared prompts.
+    \item Copied implementation logic.
+  \end{itemize}
+  \vspace{0.1in}
+  \placeholdernote
+\end{frame}
+
+\begin{frame}{Independent evidence}
+  \begin{itemize}
+    \item Held-out cases.
+    \item External specifications.
+  \end{itemize}
+  \vspace{0.1in}
+  \placeholdernote
+\end{frame}
+
+\begin{frame}{Example or Activity}
+  \begin{activity}
+    Add a worked example, agent transcript, or in-class exercise here.
+  \end{activity}
+\end{frame}
+
+\begin{frame}{Readings}
+  \small
+  \begin{itemize}
+    \item MAGE §1.5 \href{https://davisjam.github.io/model-based-agentic-software-engineering/book/mage-book/1.5-verification-and-validation.html}{Verification and Validation}
+    \item MAGE §4.1 \href{https://davisjam.github.io/model-based-agentic-software-engineering/book/mage-book/4.1-from-engineering-models-to-enforcement.html}{From Engineering Models to Enforcement} (the oracle problem and correlated failures)
+    \item Barr et al. (2015). \href{https://doi.org/10.1109/TSE.2014.2372785}{The Oracle Problem in Software Testing: A Survey}. \emph{IEEE Transactions on Software Engineering}.
+    \item Schäfer et al. (2024). \href{https://doi.org/10.1109/TSE.2023.3334955}{An Empirical Evaluation of Using Large Language Models for Automated Unit Test Generation}. \emph{IEEE Transactions on Software Engineering}.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Next Time}
+  \begin{center}
+    {\Huge Regression testing across system boundaries}
+  \end{center}
+\end{frame}
+
+\end{document}

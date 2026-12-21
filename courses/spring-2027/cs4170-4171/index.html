@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSC 4170/4171 Spring 2027 Schedule</title>
+  <link rel="stylesheet" href="../../fall-2026/style.css" />
+  <style>
+    tbody th { background: #154734; color: white; }
+    summary { cursor: pointer; font-weight: bold; color: #154734; }
+    summary:hover { text-decoration: underline; }
+    details ul { padding-left: 1.25rem; margin: 0; }
+    details > ul > li { margin-top: 0.5rem; }
+    details ul ul ul { display: inline; padding: 0; color: #40564d; }
+    details ul ul ul li { display: inline; }
+    details ul ul ul li + li::before { content: " · "; }
+    .course-texts { background: white; border: 1px solid #d8dee4; border-radius: 8px; padding: 0.75rem 1rem; margin-bottom: 1rem; }
+    .course-texts h2 { margin: 0 0 0.25rem; font-size: 1.2rem; font-weight: normal; color: #154734; }
+    .course-texts ul { padding-left: 1.25rem; margin: 0; }
+    .course-texts li + li { margin-top: 0.35rem; }
+    .readings { margin-top: 0.75rem; padding-top: 0.5rem; border-top: 1px solid #d8dee4; }
+    .readings ul { margin-top: 0.25rem; }
+    .readings li + li { margin-top: 0.25rem; }
+    .slides { margin: 0.5rem 0 0; font-size: 0.95em; }
+    .kind { font-size: 0.75em; letter-spacing: 0.04em; text-transform: uppercase; color: #40564d; }
+    @media (max-width: 600px) {
+      thead { position: absolute; clip-path: inset(50%); }
+      table, tbody, tr, th, td { display: block; }
+      td { padding: 0.25rem 0.65rem; }
+      td:not(:last-child) { display: inline-block; border: 0; }
+      td:nth-child(2)::before { content: "Week "; }
+      td:nth-child(3):not(:empty)::before { content: "Lecture "; }
+      td:last-child { padding-bottom: 0.75rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <p><a href="../">Spring 2027 Course Materials</a></p>
+    <h1>CSC 4170/4171 – Agentic Software Development</h1>
+  </header>
+  <main>
+    <section class="course-texts" aria-labelledby="course-texts">
+      <h2 id="course-texts">Course texts</h2>
+      <ul>
+        <li><strong>Primary:</strong> James C. Davis, <a href="https://davisjam.github.io/model-based-agentic-software-engineering/book/mage-book/"><cite>Model-Based Agentic Engineering: A Case Study in Software Engineering</cite></a>, Edition 1, 2026. This course follows <a href="https://github.com/davisjam/model-based-agentic-software-engineering/tree/f490dec720ec14645e7ccafb077329300d036902">revision f490dec</a> (December 18, 2026). The book is still being revised, so each reading gives the section number and title.</li>
+        <li><strong>Background:</strong> Daniel Jurafsky and James H. Martin, <a href="https://web.stanford.edu/~jurafsky/slp3/"><cite>Speech and Language Processing</cite></a>, 3rd ed. draft, August 19, 2026 release. Free online. Week 1 draws on it for readers with no machine-learning background.</li>
+        <li><strong>Reference:</strong> Timothy C. Lethbridge and Robert Laganière, <cite>Object-Oriented Software Engineering: Practical Software Development Using UML and Java</cite>, 2nd ed., McGraw-Hill, 2005. It covers prerequisite material and is not assigned.</li>
+        <li>Readings marked <span class="kind">Practitioner</span> come from working engineers rather than peer review. Readings marked <span class="kind">Case study</span> are press coverage of a public event, used as an example to analyze.</li>
+      </ul>
+    </section>
+    <table aria-label="CSC 4170/4171 Spring 2027 schedule">
+      <thead>
+        <tr><th scope="col">Date</th><th scope="col">Week</th><th scope="col">Lecture</th><th scope="col">Lecture outline</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="rowgroup" colspan="4">Understanding the agent</th></tr>
+        <tr><td><time datetime="2027-01-25">1/25/27</time> (Mon)</td><td>1</td><td>1</td><td>
+          <details>
+            <summary>What this course is, and how neural networks learn</summary>
+            <ul>
+              <li><strong>Course scope</strong>
+                <ul>
+                  <li>Why it matters — <ul><li>agents in professional practice</li><li>engineering accountability</li></ul></li>
+                  <li>What it is not — <ul><li>prompt tricks</li><li>model training</li><li>a single methodology</li></ul></li>
+                </ul>
+              </li>
+              <li><strong>Neural networks</strong>
+                <ul>
+                  <li>Learned approximation — <ul><li>weights fit to examples</li><li>errors outside the training data</li></ul></li>
+                  <li>Predicting text — <ul><li>next-word prediction</li><li>fixed context windows</li></ul></li>
+                </ul>
+              </li>
+            </ul>
+            <div class="readings">
+              <strong>Readings</strong>
+              <ul>
+                <li>MAGE §2.1 <a href="https://davisjam.github.io/model-based-agentic-software-engineering/book/mage-book/2.1-the-printer.html">The Printer</a></li>
+                <li>Jurafsky &amp; Martin (2026), ch. 1 <a href="https://web.stanford.edu/~jurafsky/slp3/1.pdf">Introduction</a>, ch. 6 <a href="https://web.stanford.edu/~jurafsky/slp3/6.pdf">Neural Networks</a>. <cite>Speech and Language Processing</cite>, 3rd ed. draft.</li>
+                <li>Hornik, Stinchcombe &amp; White (1989). <a href="https://doi.org/10.1016/0893-6080(89)90020-8">Multilayer feedforward networks are universal approximators</a>. <cite>Neural Networks</cite>.</li>
+                <li>Bengio et al. (2003). <a href="https://www.jmlr.org/papers/v3/bengio03a.html">A Neural Probabilistic Language Model</a>. <cite>Journal of Machine Learning Research</cite>.</li>
+              </ul>
+            </div>
+          </details>
+          <p class="slides"><a href="pdfs/lecture-01-what-this-course-is-and-how-neural-networks-learn.pdf">Slides (PDF)</a> · <a href="lectures/lecture-01-what-this-course-is-and-how-neural-networks-learn.tex">TeX</a></p>
+        </td></tr>
+        <tr><td><time datetime="2027-01-27">1/27/27</time> (Wed)</td><td>1</td><td>2</td><td>
+          <details>
+            <summary>Tokens, embeddings, and transformers</summary>
+            <ul>
+              <li><strong>Representing text</strong>
+                <ul>
+                  <li>Tokens — <ul><li>subword pieces</li><li>token budgets and cost</li></ul></li>
+                  <li>Embeddings — <ul><li>word vectors</li><li>one meaning per word</li></ul></li>
+                </ul>
+              </li>
+              <li><strong>Transformers</strong>
+                <ul>
+                  <li>Attention — <ul><li>meaning from context</li><li>long-range dependencies</li></ul></li>
+                  <li>Generation — <ul><li>next-token probabilities</li><li>sampling and temperature</li></ul></li>
+                </ul>
+              </li>
+            </ul>
+            <div class="readings">
+              <strong>Readings</strong>
+              <ul>
+                <li>Jurafsky &amp; Martin (2026), ch. 2 <a href="https://web.stanford.edu/~jurafsky/slp3/2.pdf">Words and Tokens</a>, ch. 5 <a href="https://web.stanford.edu/~jurafsky/slp3/5.pdf">Embeddings</a>, ch. 7 <a href="https://web.stanford.edu/~jurafsky/slp3/7.pdf">Transformers and Pretraining</a>. <cite>Speech and Language Processing</cite>, 3rd ed. draft.</li>
+                <li>Sennrich, Haddow &amp; Birch (2016). <a href="https://doi.org/10.18653/v1/P16-1162">Neural Machine Translation of Rare Words with Subword Units</a>. <cite>ACL 2016</cite>.</li>
+                <li>Mikolov et al. (2013). <a href="https://arxiv.org/abs/1301.3781">Efficient Estimation of Word Representations in Vector Space</a>. <cite>arXiv:1301.3781</cite>.</li>
+                <li>Vaswani et al. (2017). <a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need</a>. <cite>NeurIPS 2017</cite>.</li>
+                <li>Holtzman et al. (2020). <a href="https://arxiv.org/abs/1904.09751">The Curious Case of Neural Text Degeneration</a>. <cite>ICLR 2020</cite>.</li>
+                <li><span class="kind">Practitioner</span> Alammar (2018). <a href="https://jalammar.github.io/illustrated-transformer/">The Illustrated Transformer</a>. <cite>jalammar.github.io</cite>.</li>
+              </ul>
+            </div>
+          </details>
+          <p class="slides"><a href="pdfs/lecture-02-tokens-embeddings-and-transformers.pdf">Slides (PDF)</a> · <a href="lectures/lecture-02-tokens-embeddings-and-transformers.tex">TeX</a></p>
+        </td></tr>
+        <tr><td><time datetime="2027-01-29">1/29/27</time> (Fri)</td><td>1</td><td>3</td><td>
+          <details>
+            <summary>From chat models to coding agents</summary>
+            <ul>
+              <li><strong>Chat models</strong>
+                <ul>
+                  <li>Post-training — <ul><li>instruction following</li><li>preference tuning</li></ul></li>
+                  <li>Conversations — <ul><li>system instructions</li><li>whole history resent each turn</li></ul></li>
+                </ul>
+              </li>
+              <li><strong>Tool use</strong>
+                <ul>
+                  <li>Tool calls — <ul><li>structured requests</li><li>results returned to the model</li></ul></li>
+                  <li>Agent loop — <ul><li>action selection</li><li>stopping decisions</li></ul></li>
+                </ul>
+              </li>
+            </ul>
+            <div class="readings">
+              <strong>Readings</strong>
+              <ul>
+                <li>MAGE §2.4 <a href="https://davisjam.github.io/model-based-agentic-software-engineering/book/mage-book/2.4-the-agentic-substrate.html">Agentic Machinery and Its Properties</a></li>
+                <li>Jurafsky &amp; Martin (2026), ch. 8 <a href="https://web.stanford.edu/~jurafsky/slp3/8.pdf">Post-training</a>. <cite>Speech and Language Processing</cite>, 3rd ed. draft.</li>
+                <li>Ouyang et al. (2022). <a href="https://arxiv.org/abs/2203.02155">Training language models to follow instructions with human feedback</a>. <cite>NeurIPS 2022</cite>.</li>
+                <li>Schick et al. (2023). <a href="https://arxiv.org/abs/2302.04761">Toolformer: Language Models Can Teach Themselves to Use Tools</a>. <cite>NeurIPS 2023</cite>.</li>
+                <li>Yao et al. (2023). <a href="https://arxiv.org/abs/2210.03629">ReAct: Synergizing Reasoning and Acting in Language Models</a>. <cite>ICLR 2023</cite>.</li>
+                <li>Yang et al. (2024). <a href="https://arxiv.org/abs/2405.15793">SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering</a>. <cite>NeurIPS 2024</cite>.</li>
+              </ul>
+            </div>
+          </details>
+          <p class="slides"><a href="pdfs/lecture-03-from-chat-models-to-coding-agents.pdf">Slides (PDF)</a> · <a href="lectures/lecture-03-from-chat-models-to-coding-agents.tex">TeX</a></p>
+        </td></tr>
+      </tbody>
+      <tbody>
+        <tr><th scope="rowgroup" colspan="4">Grounding the agent</th></tr>
+        <tr><td><time datetime="2027-02-01">2/1/27</time> (Mon)</td><td>2</td><td>4</td><td>
+          <details>
+            <summary>Failure modes and the engineering practices that catch them</summary>
+            <ul>
+              <li><strong>Failure modes</strong>
+                <ul>
+                  <li>Misunderstood intent — <ul><li>ambiguous requirements</li><li>invented assumptions</li></ul></li>
+                  <li>False success — <ul><li>incomplete changes</li><li>unsupported completion claims</li></ul></li>
+                </ul>
+              </li>
+              <li><strong>Engineering safeguards</strong>
+                <ul>
+                  <li>Stating intent — <ul><li>requirements</li><li>acceptance criteria</li></ul></li>
+                  <li>Producing evidence — <ul><li>tests and continuous integration</li><li>version control and code review</li></ul></li>
+                </ul>
+              </li>
+            </ul>
+            <div class="readings">
+              <strong>Readings</strong>
+              <ul>
+                <li>MAGE §1.1 <a href="https://davisjam.github.io/model-based-agentic-software-engineering/book/mage-book/1.1-engineering-a-product.html">Engineers and Engineering Processes</a></li>
+                <li>MAGE §2.5 <a href="https://davisjam.github.io/model-based-agentic-software-engineering/book/mage-book/2.5-the-new-engineering-problem.html">Two Engineering Problems, One Method</a></li>
+                <li>Sarkar &amp; Drosos (2025). <a href="https://arxiv.org/abs/2506.23253">Vibe coding: programming through conversation with artificial intelligence</a>. <cite>arXiv:2506.23253</cite>.</li>
+                <li><span class="kind">Practitioner</span> Tan (2026). <a href="https://github.com/cursor/plugins/blob/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack/docs/guide/06-verify-and-ship.md">Verify the result and open a PR</a>. <cite>pstack guide, ch. 6</cite>.</li>
+                <li><span class="kind">Case study</span> Fairfax (2026). <a href="https://www.dexerto.com/twitch/xqc-is-building-a-roblox-game-with-claude-and-his-ai-workers-already-took-a-break-to-play-it-3436077/">xQc is building a Roblox game with Claude and his AI workers already “took a break” to play it</a>. <cite>Dexerto, December 11</cite>. An agent reports features as tested, and the map is rescoped mid-build.</li>
+                <li><span class="kind">Case study</span> Lanz (2026). <a href="https://decrypt.co/385215/xqc-rage-coding-ai-prompt-engineering-officially-dead">xQc’s Rage Coding Session Shows Why AI Prompt Engineering Is Officially Dead</a>. <cite>Decrypt, December 15</cite>. Agents receive conflicting instructions, produce unwanted assets, and struggle with bugs.</li>
+              </ul>
+            </div>
+          </details>
+          <p class="slides"><a href="pdfs/lecture-04-failure-modes-and-the-engineering-practices-that-catch-them.pdf">Slides (PDF)</a> · <a href="lectures/lecture-04-failure-modes-and-the-engineering-practices-that-catch-them.tex">TeX</a></p>
+        </td></tr>
+        <tr><td><time datetime="2027-02-03">2/3/27</time> (Wed)</td><td>2</td><td>5</td><td>
+          <details>
+            <summary>Repository exploration</summary>
+            <ul>
+              <li><strong>Repository landmarks</strong>
+                <ul>
+                  <li>Project structure — <ul><li>packages</li><li>entry points</li></ul></li>
+                  <li>Development workflow — <ul><li>build configuration</li><li>test commands</li></ul></li>
+                </ul>
+              </li>
+              <li><strong>Evidence retrieval</strong>
+                <ul>
+                  <li>Symbol search — <ul><li>definitions</li><li>references</li></ul></li>
+                  <li>Change history — <ul><li>prior fixes</li><li>design rationale</li></ul></li>
+                </ul>
+              </li>
+            </ul>
+            <div class="readings">
+              <strong>Readings</strong>
+              <ul>
+                <li>MAGE §3.2 <a href="https://davisjam.github.io/model-based-agentic-software-engineering/book/mage-book/3.2-constructing-and-using-engineering-models.html">Constructing and Using Engineering Models</a></li>
+                <li>Xia et al. (2025). <a href="https://doi.org/10.1145/3715754">Demystifying LLM-Based Software Engineering Agents</a>. <cite>Proceedings of the ACM on Software Engineering (FSE)</cite>.</li>
+              </ul>
+            </div>
+          </details>
+          <p class="slides"><a href="pdfs/lecture-05-repository-exploration.pdf">Slides (PDF)</a> · <a href="lectures/lecture-05-repository-exploration.tex">TeX</a></p>
+        </td></tr>
+        <tr><td><time datetime="2027-02-05">2/5/27</time> (Fri)</td><td>2</td><td>6</td><td>
+          <details>
+            <summary>Context selection and representation</summary>
+            <ul>
+              <li><strong>Relevance</strong>
+                <ul>
+                  <li>Direct evidence — <ul><li>target interfaces</li><li>nearby tests</li></ul></li>
+                  <li>Indirect evidence — <ul><li>caller assumptions</li><li>shared conventions</li></ul></li>
+                </ul>
+              </li>
+              <li><strong>Context budget</strong>
+                <ul>
+                  <li>Selection — <ul><li>ranking</li><li>redundant files</li></ul></li>
+                  <li>Compression — <ul><li>summaries</li><li>omitted constraints</li></ul></li>
+                </ul>
+              </li>
+            </ul>
+            <div class="readings">
+              <strong>Readings</strong>
+              <ul>
+                <li>MAGE §3.1 <a href="https://davisjam.github.io/model-based-agentic-software-engineering/book/mage-book/3.1-context-is-the-first-modeling-problem.html">From Context to Engineering Models</a></li>
+                <li>Liu et al. (2024). <a href="https://doi.org/10.1162/tacl_a_00638">Lost in the Middle: How Language Models Use Long Contexts</a>. <cite>Transactions of the ACL</cite>.</li>
+                <li>Zhang et al. (2023). <a href="https://doi.org/10.18653/v1/2023.emnlp-main.151">RepoCoder: Repository-Level Code Completion Through Iterative Retrieval and Generation</a>. <cite>EMNLP 2023</cite>.</li>
+              </ul>
+            </div>
+          </details>
+          <p class="slides"><a href="pdfs/lecture-06-context-selection-and-representation.pdf">Slides (PDF)</a> · <a href="lectures/lecture-06-context-selection-and-representation.tex">TeX</a></p>
+        </td></tr>
+        <tr><td><time datetime="2027-02-08">2/8/27</time> (Mon)</td><td>3</td><td>7</td><td>
+          <details>
+            <summary>Repository-grounded feature development</summary>
+            <ul>
+              <li><strong>Grounded plans</strong>
+                <ul>
+                  <li>Change location — <ul><li>owning module</li><li>extension points</li></ul></li>
+                  <li>Supporting evidence — <ul><li>existing examples</li><li>file and symbol references</li></ul></li>
+                </ul>
+              </li>
+              <li><strong>Grounding failures</strong>
+                <ul>
+                  <li>Context quality — <ul><li>obsolete examples</li><li>conflicting documentation</li></ul></li>
+                  <li>Context sensitivity — <ul><li>missing dependencies</li><li>distracting details</li></ul></li>
+                </ul>
+              </li>
+            </ul>
+            <div class="readings">
+              <strong>Readings</strong>
+              <ul>
+                <li>Jimenez et al. (2024). <a href="https://arxiv.org/abs/2310.06770">SWE-bench: Can Language Models Resolve Real-World GitHub Issues?</a> <cite>ICLR 2024</cite>.</li>
+              </ul>
+            </div>
+          </details>
+          <p class="slides"><a href="pdfs/lecture-07-repository-grounded-feature-development.pdf">Slides (PDF)</a> · <a href="lectures/lecture-07-repository-grounded-feature-development.tex">TeX</a></p>
+        </td></tr>
+        <tr><td><time datetime="2027-02-10">2/10/27</time> (Wed)</td><td>3</td><td>8</td><td>
+          <details>
+            <summary>Code structure, dependencies, and change impact</summary>
+            <ul>
+              <li><strong>Structural dependencies</strong>
+                <ul>
+                  <li>Module structure — <ul><li>packages and layers</li><li>public interfaces</li></ul></li>
+                  <li>Dependency graphs — <ul><li>imports</li><li>cycles and boundary violations</li></ul></li>
+                </ul>
+              </li>
+              <li><strong>Change impact</strong>
+                <ul>
+                  <li>Execution paths — <ul><li>call chains</li><li>data flow and shared state</li></ul></li>
+                  <li>Impact analysis — <ul><li>transitive dependents</li><li>runtime evidence</li></ul></li>
+                </ul>
+              </li>
+            </ul>
+            <div class="readings">
+              <strong>Readings</strong>
+              <ul>
+                <li>MAGE §3.3 <a href="https://davisjam.github.io/model-based-agentic-software-engineering/book/mage-book/3.3-structural.html">Structural Models: What Is Connected to What?</a></li>
+                <li>MAGE §3.6 <a href="https://davisjam.github.io/model-based-agentic-software-engineering/book/mage-book/3.6-system-knowledge.html">System Knowledge: Connecting the Models</a></li>
+                <li>Parnas (1972). <a href="https://doi.org/10.1145/361598.361623">On the criteria to be used in decomposing systems into modules</a>. <cite>Communications of the ACM</cite>.</li>
+                <li>Ferrante, Ottenstein &amp; Warren (1987). <a href="https://doi.org/10.1145/24039.24041">The program dependence graph and its use in optimization</a>. <cite>ACM TOPLAS</cite>.</li>
+                <li>Weiser (1984). <a href="https://doi.org/10.1109/TSE.1984.5010248">Program Slicing</a>. <cite>IEEE Transactions on Software Engineering</cite>.</li>
+              </ul>
+            </div>
+          </details>
+          <p class="slides"><a href="pdfs/lecture-08-code-structure-dependencies-and-change-impact.pdf">Slides (PDF)</a> · <a href="lectures/lecture-08-code-structure-dependencies-and-change-impact.tex">TeX</a></p>
+        </td></tr>
+        <tr><td><time datetime="2027-02-12">2/12/27</time> (Fri)</td><td>3</td><td></td><td>Personal Day – Lincoln’s Birthday</td></tr>
+      </tbody>
+      <tbody>
+        <tr><th scope="rowgroup" colspan="4">Constraining the agent</th></tr>
+        <tr><td><time datetime="2027-02-15">2/15/27</time> (Mon)</td><td>4</td><td></td><td>Academic Holiday – Washington’s Birthday observed</td></tr>
+        <tr><td><time datetime="2027-02-17">2/17/27</time> (Wed)</td><td>4</td><td>9</td><td>
+          <details>
+            <summary>Deterministic guardrails</summary>
+            <ul>
+              <li><strong>Enforceable constraints</strong>
+                <ul>
+                  <li>Syntax and types — <ul><li>parsing</li><li>type checking</li></ul></li>
+                  <li>Architecture — <ul><li>forbidden imports</li><li>dependency direction</li></ul></li>
+                </ul>
+              </li>
+              <li><strong>Enforcement points</strong>
+                <ul>
+                  <li>Local checks — <ul><li>formatters</li><li>pre-commit hooks</li></ul></li>
+                  <li>Shared checks — <ul><li>required CI jobs</li><li>merge restrictions</li></ul></li>
+                </ul>
+              </li>
+            </ul>
+            <div class="readings">
+              <strong>Readings</strong>
+              <ul>
+                <li>MAGE §4.1 <a href="https://davisjam.github.io/model-based-agentic-software-engineering/book/mage-book/4.1-from-engineering-models-to-enforcement.html">From Engineering Models to Enforcement</a></li>
+                <li>MAGE §4.3 <a href="https://davisjam.github.io/model-based-agentic-software-engineering/book/mage-book/4.3-where-obligations-can-be-enforced.html">Where Requirements Can Be Enforced</a></li>
+                <li>Bessey et al. (2010). <a href="https://doi.org/10.1145/1646353.1646374">A few billion lines of code later: using static analysis to find bugs in the real world</a>. <cite>Communications of the ACM</cite>.</li>
+              </ul>
+            </div>
+          </details>
+          <p class="slides"><a href="pdfs/lecture-09-deterministic-guardrails.pdf">Slides (PDF)</a> · <a href="lectures/lecture-09-deterministic-guardrails.tex">TeX</a></p>
+        </td></tr>
+        <tr><td><time datetime="2027-02-19">2/19/27</time> (Fri)</td><td>4</td><td>10</td><td>
+          <details>
+            <summary>Automated verification pipelines</summary>
+            <ul>
+              <li><strong>Pipeline design</strong>
+                <ul>
+                  <li>Reproducibility — <ul><li>pinned dependencies</li><li>clean environments</li></ul></li>
+                  <li>Check ordering — <ul><li>fast checks</li><li>integration checks</li></ul></li>
+                </ul>
+              </li>
+              <li><strong>Failure semantics</strong>
+                <ul>
+                  <li>Outcomes — <ul><li>failed checks</li><li>skipped checks</li></ul></li>
+                  <li>Agent feedback — <ul><li>exit codes</li><li>actionable diagnostics</li></ul></li>
+                </ul>
+              </li>
+            </ul>
+            <div class="readings">
+              <strong>Readings</strong>
+              <ul>
+                <li>MAGE §4.2 <a href="https://davisjam.github.io/model-based-agentic-software-engineering/book/mage-book/4.2-governance-mechanisms.html">Governance Mechanisms</a></li>
+                <li>Humble &amp; Farley (2010). <cite>Continuous Delivery: Reliable Software Releases through Build, Test, and Deployment Automation</cite>. Addison-Wesley.</li>
+                <li><span class="kind">Practitioner</span> Fowler (n.d.). <a href="https://martinfowler.com/articles/continuousIntegration.html">Continuous Integration</a>. <cite>martinfowler.com</cite>.</li>
+              </ul>
+            </div>
+          </details>
+          <p class="slides"><a href="pdfs/lecture-10-automated-verification-pipelines.pdf">Slides (PDF)</a> · <a href="lectures/lecture-10-automated-verification-pipelines.tex">TeX</a></p>
+        </td></tr>
+        <tr><td><time datetime="2027-02-22">2/22/27</time> (Mon)</td><td>5</td><td>11</td><td>
+          <details>
+            <summary>Test generation and independent oracles</summary>
+            <ul>
+              <li><strong>Test construction</strong>
+                <ul>
+                  <li>Input selection — <ul><li>equivalence classes</li><li>boundary values</li></ul></li>
+                  <li>Expected behavior — <ul><li>acceptance examples</li><li>reference outputs</li></ul></li>
+                </ul>
+              </li>
+              <li><strong>Oracle independence</strong>
+                <ul>
+                  <li>Correlated errors — <ul><li>shared prompts</li><li>copied implementation logic</li></ul></li>
+                  <li>Independent evidence — <ul><li>held-out cases</li><li>external specifications</li></ul></li>
+                </ul>
+              </li>
+            </ul>
+            <div class="readings">
+              <strong>Readings</strong>
+              <ul>
+                <li>MAGE §1.5 <a href="https://davisjam.github.io/model-based-agentic-software-engineering/book/mage-book/1.5-verification-and-validation.html">Verification and Validation</a></li>
+                <li>MAGE §4.1 <a href="https://davisjam.github.io/model-based-agentic-software-engineering/book/mage-book/4.1-from-engineering-models-to-enforcement.html">From Engineering Models to Enforcement</a> (the oracle problem and correlated failures)</li>
+                <li>Barr et al. (2015). <a href="https://doi.org/10.1109/TSE.2014.2372785">The Oracle Problem in Software Testing: A Survey</a>. <cite>IEEE Transactions on Software Engineering</cite>.</li>
+                <li>Schäfer et al. (2024). <a href="https://doi.org/10.1109/TSE.2023.3334955">An Empirical Evaluation of Using Large Language Models for Automated Unit Test Generation</a>. <cite>IEEE Transactions on Software Engineering</cite>.</li>
+              </ul>
+            </div>
+          </details>
+          <p class="slides"><a href="pdfs/lecture-11-test-generation-and-independent-oracles.pdf">Slides (PDF)</a> · <a href="lectures/lecture-11-test-generation-and-independent-oracles.tex">TeX</a></p>
+        </td></tr>
+        <tr><td><time datetime="2027-02-24">2/24/27</time> (Wed)</td><td>5</td><td>12</td><td>
+          <details>
+            <summary>Regression testing across system boundaries</summary>
+            <ul>
+              <li><strong>Test scope</strong>
+                <ul>
+                  <li>Unit tests — <ul><li>isolated logic</li><li>test doubles</li></ul></li>
+                  <li>Integration tests — <ul><li>persistence</li><li>service contracts</li></ul></li>
+                </ul>
+              </li>
+              <li><strong>Regression protection</strong>
+                <ul>
+                  <li>Defect reproduction — <ul><li>minimal failing case</li><li>initial state</li></ul></li>
+                  <li>Fix validation — <ul><li>failure before repair</li><li>success after repair</li></ul></li>
+                </ul>
+              </li>
+            </ul>
+            <div class="readings">
+              <strong>Readings</strong>
+              <ul>
+                <li>MAGE App. A.6 <a href="https://davisjam.github.io/model-based-agentic-software-engineering/book/mage-book/appendix-a-model-based-test-selection.html">Blueprint: Model-Based Regression-Test Selection</a></li>
+                <li>Yoo &amp; Harman (2012). <a href="https://doi.org/10.1002/stvr.430">Regression testing minimization, selection and prioritization: a survey</a>. <cite>Software Testing, Verification and Reliability</cite>.</li>
+              </ul>
+            </div>
+          </details>
+          <p class="slides"><a href="pdfs/lecture-12-regression-testing-across-system-boundaries.pdf">Slides (PDF)</a> · <a href="lectures/lecture-12-regression-testing-across-system-boundaries.tex">TeX</a></p>
+        </td></tr>
+        <tr><td><time datetime="2027-02-26">2/26/27</time> (Fri)</td><td>5</td><td>13</td><td>
+          <details>
+            <summary>Test adequacy and mutation testing</summary>
+            <ul>
+              <li><strong>Structural coverage</strong>
+                <ul>
+                  <li>Execution measures — <ul><li>statements</li><li>branches</li></ul></li>
+                  <li>Blind spots — <ul><li>missing assertions</li><li>untested combinations</li></ul></li>
+                </ul>
+              </li>
+              <li><strong>Fault detection</strong>
+                <ul>
+                  <li>Mutation operators — <ul><li>changed comparisons</li><li>negated conditions</li></ul></li>
+                  <li>Mutation outcomes — <ul><li>killed mutants</li><li>surviving and equivalent mutants</li></ul></li>
+                </ul>
+              </li>
+            </ul>
+            <div class="readings">
+              <strong>Readings</strong>
+              <ul>
+                <li>Jia &amp; Harman (2011). <a href="https://doi.org/10.1109/TSE.2010.62">An Analysis and Survey of the Development of Mutation Testing</a>. <cite>IEEE Transactions on Software Engineering</cite>.</li>
+                <li>Inozemtseva &amp; Holmes (2014). <a href="https://doi.org/10.1145/2568225.2568271">Coverage is not strongly correlated with test suite effectiveness</a>. <cite>ICSE 2014</cite>.</li>
+              </ul>
+            </div>
+          </details>
+          <p class="slides"><a href="pdfs/lecture-13-test-adequacy-and-mutation-testing.pdf">Slides (PDF)</a> · <a href="lectures/lecture-13-test-adequacy-and-mutation-testing.tex">TeX</a></p>
+        </td></tr>
+        <tr><td><time datetime="2027-03-01">3/1/27</time> (Mon)</td><td>6</td><td>14</td><td>
+          <details>
+            <summary>Property-based testing</summary>
+            <ul>
+              <li><strong>Properties</strong>
+                <ul>
+                  <li>Invariants — <ul><li>range constraints</li><li>conservation laws</li></ul></li>
+                  <li>Relations — <ul><li>round trips</li><li>idempotence</li></ul></li>
+                </ul>
+              </li>
+              <li><strong>Input generation</strong>
+                <ul>
+                  <li>Data domains — <ul><li>valid inputs</li><li>boundary distributions</li></ul></li>
+                  <li>Stateful generators — <ul><li>operation sequences</li><li>preconditions</li></ul></li>
+                </ul>
+              </li>
+            </ul>
+            <div class="readings">
+              <strong>Readings</strong>
+              <ul>
+                <li>Claessen &amp; Hughes (2000). <a href="https://doi.org/10.1145/351240.351266">QuickCheck: a lightweight tool for random testing of Haskell programs</a>. <cite>ICFP 2000</cite>.</li>
+                <li>MacIver et al. (2019). <a href="https://doi.org/10.21105/joss.01891">Hypothesis: A new approach to property-based testing</a>. <cite>Journal of Open Source Software</cite>.</li>
+              </ul>
+            </div>
+          </details>
+          <p class="slides"><a href="pdfs/lecture-14-property-based-testing.pdf">Slides (PDF)</a> · <a href="lectures/lecture-14-property-based-testing.tex">TeX</a></p>
+        </td></tr>
+        <tr><td><time datetime="2027-03-03">3/3/27</time> (Wed)</td><td>6</td><td>15</td><td>
+          <details>
+            <summary>Fuzzing and counterexample reduction</summary>
+            <ul>
+              <li><strong>Input exploration</strong>
+                <ul>
+                  <li>Generation strategies — <ul><li>structured generators</li><li>seed mutation</li></ul></li>
+                  <li>Feedback signals — <ul><li>crashes</li><li>invariant violations</li></ul></li>
+                </ul>
+              </li>
+              <li><strong>Reproduction</strong>
+                <ul>
+                  <li>Failure capture — <ul><li>random seeds</li><li>execution environment</li></ul></li>
+                  <li>Minimization — <ul><li>input shrinking</li><li>sequence reduction</li></ul></li>
+                </ul>
+              </li>
+            </ul>
+            <div class="readings">
+              <strong>Readings</strong>
+              <ul>
+                <li>Miller, Fredriksen &amp; So (1990). <a href="https://doi.org/10.1145/96267.96279">An empirical study of the reliability of UNIX utilities</a>. <cite>Communications of the ACM</cite>.</li>
+                <li>Zeller &amp; Hildebrandt (2002). <a href="https://doi.org/10.1109/32.988498">Simplifying and isolating failure-inducing input</a>. <cite>IEEE Transactions on Software Engineering</cite>.</li>
+                <li>Zeller et al. (n.d.). <a href="https://www.fuzzingbook.org/">The Fuzzing Book</a>. <cite>online textbook</cite>.</li>
+              </ul>
+            </div>
+          </details>
+          <p class="slides"><a href="pdfs/lecture-15-fuzzing-and-counterexample-reduction.pdf">Slides (PDF)</a> · <a href="lectures/lecture-15-fuzzing-and-counterexample-reduction.tex">TeX</a></p>
+        </td></tr>
+        <tr><td><time datetime="2027-03-05">3/5/27</time> (Fri)</td><td>6</td><td>16</td><td>
+          <details>
+            <summary>Counterexample-driven automated repair</summary>
+            <ul>
+              <li><strong>Repair loop</strong>
+                <ul>
+                  <li>Diagnosis — <ul><li>failing trace</li><li>fault localization</li></ul></li>
+                  <li>Patch generation — <ul><li>candidate fixes</li><li>change limits</li></ul></li>
+                </ul>
+              </li>
+              <li><strong>Repair validation</strong>
+                <ul>
+                  <li>Overfitting — <ul><li>special cases</li><li>weakened assertions</li></ul></li>
+                  <li>Generalization — <ul><li>fresh inputs</li><li>regression suite</li></ul></li>
+                </ul>
+              </li>
+            </ul>
+            <div class="readings">
+              <strong>Readings</strong>
+              <ul>
+                <li>Le Goues et al. (2012). <a href="https://doi.org/10.1109/TSE.2011.104">GenProg: A Generic Method for Automatic Software Repair</a>. <cite>IEEE Transactions on Software Engineering</cite>.</li>
+                <li>Smith et al. (2015). <a href="https://doi.org/10.1145/2786805.2786825">Is the cure worse than the disease? Overfitting in automated program repair</a>. <cite>ESEC/FSE 2015</cite>.</li>
+              </ul>
+            </div>
+          </details>
+          <p class="slides"><a href="pdfs/lecture-16-counterexample-driven-automated-repair.pdf">Slides (PDF)</a> · <a href="lectures/lecture-16-counterexample-driven-automated-repair.tex">TeX</a></p>
+        </td></tr>
+        <tr><td><time datetime="2027-03-08">3/8/27</time> (Mon)</td><td>7</td><td>17</td><td>
+          <details>
+            <summary>Persistent agent instructions</summary>
+            <ul>
+              <li><strong>Instruction scope</strong>
+                <ul>
+                  <li>Repository guidance — <ul><li>instruction files</li><li>build and test commands</li></ul></li>
+                  <li>Local conventions — <ul><li>directory rules</li><li>module-specific constraints</li></ul></li>
+                </ul>
+              </li>
+              <li><strong>Instruction design</strong>
+                <ul>
+                  <li>Durable guidance — <ul><li>architectural rules</li><li>coding conventions</li></ul></li>
+                  <li>Task context — <ul><li>temporary exceptions</li><li>task-specific goals</li></ul></li>
+                </ul>
+              </li>
+            </ul>
+            <div class="readings">
+              <strong>Readings</strong>
+              <ul>
+                <li>MAGE §3.1 <a href="https://davisjam.github.io/model-based-agentic-software-engineering/book/mage-book/3.1-context-is-the-first-modeling-problem.html">From Context to Engineering Models</a> (inset on project instructions as informal models)</li>
+                <li>Chatlatanagulchai et al. (2025). <a href="https://arxiv.org/abs/2511.12884">Agent READMEs: An Empirical Study of Context Files for Agentic Coding</a>. <cite>arXiv:2511.12884</cite>.</li>
+                <li>Mohsenimofidi et al. (2025). <a href="https://arxiv.org/abs/2510.21413">Context Engineering for AI Agents in Open-Source Software</a>. <cite>arXiv:2510.21413</cite>.</li>
+              </ul>
+            </div>
+          </details>
+          <p class="slides"><a href="pdfs/lecture-17-persistent-agent-instructions.pdf">Slides (PDF)</a> · <a href="lectures/lecture-17-persistent-agent-instructions.tex">TeX</a></p>
+        </td></tr>
+        <tr><td><time datetime="2027-03-10">3/10/27</time> (Wed)</td><td>7</td><td>18</td><td>
+          <details>
+            <summary>Instruction conflicts and context drift</summary>
+            <ul>
+              <li><strong>Conflicting guidance</strong>
+                <ul>
+                  <li>Sources — <ul><li>nested instructions</li><li>task requests</li></ul></li>
+                  <li>Resolution — <ul><li>precedence</li><li>clarification</li></ul></li>
+                </ul>
+              </li>
+              <li><strong>Instruction maintenance</strong>
+                <ul>
+                  <li>Staleness — <ul><li>renamed commands</li><li>outdated examples</li></ul></li>
+                  <li>Consistency — <ul><li>duplicated rules</li><li>conflicts with automation</li></ul></li>
+                </ul>
+              </li>
+            </ul>
+            <div class="readings">
+              <strong>Readings</strong>
+              <ul>
+                <li>MAGE §4.5 <a href="https://davisjam.github.io/model-based-agentic-software-engineering/book/mage-book/4.5-when-guardrails-collide.html">When Controls Become a System</a></li>
+                <li>Wallace et al. (2024). <a href="https://arxiv.org/abs/2404.13208">The Instruction Hierarchy: Training LLMs to Prioritize Privileged Instructions</a>. <cite>arXiv:2404.13208</cite>.</li>
+              </ul>
+            </div>
+          </details>
+          <p class="slides"><a href="pdfs/lecture-18-instruction-conflicts-and-context-drift.pdf">Slides (PDF)</a> · <a href="lectures/lecture-18-instruction-conflicts-and-context-drift.tex">TeX</a></p>
+        </td></tr>
+        <tr><td><time datetime="2027-03-12">3/12/27</time> (Fri)</td><td>7</td><td>19</td><td>
+          <details>
+            <summary>Evaluating agent steering</summary>
+            <ul>
+              <li><strong>Steering mechanisms</strong>
+                <ul>
+                  <li>Advisory controls — <ul><li>written rules</li><li>worked examples</li></ul></li>
+                  <li>Enforced controls — <ul><li>automated checks</li><li>restricted actions</li></ul></li>
+                </ul>
+              </li>
+              <li><strong>Effectiveness</strong>
+                <ul>
+                  <li>Compliance — <ul><li>repeated violations</li><li>unnecessary edits</li></ul></li>
+                  <li>Maintenance cost — <ul><li>instruction length</li><li>review burden</li></ul></li>
+                </ul>
+              </li>
+            </ul>
+            <div class="readings">
+              <strong>Readings</strong>
+              <ul>
+                <li>MAGE §4.4 <a href="https://davisjam.github.io/model-based-agentic-software-engineering/book/mage-book/4.4-governance-conversion.html">Growing the Governed Environment</a></li>
+                <li>Lulla et al. (2026). <a href="https://arxiv.org/abs/2601.20404">On the Impact of AGENTS.md Files on the Efficiency of AI Coding Agents</a>. <cite>arXiv:2601.20404</cite>.</li>
+                <li>Galster et al. (2026). <a href="https://arxiv.org/abs/2602.14690">Harness Engineering for Agentic AI Coding Tools: An Exploratory Study</a>. <cite>arXiv:2602.14690</cite>.</li>
+                <li><span class="kind">Practitioner</span> Tan (2026). <a href="https://github.com/cursor/plugins/blob/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack/docs/guide/09-make-it-yours.md#fix-the-environment-with-correct">Fix the environment</a>. <cite>pstack guide, ch. 9</cite>. Ranks fixes for repeated agent mistakes: architecture, then types and lint or CI checks, then tests, then written rules.</li>
+              </ul>
+            </div>
+          </details>
+          <p class="slides"><a href="pdfs/lecture-19-evaluating-agent-steering.pdf">Slides (PDF)</a> · <a href="lectures/lecture-19-evaluating-agent-steering.tex">TeX</a></p>
+        </td></tr>
+      </tbody>
+      <tbody>
+        <tr><th scope="rowgroup" colspan="4">Engineering intent</th></tr>
+        <tr><td><time datetime="2027-03-22">3/22/27</time> (Mon)</td><td>8</td><td>20</td><td>
+          <details>
+            <summary>Requirements and specifications for coding agents</summary>
+            <ul>
+              <li><strong>Requirements</strong>
+                <ul>
+                  <li>Functional intent — <ul><li>user goals</li><li>observable outcomes</li></ul></li>
+                  <li>Quality constraints — <ul><li>latency targets</li><li>reliability requirements</li></ul></li>
+                </ul>
+              </li>
+              <li><strong>Specification precision</strong>
+                <ul>
+                  <li>Ambiguity — <ul><li>undefined terms</li><li>implicit assumptions</li></ul></li>
+                  <li>Acceptance criteria — <ul><li>positive examples</li><li>counterexamples</li></ul></li>
+                </ul>
+              </li>
+            </ul>
+            <div class="readings">
+              <strong>Readings</strong>
+              <ul>
+                <li>MAGE §1.2 <a href="https://davisjam.github.io/model-based-agentic-software-engineering/book/mage-book/1.2-requirements.html">Requirements</a></li>
+                <li>MAGE §1.3 <a href="https://davisjam.github.io/model-based-agentic-software-engineering/book/mage-book/1.3-specification.html">Specification</a></li>
+                <li>Zave &amp; Jackson (1997). <a href="https://doi.org/10.1145/237432.237434">Four dark corners of requirements engineering</a>. <cite>ACM TOSEM</cite>.</li>
+              </ul>
+            </div>
+          </details>
+          <p class="slides"><a href="pdfs/lecture-20-requirements-and-specifications-for-coding-agents.pdf">Slides (PDF)</a> · <a href="lectures/lecture-20-requirements-and-specifications-for-coding-agents.tex">TeX</a></p>
+        </td></tr>
+        <tr><td><time datetime="2027-03-24">3/24/27</time> (Wed)</td><td>8</td><td>21</td><td>
+          <details>
+            <summary>Design contracts and task decomposition</summary>
+            <ul>
+              <li><strong>Contracts</strong>
+                <ul>
+                  <li>Operation boundaries — <ul><li>preconditions</li><li>postconditions</li></ul></li>
+                  <li>Exceptional behavior — <ul><li>invalid inputs</li><li>failure guarantees</li></ul></li>
+                </ul>
+              </li>
+              <li><strong>Task structure</strong>
+                <ul>
+                  <li>Work breakdown — <ul><li>vertical slices</li><li>interface dependencies</li></ul></li>
+                  <li>Integration — <ul><li>task ordering</li><li>acceptance checks</li></ul></li>
+                </ul>
+              </li>
+            </ul>
+            <div class="readings">
+              <strong>Readings</strong>
+              <ul>
+                <li>MAGE §1.4 <a href="https://davisjam.github.io/model-based-agentic-software-engineering/book/mage-book/1.4-architecture-design-and-realization.html">Architecture, Design, and Realization</a></li>
+                <li>Meyer (1992). <a href="https://doi.org/10.1109/2.161279">Applying “design by contract”</a>. <cite>IEEE Computer</cite>.</li>
+                <li>Endres et al. (2023). <a href="https://arxiv.org/abs/2310.01831">Can Large Language Models Transform Natural Language Intent into Formal Method Postconditions?</a> <cite>arXiv:2310.01831</cite>.</li>
+              </ul>
+            </div>
+          </details>
+          <p class="slides"><a href="pdfs/lecture-21-design-contracts-and-task-decomposition.pdf">Slides (PDF)</a> · <a href="lectures/lecture-21-design-contracts-and-task-decomposition.tex">TeX</a></p>
+        </td></tr>
+        <tr><td><time datetime="2027-03-26">3/26/27</time> (Fri)</td><td>8</td><td>22</td><td>
+          <details>
+            <summary>Comparing raw, grounded, and specification-driven workflows</summary>
+            <ul>
+              <li><strong>Inputs to the agent</strong>
+                <ul>
+                  <li>Raw prompting — <ul><li>feature request</li><li>implicit assumptions</li></ul></li>
+                  <li>Repository grounding — <ul><li>code references</li><li>existing conventions</li></ul></li>
+                </ul>
+              </li>
+              <li><strong>Explicit specifications</strong>
+                <ul>
+                  <li>Added constraints — <ul><li>behavioral contracts</li><li>acceptance examples</li></ul></li>
+                  <li>Comparison criteria — <ul><li>requirement coverage</li><li>rework</li></ul></li>
+                </ul>
+              </li>
+            </ul>
+            <div class="readings">
+              <strong>Readings</strong>
+              <ul>
+                <li>Lahiri et al. (2022). <a href="https://arxiv.org/abs/2208.05950">Interactive Code Generation via Test-Driven User-Intent Formalization</a>. <cite>arXiv:2208.05950</cite>.</li>
+              </ul>
+            </div>
+          </details>
+          <p class="slides"><a href="pdfs/lecture-22-comparing-raw-grounded-and-specification-driven-workflows.pdf">Slides (PDF)</a> · <a href="lectures/lecture-22-comparing-raw-grounded-and-specification-driven-workflows.tex">TeX</a></p>
+        </td></tr>
+        <tr><td><time datetime="2027-03-29">3/29/27</time> (Mon)</td><td>9</td><td>23</td><td>
+          <details>
+            <summary>Model-based engineering and architecture</summary>
+            <ul>
+              <li><strong>Model-Based Agentic Engineering (MAGE)</strong>
+                <ul>
+                  <li>Model purpose — <ul><li>descriptive views</li><li>prescriptive constraints</li></ul></li>
+                  <li>Model scope — <ul><li>system boundaries</li><li>abstraction level</li></ul></li>
+                </ul>
+              </li>
+              <li><strong>Architectural guidance</strong>
+                <ul>
+                  <li>Component models — <ul><li>responsibilities</li><li>allowed interactions</li></ul></li>
+                  <li>Change planning — <ul><li>affected components</li><li>interface preservation</li></ul></li>
+                </ul>
+              </li>
+            </ul>
+            <div class="readings">
+              <strong>Readings</strong>
+              <ul>
+                <li>MAGE Ch. 3 <a href="https://davisjam.github.io/model-based-agentic-software-engineering/book/mage-book/part-3-intro.html">Modeling</a></li>
+                <li>MAGE §5.1 <a href="https://davisjam.github.io/model-based-agentic-software-engineering/book/mage-book/5.1-the-dynamics-of-mage.html">The Dynamics of MAGE</a></li>
+                <li>Schmidt (2006). <a href="https://doi.org/10.1109/MC.2006.58">Model-Driven Engineering</a>. <cite>IEEE Computer</cite>.</li>
+              </ul>
+            </div>
+          </details>
+          <p class="slides"><a href="pdfs/lecture-23-model-based-engineering-and-architecture.pdf">Slides (PDF)</a> · <a href="lectures/lecture-23-model-based-engineering-and-architecture.tex">TeX</a></p>
+        </td></tr>
+        <tr><td><time datetime="2027-03-31">3/31/27</time> (Wed)</td><td>9</td><td></td><td>Academic Holiday – Farmworkers Day</td></tr>
+        <tr><td><time datetime="2027-04-01">4/1/27</time> (Thu)</td><td>9</td><td>24</td><td>
+          <details>
+            <summary>Behavioral models and axiomatic engineering</summary>
+            <ul>
+              <li><strong>State machines</strong>
+                <ul>
+                  <li>State space — <ul><li>initial states</li><li>terminal states</li></ul></li>
+                  <li>Transitions — <ul><li>triggering events</li><li>guards</li></ul></li>
+                </ul>
+              </li>
+              <li><strong>Axiomatic engineering</strong>
+                <ul>
+                  <li>Behavioral rules — <ul><li>invariants</li><li>forbidden outcomes</li></ul></li>
+                  <li>Comparison with state machines — <ul><li>reachable states</li><li>rule completeness</li></ul></li>
+                </ul>
+              </li>
+            </ul>
+            <div class="readings">
+              <strong>Readings</strong>
+              <ul>
+                <li>MAGE §3.4 <a href="https://davisjam.github.io/model-based-agentic-software-engineering/book/mage-book/3.4-behavioral.html">Behavioral Models: What May Happen?</a></li>
+                <li>Harel (1987). <a href="https://doi.org/10.1016/0167-6423(87)90035-9">Statecharts: a visual formalism for complex systems</a>. <cite>Science of Computer Programming</cite>.</li>
+                <li>Hoare (1969). <a href="https://doi.org/10.1145/363235.363259">An axiomatic basis for computer programming</a>. <cite>Communications of the ACM</cite>.</li>
+                <li>Guttag &amp; Horning (1978). <a href="https://doi.org/10.1007/BF00260922">The algebraic specification of abstract data types</a>. <cite>Acta Informatica</cite>.</li>
+              </ul>
+            </div>
+          </details>
+          <p class="slides"><a href="pdfs/lecture-24-behavioral-models-and-axiomatic-engineering.pdf">Slides (PDF)</a> · <a href="lectures/lecture-24-behavioral-models-and-axiomatic-engineering.tex">TeX</a></p>
+        </td></tr>
+        <tr><td><time datetime="2027-04-05">4/5/27</time> (Mon)</td><td>10</td><td>25</td><td>
+          <details>
+            <summary>Model fidelity and specification drift</summary>
+            <ul>
+              <li><strong>Sources of evidence</strong>
+                <ul>
+                  <li>Intended and modeled behavior — <ul><li>requirements</li><li>model predictions</li></ul></li>
+                  <li>Implemented and observed behavior — <ul><li>source logic</li><li>execution traces</li></ul></li>
+                </ul>
+              </li>
+              <li><strong>Divergence</strong>
+                <ul>
+                  <li>Model limitations — <ul><li>simplifying assumptions</li><li>omitted states</li></ul></li>
+                  <li>Drift over time — <ul><li>changed requirements</li><li>undocumented behavior</li></ul></li>
+                </ul>
+              </li>
+            </ul>
+            <div class="readings">
+              <strong>Readings</strong>
+              <ul>
+                <li>MAGE §5.2 <a href="https://davisjam.github.io/model-based-agentic-software-engineering/book/mage-book/5.2-one-problem-many-models.html">One Problem, Many Models</a></li>
+                <li>MAGE §5.3 <a href="https://davisjam.github.io/model-based-agentic-software-engineering/book/mage-book/5.3-brownfield-engineering.html">Brownfield Engineering</a></li>
+                <li>Murphy, Notkin &amp; Sullivan (1995). <a href="https://doi.org/10.1145/222124.222136">Software reflexion models: bridging the gap between source and high-level models</a>. <cite>FSE 1995</cite>.</li>
+                <li>Perry &amp; Wolf (1992). <a href="https://doi.org/10.1145/141874.141884">Foundations for the study of software architecture</a>. <cite>ACM SIGSOFT Software Engineering Notes</cite>.</li>
+              </ul>
+            </div>
+          </details>
+          <p class="slides"><a href="pdfs/lecture-25-model-fidelity-and-specification-drift.pdf">Slides (PDF)</a> · <a href="lectures/lecture-25-model-fidelity-and-specification-drift.tex">TeX</a></p>
+        </td></tr>
+        <tr><td><time datetime="2027-04-07">4/7/27</time> (Wed)</td><td>10</td><td>26</td><td>
+          <details>
+            <summary>Restoring consistency across engineering artifacts</summary>
+            <ul>
+              <li><strong>Discrepancy analysis</strong>
+                <ul>
+                  <li>Traceability — <ul><li>requirement links</li><li>test coverage</li></ul></li>
+                  <li>Resolution — <ul><li>authoritative evidence</li><li>unresolved intent</li></ul></li>
+                </ul>
+              </li>
+              <li><strong>Ongoing checks</strong>
+                <ul>
+                  <li>Conformance — <ul><li>contract tests</li><li>trace validation</li></ul></li>
+                  <li>Change propagation — <ul><li>model updates</li><li>regression checks</li></ul></li>
+                </ul>
+              </li>
+            </ul>
+            <div class="readings">
+              <strong>Readings</strong>
+              <ul>
+                <li>MAGE §1.6 <a href="https://davisjam.github.io/model-based-agentic-software-engineering/book/mage-book/1.6-traceability.html">Engineering Knowledge and Traceability</a></li>
+                <li>MAGE App. B.2 <a href="https://davisjam.github.io/model-based-agentic-software-engineering/book/mage-book/appendix-b-brownfield-migration.html">Brownfield Migration</a></li>
+                <li>Gotel &amp; Finkelstein (1994). <a href="https://doi.org/10.1109/ICRE.1994.292398">An analysis of the requirements traceability problem</a>. <cite>ICRE 1994</cite>.</li>
+              </ul>
+            </div>
+          </details>
+          <p class="slides"><a href="pdfs/lecture-26-restoring-consistency-across-engineering-artifacts.pdf">Slides (PDF)</a> · <a href="lectures/lecture-26-restoring-consistency-across-engineering-artifacts.tex">TeX</a></p>
+        </td></tr>
+        <tr><td><time datetime="2027-04-09">4/9/27</time> (Fri)</td><td>10</td><td></td><td>Personal Day</td></tr>
+      </tbody>
+      <tbody>
+        <tr><th scope="rowgroup" colspan="4">Engineering autonomy</th></tr>
+        <tr><td><time datetime="2027-04-12">4/12/27</time> (Mon)</td><td>11</td><td>27</td><td>
+          <details>
+            <summary>Agent authority and trust boundaries</summary>
+            <ul>
+              <li><strong>Principals and resources</strong>
+                <ul>
+                  <li>Identities — <ul><li>developer</li><li>agent process</li></ul></li>
+                  <li>Protected resources — <ul><li>source files</li><li>credentials</li></ul></li>
+                </ul>
+              </li>
+              <li><strong>Information flow</strong>
+                <ul>
+                  <li>Untrusted inputs — <ul><li>repository text</li><li>tool responses</li></ul></li>
+                  <li>Boundary crossings — <ul><li>external services</li><li>privileged operations</li></ul></li>
+                </ul>
+              </li>
+            </ul>
+            <div class="readings">
+              <strong>Readings</strong>
+              <ul>
+                <li>Greshake et al. (2023). <a href="https://doi.org/10.1145/3605764.3623985">Not What You’ve Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection</a>. <cite>AISec 2023</cite>.</li>
+                <li>Perry et al. (2023). <a href="https://doi.org/10.1145/3576915.3623157">Do Users Write More Insecure Code with AI Assistants?</a> <cite>ACM CCS 2023</cite>.</li>
+                <li><span class="kind">Practitioner</span> OWASP (2025). <a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/">LLM01:2025 Prompt Injection</a>. <cite>OWASP Top 10 for LLM Applications</cite>.</li>
+              </ul>
+            </div>
+          </details>
+          <p class="slides"><a href="pdfs/lecture-27-agent-authority-and-trust-boundaries.pdf">Slides (PDF)</a> · <a href="lectures/lecture-27-agent-authority-and-trust-boundaries.tex">TeX</a></p>
+        </td></tr>
+        <tr><td><time datetime="2027-04-14">4/14/27</time> (Wed)</td><td>11</td><td>28</td><td>
+          <details>
+            <summary>Least privilege and sandboxing</summary>
+            <ul>
+              <li><strong>Permission design</strong>
+                <ul>
+                  <li>Capabilities — <ul><li>read access</li><li>write access</li></ul></li>
+                  <li>Scope — <ul><li>permitted paths</li><li>time limits</li></ul></li>
+                </ul>
+              </li>
+              <li><strong>Execution isolation</strong>
+                <ul>
+                  <li>Sandbox boundaries — <ul><li>filesystem</li><li>network</li></ul></li>
+                  <li>Policy validation — <ul><li>permitted operations</li><li>denied operations</li></ul></li>
+                </ul>
+              </li>
+            </ul>
+            <div class="readings">
+              <strong>Readings</strong>
+              <ul>
+                <li>Saltzer &amp; Schroeder (1975). <a href="https://doi.org/10.1109/PROC.1975.9939">The protection of information in computer systems</a>. <cite>Proceedings of the IEEE</cite>.</li>
+                <li><span class="kind">Practitioner</span> Willison (2025). <a href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/">The lethal trifecta for AI agents: private data, untrusted content, and external communication</a>. <cite>simonwillison.net</cite>.</li>
+              </ul>
+            </div>
+          </details>
+          <p class="slides"><a href="pdfs/lecture-28-least-privilege-and-sandboxing.pdf">Slides (PDF)</a> · <a href="lectures/lecture-28-least-privilege-and-sandboxing.tex">TeX</a></p>
+        </td></tr>
+        <tr><td><time datetime="2027-04-16">4/16/27</time> (Fri)</td><td>11</td><td>29</td><td>
+          <details>
+            <summary>Governance and human approval</summary>
+            <ul>
+              <li><strong>Authorization policy</strong>
+                <ul>
+                  <li>Risk classes — <ul><li>reversible edits</li><li>external side effects</li></ul></li>
+                  <li>Approval scope — <ul><li>specific actions</li><li>expiration</li></ul></li>
+                </ul>
+              </li>
+              <li><strong>Accountability</strong>
+                <ul>
+                  <li>Audit records — <ul><li>requesting identity</li><li>decision evidence</li></ul></li>
+                  <li>Exceptions — <ul><li>escalation paths</li><li>revocation</li></ul></li>
+                </ul>
+              </li>
+            </ul>
+            <div class="readings">
+              <strong>Readings</strong>
+              <ul>
+                <li>MAGE §8.5 <a href="https://davisjam.github.io/model-based-agentic-software-engineering/book/mage-book/8.5-what-cannot-be-delegated.html">What Must Not Be Delegated?</a></li>
+                <li>NIST (2023). <a href="https://doi.org/10.6028/NIST.AI.100-1">Artificial Intelligence Risk Management Framework (AI RMF 1.0)</a>. <cite>NIST AI 100-1</cite>.</li>
+              </ul>
+            </div>
+          </details>
+          <p class="slides"><a href="pdfs/lecture-29-governance-and-human-approval.pdf">Slides (PDF)</a> · <a href="lectures/lecture-29-governance-and-human-approval.tex">TeX</a></p>
+        </td></tr>
+        <tr><td><time datetime="2027-04-19">4/19/27</time> (Mon)</td><td>12</td><td>30</td><td>
+          <details>
+            <summary>Bounded autonomous development loops</summary>
+            <ul>
+              <li><strong>Workflow states</strong>
+                <ul>
+                  <li>Planning — <ul><li>task selection</li><li>dependencies</li></ul></li>
+                  <li>Execution — <ul><li>patch generation</li><li>verification feedback</li></ul></li>
+                </ul>
+              </li>
+              <li><strong>Termination</strong>
+                <ul>
+                  <li>Success criteria — <ul><li>required checks</li><li>acceptance conditions</li></ul></li>
+                  <li>Resource limits — <ul><li>retry count</li><li>time and token budgets</li></ul></li>
+                </ul>
+              </li>
+            </ul>
+            <div class="readings">
+              <strong>Readings</strong>
+              <ul>
+                <li>MAGE App. A.5 <a href="https://davisjam.github.io/model-based-agentic-software-engineering/book/mage-book/appendix-a-governed-delegation.html">Blueprint: Governed Delegation</a></li>
+                <li>Shinn et al. (2023). <a href="https://arxiv.org/abs/2303.11366">Reflexion: Language Agents with Verbal Reinforcement Learning</a>. <cite>NeurIPS 2023</cite>.</li>
+                <li><span class="kind">Practitioner</span> Tan (2026). <a href="https://github.com/cursor/plugins/blob/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack/docs/guide/07-overnight.md">Run work while you sleep</a>. <cite>pstack guide, ch. 7</cite>. Argues an agent loop must earn trust before it runs unattended.</li>
+              </ul>
+            </div>
+          </details>
+          <p class="slides"><a href="pdfs/lecture-30-bounded-autonomous-development-loops.pdf">Slides (PDF)</a> · <a href="lectures/lecture-30-bounded-autonomous-development-loops.tex">TeX</a></p>
+        </td></tr>
+        <tr><td><time datetime="2027-04-21">4/21/27</time> (Wed)</td><td>12</td><td>31</td><td>
+          <details>
+            <summary>Failure recovery and human escalation</summary>
+            <ul>
+              <li><strong>Failure handling</strong>
+                <ul>
+                  <li>Failure classes — <ul><li>transient errors</li><li>persistent defects</li></ul></li>
+                  <li>Recovery — <ul><li>checkpoints</li><li>rollback</li></ul></li>
+                </ul>
+              </li>
+              <li><strong>Escalation</strong>
+                <ul>
+                  <li>Triggers — <ul><li>repeated failures</li><li>ambiguous requirements</li></ul></li>
+                  <li>Handoff evidence — <ul><li>attempted fixes</li><li>unresolved risks</li></ul></li>
+                </ul>
+              </li>
+            </ul>
+            <div class="readings">
+              <strong>Readings</strong>
+              <ul>
+                <li>MAGE §5.4 <a href="https://davisjam.github.io/model-based-agentic-software-engineering/book/mage-book/5.4-engineering-the-environment.html">Engineering the Environment</a></li>
+                <li>Beyer et al. (eds.) (2016). <a href="https://sre.google/sre-book/postmortem-culture/">Postmortem Culture: Learning from Failure</a>. <cite>Site Reliability Engineering, O’Reilly</cite>.</li>
+              </ul>
+            </div>
+          </details>
+          <p class="slides"><a href="pdfs/lecture-31-failure-recovery-and-human-escalation.pdf">Slides (PDF)</a> · <a href="lectures/lecture-31-failure-recovery-and-human-escalation.tex">TeX</a></p>
+        </td></tr>
+        <tr><td><time datetime="2027-04-23">4/23/27</time> (Fri)</td><td>12</td><td>32</td><td>
+          <details>
+            <summary>Agentic software factories</summary>
+            <ul>
+              <li><strong>Factory architecture</strong>
+                <ul>
+                  <li>Coordination — <ul><li>task queues</li><li>job ownership</li></ul></li>
+                  <li>Artifacts — <ul><li>versioned inputs</li><li>candidate releases</li></ul></li>
+                </ul>
+              </li>
+              <li><strong>Product and process verification</strong>
+                <ul>
+                  <li>Product quality — <ul><li>functional behavior</li><li>regressions</li></ul></li>
+                  <li>Factory reliability — <ul><li>rejected good patches</li><li>accepted bad patches</li></ul></li>
+                </ul>
+              </li>
+            </ul>
+            <div class="readings">
+              <strong>Readings</strong>
+              <ul>
+                <li>MAGE §6.1 <a href="https://davisjam.github.io/model-based-agentic-software-engineering/book/mage-book/6.1-software-factory.html">The Software Factory</a></li>
+                <li>MAGE §6.2 <a href="https://davisjam.github.io/model-based-agentic-software-engineering/book/mage-book/6.2-inside-docables-software-factory.html">Inside DocAble’s Software Factory</a></li>
+                <li>MAGE §6.4 <a href="https://davisjam.github.io/model-based-agentic-software-engineering/book/mage-book/6.4-other-agentic-software-factories.html">Other Agentic Engineering Factories</a></li>
+                <li>MAGE §6.5 <a href="https://davisjam.github.io/model-based-agentic-software-engineering/book/mage-book/6.5-engineering-the-factory.html">Coda: Engineering the Factory</a></li>
+                <li>Cemri et al. (2025). <a href="https://arxiv.org/abs/2503.13657">Why Do Multi-Agent LLM Systems Fail?</a> <cite>arXiv:2503.13657</cite>.</li>
+                <li><span class="kind">Case study</span> Awan (2026). <a href="https://www.datacamp.com/blog/lessons-from-xqc-vibe-coding-sessions">7 Lessons From xQc’s Vibe Coding Sessions: An AI Engineer’s Perspective</a>. <cite>DataCamp, December 18</cite>. Dozens of parallel agents, some working on outdated versions of the game, and a reported $8,215 in extra usage charges for one stream.</li>
+              </ul>
+            </div>
+          </details>
+          <p class="slides"><a href="pdfs/lecture-32-agentic-software-factories.pdf">Slides (PDF)</a> · <a href="lectures/lecture-32-agentic-software-factories.tex">TeX</a></p>
+        </td></tr>
+      </tbody>
+      <tbody>
+        <tr><th scope="rowgroup" colspan="4">Engineering judgment</th></tr>
+        <tr><td><time datetime="2027-04-26">4/26/27</time> (Mon)</td><td>13</td><td>33</td><td>
+          <details>
+            <summary>Experimental design for coding agents</summary>
+            <ul>
+              <li><strong>Comparative hypotheses</strong>
+                <ul>
+                  <li>Baselines — <ul><li>raw prompts</li><li>repository context</li></ul></li>
+                  <li>Alternatives — <ul><li>specification-driven and hybrid workflows</li><li>model-based and axiomatic workflows</li></ul></li>
+                </ul>
+              </li>
+              <li><strong>Experimental controls</strong>
+                <ul>
+                  <li>Matched conditions — <ul><li>task set</li><li>starting revision and model</li></ul></li>
+                  <li>Variability — <ul><li>repeated trials</li><li>randomized run order</li></ul></li>
+                </ul>
+              </li>
+            </ul>
+            <div class="readings">
+              <strong>Readings</strong>
+              <ul>
+                <li>MAGE §7.3 <a href="https://davisjam.github.io/model-based-agentic-software-engineering/book/mage-book/7.3-what-the-theory-predicts.html">What the Theory Predicts</a></li>
+                <li>MAGE §7.5 <a href="https://davisjam.github.io/model-based-agentic-software-engineering/book/mage-book/7.5-research-agenda.html">A Research Agenda</a></li>
+                <li>Wohlin et al. (2012). <a href="https://doi.org/10.1007/978-3-642-29044-2">Experimentation in Software Engineering</a>. <cite>Springer</cite>.</li>
+                <li>Kitchenham et al. (2002). <a href="https://doi.org/10.1109/TSE.2002.1027796">Preliminary guidelines for empirical research in software engineering</a>. <cite>IEEE Transactions on Software Engineering</cite>.</li>
+                <li>Becker et al. (2025). <a href="https://arxiv.org/abs/2507.09089">Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity</a>. <cite>arXiv:2507.09089</cite>. A randomized controlled trial to analyze as a worked example.</li>
+              </ul>
+            </div>
+          </details>
+          <p class="slides"><a href="pdfs/lecture-33-experimental-design-for-coding-agents.pdf">Slides (PDF)</a> · <a href="lectures/lecture-33-experimental-design-for-coding-agents.tex">TeX</a></p>
+        </td></tr>
+        <tr><td><time datetime="2027-04-28">4/28/27</time> (Wed)</td><td>13</td><td>34</td><td>
+          <details>
+            <summary>Measuring effectiveness and development cost</summary>
+            <ul>
+              <li><strong>Quality measures</strong>
+                <ul>
+                  <li>Correctness — <ul><li>independent acceptance rate</li><li>residual defects</li></ul></li>
+                  <li>Maintainability — <ul><li>change complexity</li><li>reviewer assessments</li></ul></li>
+                </ul>
+              </li>
+              <li><strong>Resource measures</strong>
+                <ul>
+                  <li>Human effort — <ul><li>review time</li><li>interventions</li></ul></li>
+                  <li>Computational cost — <ul><li>token usage and runtime</li><li>cost per accepted change</li></ul></li>
+                </ul>
+              </li>
+            </ul>
+            <div class="readings">
+              <strong>Readings</strong>
+              <ul>
+                <li>MAGE §6.3 <a href="https://davisjam.github.io/model-based-agentic-software-engineering/book/mage-book/6.3-evaluating-docable.html">Evaluating the Product and Factory</a></li>
+                <li>MAGE App. B.4 <a href="https://davisjam.github.io/model-based-agentic-software-engineering/book/mage-book/appendix-b-measuring-mage.html">Measuring MAGE</a></li>
+                <li>Forsgren et al. (2021). <a href="https://doi.org/10.1145/3454122.3454124">The SPACE of Developer Productivity</a>. <cite>ACM Queue</cite>.</li>
+                <li>Peng et al. (2023). <a href="https://arxiv.org/abs/2302.06590">The Impact of AI on Developer Productivity: Evidence from GitHub Copilot</a>. <cite>arXiv:2302.06590</cite>.</li>
+              </ul>
+            </div>
+          </details>
+          <p class="slides"><a href="pdfs/lecture-34-measuring-effectiveness-and-development-cost.pdf">Slides (PDF)</a> · <a href="lectures/lecture-34-measuring-effectiveness-and-development-cost.tex">TeX</a></p>
+        </td></tr>
+        <tr><td><time datetime="2027-04-30">4/30/27</time> (Fri)</td><td>13</td><td>35</td><td>
+          <details>
+            <summary>Interpreting results and reproducing failures</summary>
+            <ul>
+              <li><strong>Quantitative comparisons</strong>
+                <ul>
+                  <li>Paired outcomes — <ul><li>per-task differences</li><li>effect sizes</li></ul></li>
+                  <li>Uncertainty — <ul><li>run-to-run variation</li><li>small samples</li></ul></li>
+                </ul>
+              </li>
+              <li><strong>Qualitative analysis</strong>
+                <ul>
+                  <li>Failure patterns — <ul><li>trace inspection</li><li>defect categories</li></ul></li>
+                  <li>Reproducibility — <ul><li>environment records</li><li>independent replay</li></ul></li>
+                </ul>
+              </li>
+            </ul>
+            <div class="readings">
+              <strong>Readings</strong>
+              <ul>
+                <li>Arcuri &amp; Briand (2011). <a href="https://doi.org/10.1145/1985793.1985795">A practical guide for using statistical tests to assess randomized algorithms in software engineering</a>. <cite>ICSE 2011</cite>.</li>
+              </ul>
+            </div>
+          </details>
+          <p class="slides"><a href="pdfs/lecture-35-interpreting-results-and-reproducing-failures.pdf">Slides (PDF)</a> · <a href="lectures/lecture-35-interpreting-results-and-reproducing-failures.tex">TeX</a></p>
+        </td></tr>
+        <tr><td><time datetime="2027-05-03">5/3/27</time> (Mon)</td><td>14</td><td>36</td><td>
+          <details>
+            <summary>Risk-adjusted workflow selection</summary>
+            <ul>
+              <li><strong>Engineering tradeoffs</strong>
+                <ul>
+                  <li>Model choice — <ul><li>capability</li><li>operating cost</li></ul></li>
+                  <li>Verification strength — <ul><li>defect detection</li><li>maintenance effort</li></ul></li>
+                </ul>
+              </li>
+              <li><strong>Autonomy decisions</strong>
+                <ul>
+                  <li>Consequence of failure — <ul><li>severity</li><li>reversibility</li></ul></li>
+                  <li>Oversight level — <ul><li>review thresholds</li><li>approval requirements</li></ul></li>
+                </ul>
+              </li>
+            </ul>
+            <div class="readings">
+              <strong>Readings</strong>
+              <ul>
+                <li>MAGE §7.4 <a href="https://davisjam.github.io/model-based-agentic-software-engineering/book/mage-book/7.4-scope-conditions.html">Scope Conditions</a></li>
+                <li>Boehm (1991). <a href="https://doi.org/10.1109/52.62930">Software risk management: principles and practices</a>. <cite>IEEE Software</cite>.</li>
+              </ul>
+            </div>
+          </details>
+          <p class="slides"><a href="pdfs/lecture-36-risk-adjusted-workflow-selection.pdf">Slides (PDF)</a> · <a href="lectures/lecture-36-risk-adjusted-workflow-selection.tex">TeX</a></p>
+        </td></tr>
+        <tr><td><time datetime="2027-05-05">5/5/27</time> (Wed)</td><td>14</td><td>37</td><td>
+          <details>
+            <summary>Privacy and professional responsibility</summary>
+            <ul>
+              <li><strong>Data stewardship</strong>
+                <ul>
+                  <li>Sensitive context — <ul><li>user records</li><li>proprietary code</li></ul></li>
+                  <li>Data handling — <ul><li>minimization</li><li>retention</li></ul></li>
+                </ul>
+              </li>
+              <li><strong>Professional accountability</strong>
+                <ul>
+                  <li>Decision ownership — <ul><li>review duties</li><li>release authority</li></ul></li>
+                  <li>Organizational response — <ul><li>incident reporting</li><li>remediation</li></ul></li>
+                </ul>
+              </li>
+            </ul>
+            <div class="readings">
+              <strong>Readings</strong>
+              <ul>
+                <li>MAGE §8.1 <a href="https://davisjam.github.io/model-based-agentic-software-engineering/book/mage-book/8.1-reorganization-of-se.html">The Reorganization of Software Work</a></li>
+                <li>MAGE §8.4 <a href="https://davisjam.github.io/model-based-agentic-software-engineering/book/mage-book/8.4-the-engineer.html">The Engineer</a></li>
+                <li>ACM (2018). <a href="https://www.acm.org/code-of-ethics">ACM Code of Ethics and Professional Conduct</a>. <cite>Association for Computing Machinery</cite>.</li>
+                <li>Gotterbarn, Miller &amp; Rogerson (1999). <a href="https://doi.org/10.1145/317665.317682">Software engineering code of ethics is approved</a>. <cite>Communications of the ACM</cite>.</li>
+              </ul>
+            </div>
+          </details>
+          <p class="slides"><a href="pdfs/lecture-37-privacy-and-professional-responsibility.pdf">Slides (PDF)</a> · <a href="lectures/lecture-37-privacy-and-professional-responsibility.tex">TeX</a></p>
+        </td></tr>
+        <tr><td><time datetime="2027-05-07">5/7/27</time> (Fri)</td><td>14</td><td>38</td><td>
+          <details>
+            <summary>Justifying an agentic engineering workflow</summary>
+            <ul>
+              <li><strong>Evidence synthesis</strong>
+                <ul>
+                  <li>Comparative claims — <ul><li>measured benefits</li><li>observed failures</li></ul></li>
+                  <li>Limits of evidence — <ul><li>task representativeness</li><li>confounding factors</li></ul></li>
+                </ul>
+              </li>
+              <li><strong>Engineering recommendation</strong>
+                <ul>
+                  <li>Selection rationale — <ul><li>acceptable risk</li><li>cost and reliability</li></ul></li>
+                  <li>Reassessment — <ul><li>counterexamples</li><li>conditions for changing the decision</li></ul></li>
+                </ul>
+              </li>
+            </ul>
+            <div class="readings">
+              <strong>Readings</strong>
+              <ul>
+                <li>MAGE §8.2 <a href="https://davisjam.github.io/model-based-agentic-software-engineering/book/mage-book/8.2-software-rejoins-engineering.html">Back to Models, but Not Back to Waterfall</a></li>
+                <li>MAGE Conclusion <a href="https://davisjam.github.io/model-based-agentic-software-engineering/book/mage-book/9.1-the-part-that-stays-yours.html">The Part That Stays Yours</a></li>
+                <li>Kitchenham, Dybå &amp; Jørgensen (2004). <a href="https://doi.org/10.1109/ICSE.2004.1317449">Evidence-based software engineering</a>. <cite>ICSE 2004</cite>.</li>
+              </ul>
+            </div>
+          </details>
+          <p class="slides"><a href="pdfs/lecture-38-justifying-an-agentic-engineering-workflow.pdf">Slides (PDF)</a> · <a href="lectures/lecture-38-justifying-an-agentic-engineering-workflow.tex">TeX</a></p>
+        </td></tr>
+      </tbody>
+      <tbody>
+        <tr><th scope="rowgroup" colspan="4">Project presentations</th></tr>
+        <tr><td><time datetime="2027-05-10">5/10/27</time> (Mon)</td><td>15</td><td></td><td>Presentations</td></tr>
+        <tr><td><time datetime="2027-05-12">5/12/27</time> (Wed)</td><td>15</td><td></td><td>Presentations</td></tr>
+        <tr><td><time datetime="2027-05-14">5/14/27</time> (Fri)</td><td>15</td><td></td><td>Presentations</td></tr>
+      </tbody>
+    </table>
+  </main>
+</body>
+</html>
