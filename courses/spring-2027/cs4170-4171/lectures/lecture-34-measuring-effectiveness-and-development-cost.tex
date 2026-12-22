@@ -1,5 +1,7 @@
 \documentclass[aspectratio=169]{beamer}
 \input{../../../fall-2026/common/preamble.tex}
+\usepackage{tikz}
+\newcommand{\slidesource}[2]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=south west,inner sep=0pt,text width=\dimexpr\paperwidth-1.7in\relax,font=\scriptsize,text=DeckMuted] at ([xshift=0.55in,yshift=0.13in]current page.south west) {#1: #2};\end{tikzpicture}}
 
 \coursenumber{CSC 4170}
 \coursetitle{Agentic Software Development}
@@ -28,67 +30,59 @@
 \sectionframe{Part 1: Quality measures}
 % ============================================================
 
-\begin{frame}{Correctness}
+\begin{frame}[t]{Correctness}
   \begin{itemize}
-    \item Independent acceptance rate.
-    \item Residual defects.
+    \item \textbf{Independent acceptance rate.} The share of changes that pass checks the agent never saw.
+    \item \textbf{Residual defects.} Defects found later, by reviewers, users, or extra testing.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{MAGE §6.3}
 \end{frame}
 
-\begin{frame}{Maintainability}
+\begin{frame}[t]{Maintainability}
   \begin{itemize}
-    \item Change complexity.
-    \item Reviewer assessments.
+    \item \textbf{Change complexity.} Diff size, files touched, and complexity added.
+    \item \textbf{Reviewer assessments.} Structured reviewer ratings of readability and fit with the codebase.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
 \end{frame}
 
-\begin{frame}{Security}
+\begin{frame}[t]{Security}
   \begin{itemize}
-    \item Introduced vulnerabilities.
-    \item Dependency risks.
+    \item \textbf{Introduced vulnerabilities.} Scan agent changes for new vulnerabilities, which the developer may not notice.
+    \item \textbf{Dependency risks.} New packages, including hallucinated or look-alike names, widen the attack surface.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Sources}{Perry et al. (2023); Spracklen et al. (2025)}
 \end{frame}
 
 % ============================================================
 \sectionframe{Part 2: Resource measures}
 % ============================================================
 
-\begin{frame}{Human effort}
+\begin{frame}[t]{Human effort}
   \begin{itemize}
-    \item Review time.
-    \item Interventions.
+    \item \textbf{Review time.} Minutes engineers spend reading and correcting agent output.
+    \item \textbf{Interventions.} How often a person had to step in, and why.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Sources}{Forsgren et al. (2021); Peng et al. (2023)}
 \end{frame}
 
-\begin{frame}{Computational cost}
+\begin{frame}[t]{Computational cost}
   \begin{itemize}
-    \item Token usage and runtime.
-    \item Cost per accepted change.
+    \item \textbf{Token usage and runtime.} Tokens in and out, plus wall-clock time for each run.
+    \item \textbf{Cost per accepted change.} Divide total cost by the number of changes accepted, not the number attempted.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{MAGE App. B.4}
 \end{frame}
 
-\begin{frame}{Pilot measurement}
+\begin{frame}[t]{Pilot measurement}
   \begin{itemize}
-    \item Cost-per-task estimates.
-    \item Budgets for repeated runs.
+    \item \textbf{Cost-per-task estimates.} Run a few tasks first to measure what one task costs.
+    \item \textbf{Budgets for repeated runs.} Multiply by tasks, workflows, and repetitions before committing to the full study.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
 \end{frame}
 
-\begin{frame}{Example or Activity}
+\begin{frame}{Suggested Activity}
   \begin{activity}
-    Add a worked example, agent transcript, or in-class exercise here.
+    Instrument one workflow on three tasks, logging tokens, run time, review minutes, and interventions. Compute the cost per accepted change and project the cost of the full experiment.
   \end{activity}
 \end{frame}
 
@@ -99,6 +93,14 @@
     \item MAGE App. B.4 \href{https://davisjam.github.io/model-based-agentic-software-engineering/book/mage-book/appendix-b-measuring-mage.html}{Measuring MAGE}
     \item Forsgren et al. (2021). \href{https://doi.org/10.1145/3454122.3454124}{The SPACE of Developer Productivity}. \emph{ACM Queue}.
     \item Peng et al. (2023). \href{https://arxiv.org/abs/2302.06590}{The Impact of AI on Developer Productivity: Evidence from GitHub Copilot}. \emph{arXiv:2302.06590}.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Also Cited on These Slides}
+  \small
+  \begin{itemize}
+    \item Perry et al. (2023). \href{https://doi.org/10.1145/3576915.3623157}{Do Users Write More Insecure Code with AI Assistants?} \emph{ACM CCS 2023}.
+    \item Spracklen et al. (2025). \href{https://arxiv.org/abs/2406.10279}{We Have a Package for You! A Comprehensive Analysis of Package Hallucinations by Code Generating LLMs}. \emph{USENIX Security 2025}.
   \end{itemize}
 \end{frame}
 

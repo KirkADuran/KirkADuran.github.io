@@ -1,5 +1,7 @@
 \documentclass[aspectratio=169]{beamer}
 \input{../../../fall-2026/common/preamble.tex}
+\usepackage{tikz}
+\newcommand{\slidesource}[2]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=south west,inner sep=0pt,text width=\dimexpr\paperwidth-1.7in\relax,font=\scriptsize,text=DeckMuted] at ([xshift=0.55in,yshift=0.13in]current page.south west) {#1: #2};\end{tikzpicture}}
 
 \coursenumber{CSC 4170}
 \coursetitle{Agentic Software Development}
@@ -28,67 +30,59 @@
 \sectionframe{Part 1: Enforceable constraints}
 % ============================================================
 
-\begin{frame}{Syntax and types}
+\begin{frame}[t]{Syntax and types}
   \begin{itemize}
-    \item Parsing.
-    \item Type checking.
+    \item \textbf{Parsing.} Code that does not parse is rejected before anything else runs.
+    \item \textbf{Type checking.} A type checker rules out whole classes of mistakes on every change, at no review cost.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{MAGE §4.1}
 \end{frame}
 
-\begin{frame}{Architecture}
+\begin{frame}[t]{Architecture}
   \begin{itemize}
-    \item Forbidden imports.
-    \item Dependency direction.
+    \item \textbf{Forbidden imports.} Rules such as “the interface layer never imports the database layer” can be checked mechanically.
+    \item \textbf{Dependency direction.} Checks keep dependencies pointing one way between layers.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{MAGE §4.3}
 \end{frame}
 
-\begin{frame}{Static analysis}
+\begin{frame}[t]{Static analysis}
   \begin{itemize}
-    \item Linters.
-    \item Security scanners.
+    \item \textbf{Linters.} Linters flag error-prone patterns and style drift.
+    \item \textbf{Security scanners.} Scanners look for injection risks, unsafe calls, and leaked secrets.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{Bessey et al. (2010)}
 \end{frame}
 
 % ============================================================
 \sectionframe{Part 2: Enforcement points}
 % ============================================================
 
-\begin{frame}{Local checks}
+\begin{frame}[t]{Local checks}
   \begin{itemize}
-    \item Formatters.
-    \item Pre-commit hooks.
+    \item \textbf{Formatters.} Automatic formatting takes style out of code review entirely.
+    \item \textbf{Pre-commit hooks.} Hooks run checks before a commit is created, on the developer's or the agent's machine.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
 \end{frame}
 
-\begin{frame}{Shared checks}
+\begin{frame}[t]{Shared checks}
   \begin{itemize}
-    \item Required CI jobs.
-    \item Merge restrictions.
+    \item \textbf{Required CI jobs.} The same checks run on a server for every change, whoever wrote it.
+    \item \textbf{Merge restrictions.} Branch rules block a merge until the required checks pass.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
 \end{frame}
 
-\begin{frame}{Agent-time checks}
+\begin{frame}[t]{Agent-time checks}
   \begin{itemize}
-    \item Checks after each edit.
-    \item Blocked actions.
+    \item \textbf{Checks after each edit.} Fast checks run automatically after each agent edit, and the result goes back to the agent.
+    \item \textbf{Blocked actions.} Some commands and paths are refused outright instead of being reviewed later.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{Tan (2026), ch. 9}
 \end{frame}
 
-\begin{frame}{Example or Activity}
+\begin{frame}{Suggested Activity}
   \begin{activity}
-    Add a worked example, agent transcript, or in-class exercise here.
+    Write one architecture rule for a course repository as an automated check. Then give an agent a task that tempts it to break the rule, and record what the check reports and how the agent responds.
   \end{activity}
 \end{frame}
 
@@ -98,6 +92,13 @@
     \item MAGE §4.1 \href{https://davisjam.github.io/model-based-agentic-software-engineering/book/mage-book/4.1-from-engineering-models-to-enforcement.html}{From Engineering Models to Enforcement}
     \item MAGE §4.3 \href{https://davisjam.github.io/model-based-agentic-software-engineering/book/mage-book/4.3-where-obligations-can-be-enforced.html}{Where Requirements Can Be Enforced}
     \item Bessey et al. (2010). \href{https://doi.org/10.1145/1646353.1646374}{A few billion lines of code later: using static analysis to find bugs in the real world}. \emph{Communications of the ACM}.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Also Cited on These Slides}
+  \small
+  \begin{itemize}
+    \item \textsc{practitioner}: Tan (2026). \href{https://github.com/cursor/plugins/blob/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack/docs/guide/09-make-it-yours.md\#fix-the-environment-with-correct}{Fix the environment}. \emph{pstack guide, ch. 9}. Ranks fixes for repeated agent mistakes: architecture, then types and lint or CI checks, then tests, then written rules.
   \end{itemize}
 \end{frame}
 

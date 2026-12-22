@@ -1,5 +1,7 @@
 \documentclass[aspectratio=169]{beamer}
 \input{../../../fall-2026/common/preamble.tex}
+\usepackage{tikz}
+\newcommand{\slidesource}[2]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=south west,inner sep=0pt,text width=\dimexpr\paperwidth-1.7in\relax,font=\scriptsize,text=DeckMuted] at ([xshift=0.55in,yshift=0.13in]current page.south west) {#1: #2};\end{tikzpicture}}
 
 \coursenumber{CSC 4170}
 \coursetitle{Agentic Software Development}
@@ -28,67 +30,58 @@
 \sectionframe{Part 1: Test scope}
 % ============================================================
 
-\begin{frame}{Unit tests}
+\begin{frame}[t]{Unit tests}
   \begin{itemize}
-    \item Isolated logic.
-    \item Test doubles.
+    \item \textbf{Isolated logic.} Fast tests of one function or class, with no network, disk, or clock.
+    \item \textbf{Test doubles.} Stubs and mocks stand in for real dependencies but can drift away from them.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{Fowler (2012)}
 \end{frame}
 
-\begin{frame}{Integration tests}
+\begin{frame}[t]{Integration tests}
   \begin{itemize}
-    \item Persistence.
-    \item Service contracts.
+    \item \textbf{Persistence.} Tests against a real database catch query, migration, and transaction errors.
+    \item \textbf{Service contracts.} Contract tests check that a service still returns what its callers expect.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
 \end{frame}
 
-\begin{frame}{End-to-end tests}
+\begin{frame}[t]{End-to-end tests}
   \begin{itemize}
-    \item User workflows.
-    \item Slow and brittle checks.
+    \item \textbf{User workflows.} Drive the whole system through its interface, the way a user would.
+    \item \textbf{Slow and brittle checks.} Keep them few, because they are slow and break when unrelated details change.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{Fowler (2012)}
 \end{frame}
 
 % ============================================================
 \sectionframe{Part 2: Regression protection}
 % ============================================================
 
-\begin{frame}{Defect reproduction}
+\begin{frame}[t]{Defect reproduction}
   \begin{itemize}
-    \item Minimal failing case.
-    \item Initial state.
+    \item \textbf{Minimal failing case.} Reduce the bug report to the smallest input that still fails.
+    \item \textbf{Initial state.} Record the data and configuration the failure depends on.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
 \end{frame}
 
-\begin{frame}{Fix validation}
+\begin{frame}[t]{Fix validation}
   \begin{itemize}
-    \item Failure before repair.
-    \item Success after repair.
+    \item \textbf{Failure before repair.} Confirm the new test fails on the unfixed code; a test that already passes proves nothing.
+    \item \textbf{Success after repair.} Then confirm it passes with the fix, and keep it in the suite.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
 \end{frame}
 
-\begin{frame}{Suite maintenance}
+\begin{frame}[t]{Suite maintenance}
   \begin{itemize}
-    \item Test selection.
-    \item Obsolete tests.
+    \item \textbf{Test selection.} When the full suite is slow, run the tests affected by the change first.
+    \item \textbf{Obsolete tests.} Update or delete tests for removed behavior instead of leaving them failing or skipped.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Sources}{Yoo \& Harman (2012); MAGE App. A.6}
 \end{frame}
 
-\begin{frame}{Example or Activity}
+\begin{frame}{Suggested Activity}
   \begin{activity}
-    Add a worked example, agent transcript, or in-class exercise here.
+    Give groups a bug report against a course application. Each group writes a test that fails before the fix, has an agent repair the bug, and shows the test failing on the old commit and passing on the new one.
   \end{activity}
 \end{frame}
 
@@ -97,6 +90,13 @@
   \begin{itemize}
     \item MAGE App. A.6 \href{https://davisjam.github.io/model-based-agentic-software-engineering/book/mage-book/appendix-a-model-based-test-selection.html}{Blueprint: Model-Based Regression-Test Selection}
     \item Yoo \& Harman (2012). \href{https://doi.org/10.1002/stvr.430}{Regression testing minimization, selection and prioritization: a survey}. \emph{Software Testing, Verification and Reliability}.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Also Cited on These Slides}
+  \small
+  \begin{itemize}
+    \item \textsc{practitioner}: Fowler (2012). \href{https://martinfowler.com/bliki/TestPyramid.html}{Test Pyramid}. \emph{martinfowler.com}.
   \end{itemize}
 \end{frame}
 

@@ -1,5 +1,7 @@
 \documentclass[aspectratio=169]{beamer}
 \input{../../../fall-2026/common/preamble.tex}
+\usepackage{tikz}
+\newcommand{\slidesource}[2]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=south west,inner sep=0pt,text width=\dimexpr\paperwidth-1.7in\relax,font=\scriptsize,text=DeckMuted] at ([xshift=0.55in,yshift=0.13in]current page.south west) {#1: #2};\end{tikzpicture}}
 
 \coursenumber{CSC 4170}
 \coursetitle{Agentic Software Development}
@@ -28,67 +30,58 @@
 \sectionframe{Part 1: Repair loop}
 % ============================================================
 
-\begin{frame}{Diagnosis}
+\begin{frame}[t]{Diagnosis}
   \begin{itemize}
-    \item Failing trace.
-    \item Fault localization.
+    \item \textbf{Failing trace.} The minimized failing input and its stack trace show where behavior goes wrong.
+    \item \textbf{Fault localization.} Statements that run mostly in failing tests are the likeliest places for the fault.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
 \end{frame}
 
-\begin{frame}{Patch generation}
+\begin{frame}[t]{Patch generation}
   \begin{itemize}
-    \item Candidate fixes.
-    \item Change limits.
+    \item \textbf{Candidate fixes.} The agent proposes one or more edits aimed at the failing behavior.
+    \item \textbf{Change limits.} Limit the files and lines it may touch, so a fix cannot turn into a rewrite.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{Le Goues et al. (2012)}
 \end{frame}
 
-\begin{frame}{Iteration}
+\begin{frame}[t]{Iteration}
   \begin{itemize}
-    \item Feeding results back.
-    \item Attempt limits.
+    \item \textbf{Feeding results back.} Test output from each attempt becomes context for the next attempt.
+    \item \textbf{Attempt limits.} Stop after a fixed number of tries and hand the evidence to a person.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{Shinn et al. (2023)}
 \end{frame}
 
 % ============================================================
 \sectionframe{Part 2: Repair validation}
 % ============================================================
 
-\begin{frame}{Overfitting}
+\begin{frame}[t]{Overfitting}
   \begin{itemize}
-    \item Special cases.
-    \item Weakened assertions.
+    \item \textbf{Special cases.} A patch that checks for the exact failing input passes the test and fixes nothing.
+    \item \textbf{Weakened assertions.} Editing the test instead of the code makes the failure disappear without repairing anything.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{Smith et al. (2015)}
 \end{frame}
 
-\begin{frame}{Generalization}
+\begin{frame}[t]{Generalization}
   \begin{itemize}
-    \item Fresh inputs.
-    \item Regression suite.
+    \item \textbf{Fresh inputs.} Run newly generated inputs that the patch never saw.
+    \item \textbf{Regression suite.} The full existing suite must still pass after the fix.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
 \end{frame}
 
-\begin{frame}{Patch review}
+\begin{frame}[t]{Patch review}
   \begin{itemize}
-    \item Minimal diffs.
-    \item Root-cause explanations.
+    \item \textbf{Minimal diffs.} Small patches are easier to review and less likely to change unrelated behavior.
+    \item \textbf{Root-cause explanations.} Ask why the bug happened, and check that the patch addresses that cause.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
 \end{frame}
 
-\begin{frame}{Example or Activity}
+\begin{frame}{Suggested Activity}
   \begin{activity}
-    Add a worked example, agent transcript, or in-class exercise here.
+    Give an agent a counterexample from a property-based test and let it repair the code. Then run freshly generated inputs and read the patch for special cases or test edits.
   \end{activity}
 \end{frame}
 
@@ -97,6 +90,13 @@
   \begin{itemize}
     \item Le Goues et al. (2012). \href{https://doi.org/10.1109/TSE.2011.104}{GenProg: A Generic Method for Automatic Software Repair}. \emph{IEEE Transactions on Software Engineering}.
     \item Smith et al. (2015). \href{https://doi.org/10.1145/2786805.2786825}{Is the cure worse than the disease? Overfitting in automated program repair}. \emph{ESEC/FSE 2015}.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Also Cited on These Slides}
+  \small
+  \begin{itemize}
+    \item Shinn et al. (2023). \href{https://arxiv.org/abs/2303.11366}{Reflexion: Language Agents with Verbal Reinforcement Learning}. \emph{NeurIPS 2023}.
   \end{itemize}
 \end{frame}
 

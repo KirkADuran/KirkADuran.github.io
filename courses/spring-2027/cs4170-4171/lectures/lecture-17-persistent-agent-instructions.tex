@@ -1,5 +1,7 @@
 \documentclass[aspectratio=169]{beamer}
 \input{../../../fall-2026/common/preamble.tex}
+\usepackage{tikz}
+\newcommand{\slidesource}[2]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=south west,inner sep=0pt,text width=\dimexpr\paperwidth-1.7in\relax,font=\scriptsize,text=DeckMuted] at ([xshift=0.55in,yshift=0.13in]current page.south west) {#1: #2};\end{tikzpicture}}
 
 \coursenumber{CSC 4170}
 \coursetitle{Agentic Software Development}
@@ -28,67 +30,57 @@
 \sectionframe{Part 1: Instruction scope}
 % ============================================================
 
-\begin{frame}{Repository guidance}
+\begin{frame}[t]{Repository guidance}
   \begin{itemize}
-    \item Instruction files.
-    \item Build and test commands.
+    \item \textbf{Instruction files.} Files in the repository that agents read at the start of every session.
+    \item \textbf{Build and test commands.} The most useful content is often how to build, test, and lint the project.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Sources}{Chatlatanagulchai et al. (2025); MAGE §3.1}
 \end{frame}
 
-\begin{frame}{Local conventions}
+\begin{frame}[t]{Local conventions}
   \begin{itemize}
-    \item Directory rules.
-    \item Module-specific constraints.
+    \item \textbf{Directory rules.} Instruction files in subdirectories add rules that apply only there.
+    \item \textbf{Module-specific constraints.} One module may need its own rules, such as never logging personal data.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
 \end{frame}
 
-\begin{frame}{Personal and organizational guidance}
+\begin{frame}[t]{Personal and organizational guidance}
   \begin{itemize}
-    \item User-level preferences.
-    \item Team-wide policies.
+    \item \textbf{User-level preferences.} Individual developers keep preferences that apply across all their projects.
+    \item \textbf{Team-wide policies.} Organizations distribute rules that every repository inherits.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
 \end{frame}
 
 % ============================================================
 \sectionframe{Part 2: Instruction design}
 % ============================================================
 
-\begin{frame}{Durable guidance}
+\begin{frame}[t]{Durable guidance}
   \begin{itemize}
-    \item Architectural rules.
-    \item Coding conventions.
+    \item \textbf{Architectural rules.} Rules that hold for months, such as layer boundaries.
+    \item \textbf{Coding conventions.} Naming, error-handling, and testing patterns the project already follows.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{Mohsenimofidi et al. (2025)}
 \end{frame}
 
-\begin{frame}{Task context}
+\begin{frame}[t]{Task context}
   \begin{itemize}
-    \item Temporary exceptions.
-    \item Task-specific goals.
+    \item \textbf{Temporary exceptions.} An exception for one task belongs in that task, not in the permanent instructions.
+    \item \textbf{Task-specific goals.} The goal and scope of this change, stated in the request.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
 \end{frame}
 
-\begin{frame}{Writing style}
+\begin{frame}[t]{Writing style}
   \begin{itemize}
-    \item Specific, checkable rules.
-    \item Examples over adjectives.
+    \item \textbf{Specific, checkable rules.} “Run the unit tests before finishing” works better than “be careful”.
+    \item \textbf{Examples over adjectives.} A short code example shows a convention more clearly than a description.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
 \end{frame}
 
-\begin{frame}{Example or Activity}
+\begin{frame}{Suggested Activity}
   \begin{activity}
-    Add a worked example, agent transcript, or in-class exercise here.
+    Write an instruction file for a course repository that covers build, test, and two architectural rules. Swap files with another group, run an agent on the same task with each file, and compare the diffs.
   \end{activity}
 \end{frame}
 

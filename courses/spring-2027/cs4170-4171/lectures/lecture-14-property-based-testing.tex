@@ -1,5 +1,7 @@
 \documentclass[aspectratio=169]{beamer}
 \input{../../../fall-2026/common/preamble.tex}
+\usepackage{tikz}
+\newcommand{\slidesource}[2]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=south west,inner sep=0pt,text width=\dimexpr\paperwidth-1.7in\relax,font=\scriptsize,text=DeckMuted] at ([xshift=0.55in,yshift=0.13in]current page.south west) {#1: #2};\end{tikzpicture}}
 
 \coursenumber{CSC 4170}
 \coursetitle{Agentic Software Development}
@@ -20,7 +22,7 @@
   \end{itemize}
   \vspace{0.1in}
   \begin{keyidea}
-    Testing rules the code should always obey, such as "sorting never loses items," against thousands of automatically generated inputs.
+    Testing rules the code should always obey, such as \textbackslash\{\}"sorting never loses items,\textbackslash\{\}" against thousands of automatically generated inputs.
   \end{keyidea}
 \end{frame}
 
@@ -28,67 +30,59 @@
 \sectionframe{Part 1: Properties}
 % ============================================================
 
-\begin{frame}{Invariants}
+\begin{frame}[t]{Invariants}
   \begin{itemize}
-    \item Range constraints.
-    \item Conservation laws.
+    \item \textbf{Range constraints.} Outputs stay within bounds, such as a percentage between 0 and 100.
+    \item \textbf{Conservation laws.} Some quantity is preserved, such as the total money across accounts after a transfer.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
 \end{frame}
 
-\begin{frame}{Relations}
+\begin{frame}[t]{Relations}
   \begin{itemize}
-    \item Round trips.
-    \item Idempotence.
+    \item \textbf{Round trips.} Decoding an encoded value gives back the original.
+    \item \textbf{Idempotence.} Applying an operation twice gives the same result as applying it once.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{Claessen \& Hughes (2000)}
 \end{frame}
 
-\begin{frame}{Finding properties}
+\begin{frame}[t]{Finding properties}
   \begin{itemize}
-    \item From specifications.
-    \item Reviewing agent-proposed properties.
+    \item \textbf{From specifications.} Requirements and contracts often state properties directly.
+    \item \textbf{Reviewing agent-proposed properties.} Agents can propose properties, but a weak or wrong property passes just as easily as a good one.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{Goldstein et al. (2024)}
 \end{frame}
 
 % ============================================================
 \sectionframe{Part 2: Input generation}
 % ============================================================
 
-\begin{frame}{Data domains}
+\begin{frame}[t]{Data domains}
   \begin{itemize}
-    \item Valid inputs.
-    \item Boundary distributions.
+    \item \textbf{Valid inputs.} A generator describes the whole space of inputs instead of listing examples.
+    \item \textbf{Boundary distributions.} Good generators favor empty, extreme, and unusual values.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{MacIver et al. (2019)}
 \end{frame}
 
-\begin{frame}{Stateful generators}
+\begin{frame}[t]{Stateful generators}
   \begin{itemize}
-    \item Operation sequences.
-    \item Preconditions.
+    \item \textbf{Operation sequences.} Generate random sequences of calls against an object or service.
+    \item \textbf{Preconditions.} Generate only calls that are legal in the current state.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
 \end{frame}
 
-\begin{frame}{Generator quality}
+\begin{frame}[t]{Generator quality}
   \begin{itemize}
-    \item Distribution of generated inputs.
-    \item Rejected invalid inputs.
+    \item \textbf{Distribution of generated inputs.} Measure what the generator actually produces; many produce mostly trivial cases.
+    \item \textbf{Rejected invalid inputs.} Throwing away too many generated inputs wastes runs and leaves parts of the domain untested.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{Goldstein et al. (2024)}
 \end{frame}
 
-\begin{frame}{Example or Activity}
+\begin{frame}{Suggested Activity}
   \begin{activity}
-    Add a worked example, agent transcript, or in-class exercise here.
+    Write two properties for a function an agent implemented: one round trip and one invariant. Run them with a property-based testing library, then inspect the smallest failing example it reports.
   \end{activity}
 \end{frame}
 
@@ -97,6 +91,13 @@
   \begin{itemize}
     \item Claessen \& Hughes (2000). \href{https://doi.org/10.1145/351240.351266}{QuickCheck: a lightweight tool for random testing of Haskell programs}. \emph{ICFP 2000}.
     \item MacIver et al. (2019). \href{https://doi.org/10.21105/joss.01891}{Hypothesis: A new approach to property-based testing}. \emph{Journal of Open Source Software}.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Also Cited on These Slides}
+  \small
+  \begin{itemize}
+    \item Goldstein et al. (2024). \href{https://doi.org/10.1145/3597503.3639581}{Property-Based Testing in Practice}. \emph{ICSE 2024}.
   \end{itemize}
 \end{frame}
 

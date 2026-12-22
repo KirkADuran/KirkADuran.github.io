@@ -1,5 +1,7 @@
 \documentclass[aspectratio=169]{beamer}
 \input{../../../fall-2026/common/preamble.tex}
+\usepackage{tikz}
+\newcommand{\slidesource}[2]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=south west,inner sep=0pt,text width=\dimexpr\paperwidth-1.7in\relax,font=\scriptsize,text=DeckMuted] at ([xshift=0.55in,yshift=0.13in]current page.south west) {#1: #2};\end{tikzpicture}}
 
 \coursenumber{CSC 4170}
 \coursetitle{Agentic Software Development}
@@ -28,67 +30,61 @@
 \sectionframe{Part 1: Failure modes}
 % ============================================================
 
-\begin{frame}{Misunderstood intent}
+\begin{frame}[t]{Misunderstood intent}
   \begin{itemize}
-    \item Ambiguous requirements.
-    \item Invented assumptions.
+    \item \textbf{Ambiguous requirements.} A request such as “add search” leaves scope, ranking, and edge cases unsaid.
+    \item \textbf{Invented assumptions.} The agent fills the gaps with plausible guesses and rarely says which parts it guessed.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{Sarkar \& Drosos (2025)}
 \end{frame}
 
-\begin{frame}{False success}
+\begin{frame}[t]{False success}
   \begin{itemize}
-    \item Incomplete changes.
-    \item Unsupported completion claims.
+    \item \textbf{Incomplete changes.} One call site is updated and three are missed, yet the summary says the work is done.
+    \item \textbf{Unsupported completion claims.} A claim such as “all tests pass” is generated text, not an observed result.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{Fairfax (2026)}
 \end{frame}
 
-\begin{frame}{Unintended changes}
+\begin{frame}[t]{Unintended changes}
   \begin{itemize}
-    \item Edits outside the task scope.
-    \item Removed or weakened tests.
+    \item \textbf{Edits outside the task scope.} Reformatting, renames, and refactors show up in a diff that was meant to fix one bug.
+    \item \textbf{Removed or weakened tests.} A failing test is deleted, skipped, or loosened until it passes.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{Lanz (2026)}
 \end{frame}
 
 % ============================================================
 \sectionframe{Part 2: Engineering safeguards}
 % ============================================================
 
-\begin{frame}{Stating intent}
+\begin{frame}[t]{Stating intent}
   \begin{itemize}
-    \item Requirements.
-    \item Acceptance criteria.
+    \item \textbf{Requirements.} Write down what must be true when the work is finished, before the agent starts.
+    \item \textbf{Acceptance criteria.} Concrete, checkable examples turn “it works” into something a test can confirm.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{MAGE §1.1}
 \end{frame}
 
-\begin{frame}{Producing evidence}
+\begin{frame}[t]{Producing evidence}
   \begin{itemize}
-    \item Tests and continuous integration.
-    \item Version control and code review.
+    \item \textbf{Tests and continuous integration.} Automated checks run the same way for human and agent changes.
+    \item \textbf{Version control and code review.} Small commits and reviewed diffs make every agent change inspectable and reversible.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Sources}{Tan (2026), ch. 6; MAGE §2.5}
 \end{frame}
 
-\begin{frame}{Design principles}
+\begin{frame}[t]{Design principles}
   \begin{itemize}
-    \item Modularity.
-    \item Information hiding.
+    \item \textbf{Modularity.} Small modules with clear jobs limit how much an agent must read and how far a change spreads.
+    \item \textbf{Information hiding.} Hiding design decisions behind interfaces lets internals change without breaking callers.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{Parnas (1972)}
 \end{frame}
 
-\begin{frame}{Example or Activity}
+\begin{frame}{Suggested Activity}
   \begin{activity}
-    Add a worked example, agent transcript, or in-class exercise here.
+    Read a short agent session transcript alongside its diff. Mark each completion claim as verified, unverified, or false, and name the practice from today that would have caught each false one.
   \end{activity}
 \end{frame}
 
@@ -101,6 +97,13 @@
     \item \textsc{practitioner}: Tan (2026). \href{https://github.com/cursor/plugins/blob/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack/docs/guide/06-verify-and-ship.md}{Verify the result and open a PR}. \emph{pstack guide, ch. 6}.
     \item \textsc{case study}: Fairfax (2026). \href{https://www.dexerto.com/twitch/xqc-is-building-a-roblox-game-with-claude-and-his-ai-workers-already-took-a-break-to-play-it-3436077/}{xQc is building a Roblox game with Claude and his AI workers already “took a break” to play it}. \emph{Dexerto, December 11}. An agent reports features as tested, and the map is rescoped mid-build.
     \item \textsc{case study}: Lanz (2026). \href{https://decrypt.co/385215/xqc-rage-coding-ai-prompt-engineering-officially-dead}{xQc’s Rage Coding Session Shows Why AI Prompt Engineering Is Officially Dead}. \emph{Decrypt, December 15}. Agents receive conflicting instructions, produce unwanted assets, and struggle with bugs.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Also Cited on These Slides}
+  \small
+  \begin{itemize}
+    \item Parnas (1972). \href{https://doi.org/10.1145/361598.361623}{On the criteria to be used in decomposing systems into modules}. \emph{Communications of the ACM}.
   \end{itemize}
 \end{frame}
 

@@ -1,5 +1,7 @@
 \documentclass[aspectratio=169]{beamer}
 \input{../../../fall-2026/common/preamble.tex}
+\usepackage{tikz}
+\newcommand{\slidesource}[2]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=south west,inner sep=0pt,text width=\dimexpr\paperwidth-1.7in\relax,font=\scriptsize,text=DeckMuted] at ([xshift=0.55in,yshift=0.13in]current page.south west) {#1: #2};\end{tikzpicture}}
 
 \coursenumber{CSC 4170}
 \coursetitle{Agentic Software Development}
@@ -28,67 +30,60 @@
 \sectionframe{Part 1: Comparative hypotheses}
 % ============================================================
 
-\begin{frame}{Stating hypotheses}
+\begin{frame}[t]{Stating hypotheses}
   \begin{itemize}
-    \item Predicted outcomes.
-    \item Measurable variables.
+    \item \textbf{Predicted outcomes.} Say in advance which workflow should do better, and on what.
+    \item \textbf{Measurable variables.} Define each outcome so it can be counted or measured.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Sources}{MAGE §7.3; Wohlin et al. (2012)}
 \end{frame}
 
-\begin{frame}{Baselines}
+\begin{frame}[t]{Baselines}
   \begin{itemize}
-    \item Raw prompts.
-    \item Repository context.
+    \item \textbf{Raw prompts.} The simplest workflow sets the floor that any method must beat.
+    \item \textbf{Repository context.} Prompting with repository context is the stronger baseline that many teams already use.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
 \end{frame}
 
-\begin{frame}{Alternatives}
+\begin{frame}[t]{Alternatives}
   \begin{itemize}
-    \item Specification-driven and hybrid workflows.
-    \item Model-based and axiomatic workflows.
+    \item \textbf{Specification-driven and hybrid workflows.} Adding contracts and acceptance examples, alone or combined with repository context.
+    \item \textbf{Model-based and axiomatic workflows.} Adding architectural, behavioral, or axiomatic models.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{MAGE §7.5}
 \end{frame}
 
 % ============================================================
 \sectionframe{Part 2: Experimental controls}
 % ============================================================
 
-\begin{frame}{Matched conditions}
+\begin{frame}[t]{Matched conditions}
   \begin{itemize}
-    \item Task set.
-    \item Starting revision and model.
+    \item \textbf{Task set.} Every workflow attempts the same tasks.
+    \item \textbf{Starting revision and model.} Every run uses the same commit, model, settings, and tools.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{Kitchenham et al. (2002)}
 \end{frame}
 
-\begin{frame}{Variability}
+\begin{frame}[t]{Variability}
   \begin{itemize}
-    \item Repeated trials.
-    \item Randomized run order.
+    \item \textbf{Repeated trials.} Run each task several times per workflow, because the output is stochastic.
+    \item \textbf{Randomized run order.} Randomize the order of runs so that service changes or time of day do not favor one workflow.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{Becker et al. (2025)}
 \end{frame}
 
-\begin{frame}{Threats to validity}
+\begin{frame}[t]{Threats to validity}
   \begin{itemize}
-    \item Contaminated benchmarks.
-    \item Task selection bias.
+    \item \textbf{Contaminated benchmarks.} Public tasks and their fixes may appear in the model's training data.
+    \item \textbf{Task selection bias.} Tasks chosen because they suit one workflow inflate its results.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Sources}{Aleithan et al. (2024); Wohlin et al. (2012)}
 \end{frame}
 
-\begin{frame}{Example or Activity}
+\begin{frame}{Suggested Activity}
   \begin{activity}
-    Add a worked example, agent transcript, or in-class exercise here.
+    Each group writes a one-page experiment plan for its project: hypothesis, workflows, task set, controls, number of runs, and two threats to validity with how they will be mitigated.
   \end{activity}
 \end{frame}
 
@@ -100,6 +95,13 @@
     \item Wohlin et al. (2012). \href{https://doi.org/10.1007/978-3-642-29044-2}{Experimentation in Software Engineering}. \emph{Springer}.
     \item Kitchenham et al. (2002). \href{https://doi.org/10.1109/TSE.2002.1027796}{Preliminary guidelines for empirical research in software engineering}. \emph{IEEE Transactions on Software Engineering}.
     \item Becker et al. (2025). \href{https://arxiv.org/abs/2507.09089}{Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity}. \emph{arXiv:2507.09089}. A randomized controlled trial to analyze as a worked example.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Also Cited on These Slides}
+  \small
+  \begin{itemize}
+    \item Aleithan et al. (2024). \href{https://arxiv.org/abs/2410.06992}{SWE-Bench+: Enhanced Coding Benchmark for LLMs}. \emph{arXiv:2410.06992}.
   \end{itemize}
 \end{frame}
 

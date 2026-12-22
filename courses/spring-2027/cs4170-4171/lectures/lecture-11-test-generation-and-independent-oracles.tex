@@ -1,5 +1,7 @@
 \documentclass[aspectratio=169]{beamer}
 \input{../../../fall-2026/common/preamble.tex}
+\usepackage{tikz}
+\newcommand{\slidesource}[2]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=south west,inner sep=0pt,text width=\dimexpr\paperwidth-1.7in\relax,font=\scriptsize,text=DeckMuted] at ([xshift=0.55in,yshift=0.13in]current page.south west) {#1: #2};\end{tikzpicture}}
 
 \coursenumber{CSC 4170}
 \coursetitle{Agentic Software Development}
@@ -28,67 +30,60 @@
 \sectionframe{Part 1: Test construction}
 % ============================================================
 
-\begin{frame}{Input selection}
+\begin{frame}[t]{Input selection}
   \begin{itemize}
-    \item Equivalence classes.
-    \item Boundary values.
+    \item \textbf{Equivalence classes.} Group inputs that should behave the same way and test one from each group.
+    \item \textbf{Boundary values.} Errors cluster at the edges: empty, zero, the maximum, and one past the limit.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
 \end{frame}
 
-\begin{frame}{Expected behavior}
+\begin{frame}[t]{Expected behavior}
   \begin{itemize}
-    \item Acceptance examples.
-    \item Reference outputs.
+    \item \textbf{Acceptance examples.} Examples taken from the requirements state what the user expects to see.
+    \item \textbf{Reference outputs.} Outputs from a trusted source, such as an existing system or a hand calculation.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{MAGE §1.5}
 \end{frame}
 
-\begin{frame}{Agent-generated tests}
+\begin{frame}[t]{Agent-generated tests}
   \begin{itemize}
-    \item Assertions of current behavior.
-    \item Trivial assertions.
+    \item \textbf{Assertions of current behavior.} Tests written by reading the code encode what it does, including its bugs.
+    \item \textbf{Trivial assertions.} Assertions such as “the result is not null” pass without checking anything useful.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{Schäfer et al. (2024)}
 \end{frame}
 
 % ============================================================
 \sectionframe{Part 2: Oracle independence}
 % ============================================================
 
-\begin{frame}{Correlated errors}
+\begin{frame}[t]{Correlated errors}
   \begin{itemize}
-    \item Shared prompts.
-    \item Copied implementation logic.
+    \item \textbf{Shared prompts.} Code and tests generated from the same prompt share the same misunderstanding.
+    \item \textbf{Copied implementation logic.} A test that computes the answer the same way the code does will agree with it, right or wrong.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{MAGE §4.1}
 \end{frame}
 
-\begin{frame}{Independent evidence}
+\begin{frame}[t]{Independent evidence}
   \begin{itemize}
-    \item Held-out cases.
-    \item External specifications.
+    \item \textbf{Held-out cases.} Keep some acceptance cases away from the agent that writes the code.
+    \item \textbf{External specifications.} Derive expected values from the specification or a standard, not from the implementation.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{Barr et al. (2015)}
 \end{frame}
 
-\begin{frame}{Alternative oracles}
+\begin{frame}[t]{Alternative oracles}
   \begin{itemize}
-    \item Differential testing.
-    \item Metamorphic relations.
+    \item \textbf{Differential testing.} Run two independent implementations on the same input and compare their results.
+    \item \textbf{Metamorphic relations.} Check how outputs should relate when inputs change, such as a sorted list staying the same when sorted again.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{Segura et al. (2016)}
 \end{frame}
 
-\begin{frame}{Example or Activity}
+\begin{frame}{Suggested Activity}
   \begin{activity}
-    Add a worked example, agent transcript, or in-class exercise here.
+    An agent writes tests for a function with a planted bug by reading its code, while a group writes tests from the specification alone. Run both suites and compare which one catches the bug, and why.
   \end{activity}
 \end{frame}
 
@@ -99,6 +94,13 @@
     \item MAGE §4.1 \href{https://davisjam.github.io/model-based-agentic-software-engineering/book/mage-book/4.1-from-engineering-models-to-enforcement.html}{From Engineering Models to Enforcement} (the oracle problem and correlated failures)
     \item Barr et al. (2015). \href{https://doi.org/10.1109/TSE.2014.2372785}{The Oracle Problem in Software Testing: A Survey}. \emph{IEEE Transactions on Software Engineering}.
     \item Schäfer et al. (2024). \href{https://doi.org/10.1109/TSE.2023.3334955}{An Empirical Evaluation of Using Large Language Models for Automated Unit Test Generation}. \emph{IEEE Transactions on Software Engineering}.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Also Cited on These Slides}
+  \small
+  \begin{itemize}
+    \item Segura et al. (2016). \href{https://doi.org/10.1109/TSE.2016.2532875}{A Survey on Metamorphic Testing}. \emph{IEEE Transactions on Software Engineering}.
   \end{itemize}
 \end{frame}
 

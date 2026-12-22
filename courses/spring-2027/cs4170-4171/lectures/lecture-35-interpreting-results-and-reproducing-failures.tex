@@ -1,5 +1,7 @@
 \documentclass[aspectratio=169]{beamer}
 \input{../../../fall-2026/common/preamble.tex}
+\usepackage{tikz}
+\newcommand{\slidesource}[2]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=south west,inner sep=0pt,text width=\dimexpr\paperwidth-1.7in\relax,font=\scriptsize,text=DeckMuted] at ([xshift=0.55in,yshift=0.13in]current page.south west) {#1: #2};\end{tikzpicture}}
 
 \coursenumber{CSC 4170}
 \coursetitle{Agentic Software Development}
@@ -28,67 +30,59 @@
 \sectionframe{Part 1: Quantitative comparisons}
 % ============================================================
 
-\begin{frame}{Paired outcomes}
+\begin{frame}[t]{Paired outcomes}
   \begin{itemize}
-    \item Per-task differences.
-    \item Effect sizes.
+    \item \textbf{Per-task differences.} Compare workflows task by task, because differences in task difficulty can swamp differences between workflows.
+    \item \textbf{Effect sizes.} Report how large a difference is, not just whether one exists.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{Arcuri \& Briand (2011)}
 \end{frame}
 
-\begin{frame}{Uncertainty}
+\begin{frame}[t]{Uncertainty}
   \begin{itemize}
-    \item Run-to-run variation.
-    \item Small samples.
+    \item \textbf{Run-to-run variation.} The same workflow on the same task gives different results on different runs.
+    \item \textbf{Small samples.} With few tasks, even a large observed difference can be chance.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
 \end{frame}
 
-\begin{frame}{Statistical tests}
+\begin{frame}[t]{Statistical tests}
   \begin{itemize}
-    \item Paired tests.
-    \item Confidence intervals.
+    \item \textbf{Paired tests.} Tests such as the Wilcoxon signed-rank test suit paired data that is not normally distributed.
+    \item \textbf{Confidence intervals.} Confidence intervals show the range of plausible effect sizes.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{Arcuri \& Briand (2011)}
 \end{frame}
 
 % ============================================================
 \sectionframe{Part 2: Qualitative analysis}
 % ============================================================
 
-\begin{frame}{Failure patterns}
+\begin{frame}[t]{Failure patterns}
   \begin{itemize}
-    \item Trace inspection.
-    \item Defect categories.
+    \item \textbf{Trace inspection.} Read agent transcripts to see where runs went wrong.
+    \item \textbf{Defect categories.} Group failures into categories and count them for each workflow.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{Cemri et al. (2025)}
 \end{frame}
 
-\begin{frame}{Reproducibility}
+\begin{frame}[t]{Reproducibility}
   \begin{itemize}
-    \item Environment records.
-    \item Independent replay.
+    \item \textbf{Environment records.} Record the model, version, settings, tools, and commit for every run.
+    \item \textbf{Independent replay.} Another person reruns the setup and gets comparable results.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
 \end{frame}
 
-\begin{frame}{Reporting}
+\begin{frame}[t]{Reporting}
   \begin{itemize}
-    \item Negative results.
-    \item Shared transcripts and artifacts.
+    \item \textbf{Negative results.} Report what did not work, including the workflows that lost.
+    \item \textbf{Shared transcripts and artifacts.} Publish tasks, transcripts, and scripts so others can check the analysis.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{Ralph et al. (2020)}
 \end{frame}
 
-\begin{frame}{Example or Activity}
+\begin{frame}{Suggested Activity}
   \begin{activity}
-    Add a worked example, agent transcript, or in-class exercise here.
+    Given results from a small comparison of two workflows, groups compute per-task differences, an effect size, and a paired test. Each group then writes a three-sentence conclusion that states its uncertainty.
   \end{activity}
 \end{frame}
 
@@ -96,6 +90,14 @@
   \small
   \begin{itemize}
     \item Arcuri \& Briand (2011). \href{https://doi.org/10.1145/1985793.1985795}{A practical guide for using statistical tests to assess randomized algorithms in software engineering}. \emph{ICSE 2011}.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Also Cited on These Slides}
+  \small
+  \begin{itemize}
+    \item Cemri et al. (2025). \href{https://arxiv.org/abs/2503.13657}{Why Do Multi-Agent LLM Systems Fail?} \emph{arXiv:2503.13657}.
+    \item Ralph et al. (2020). \href{https://arxiv.org/abs/2010.03525}{Empirical Standards for Software Engineering Research}. \emph{arXiv:2010.03525}.
   \end{itemize}
 \end{frame}
 

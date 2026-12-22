@@ -1,5 +1,7 @@
 \documentclass[aspectratio=169]{beamer}
 \input{../../../fall-2026/common/preamble.tex}
+\usepackage{tikz}
+\newcommand{\slidesource}[2]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=south west,inner sep=0pt,text width=\dimexpr\paperwidth-1.7in\relax,font=\scriptsize,text=DeckMuted] at ([xshift=0.55in,yshift=0.13in]current page.south west) {#1: #2};\end{tikzpicture}}
 
 \coursenumber{CSC 4170}
 \coursetitle{Agentic Software Development}
@@ -28,67 +30,58 @@
 \sectionframe{Part 1: Evidence synthesis}
 % ============================================================
 
-\begin{frame}{Comparative claims}
+\begin{frame}[t]{Comparative claims}
   \begin{itemize}
-    \item Measured benefits.
-    \item Observed failures.
+    \item \textbf{Measured benefits.} State what improved, by how much, and on which tasks.
+    \item \textbf{Observed failures.} Include the failures the experiment observed, not just the successes.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{MAGE §8.2}
 \end{frame}
 
-\begin{frame}{Limits of evidence}
+\begin{frame}[t]{Limits of evidence}
   \begin{itemize}
-    \item Task representativeness.
-    \item Confounding factors.
+    \item \textbf{Task representativeness.} Results hold for tasks like the ones tested, not for all software work.
+    \item \textbf{Confounding factors.} Name other explanations, such as a model update between runs.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
 \end{frame}
 
-\begin{frame}{Weighing evidence}
+\begin{frame}[t]{Weighing evidence}
   \begin{itemize}
-    \item Measured versus anecdotal.
-    \item Conflicting results.
+    \item \textbf{Measured versus anecdotal.} Controlled measurements outweigh demos and testimonials.
+    \item \textbf{Conflicting results.} When studies disagree, look for differences in tasks, settings, and participants.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{Kitchenham, Dybå \& Jørgensen (2004)}
 \end{frame}
 
 % ============================================================
 \sectionframe{Part 2: Engineering recommendation}
 % ============================================================
 
-\begin{frame}{Selection rationale}
+\begin{frame}[t]{Selection rationale}
   \begin{itemize}
-    \item Acceptable risk.
-    \item Cost and reliability.
+    \item \textbf{Acceptable risk.} Tie the choice to the risks this project can accept.
+    \item \textbf{Cost and reliability.} Show that the workflow's cost and failure rate fit within the project's limits.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
 \end{frame}
 
-\begin{frame}{Reassessment}
+\begin{frame}[t]{Reassessment}
   \begin{itemize}
-    \item Counterexamples.
-    \item Conditions for changing the decision.
+    \item \textbf{Counterexamples.} Name the result that would show the choice was wrong.
+    \item \textbf{Conditions for changing the decision.} State in advance what change, such as a new model or a new kind of task, triggers a new evaluation.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{MAGE Conclusion}
 \end{frame}
 
-\begin{frame}{Presenting the case}
+\begin{frame}[t]{Presenting the case}
   \begin{itemize}
-    \item Written recommendation.
-    \item Anticipated objections.
+    \item \textbf{Written recommendation.} A short document: the decision, the evidence, the risks, and the conditions.
+    \item \textbf{Anticipated objections.} Answer the strongest objection before someone raises it.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
 \end{frame}
 
-\begin{frame}{Example or Activity}
+\begin{frame}{Suggested Activity}
   \begin{activity}
-    Add a worked example, agent transcript, or in-class exercise here.
+    Draft the one-page workflow recommendation for your project. Exchange drafts with another group, who write the strongest objection they can; revise to answer it before the presentations.
   \end{activity}
 \end{frame}
 

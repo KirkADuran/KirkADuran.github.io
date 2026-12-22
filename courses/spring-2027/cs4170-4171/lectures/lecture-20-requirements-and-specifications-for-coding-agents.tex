@@ -1,5 +1,7 @@
 \documentclass[aspectratio=169]{beamer}
 \input{../../../fall-2026/common/preamble.tex}
+\usepackage{tikz}
+\newcommand{\slidesource}[2]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=south west,inner sep=0pt,text width=\dimexpr\paperwidth-1.7in\relax,font=\scriptsize,text=DeckMuted] at ([xshift=0.55in,yshift=0.13in]current page.south west) {#1: #2};\end{tikzpicture}}
 
 \coursenumber{CSC 4170}
 \coursetitle{Agentic Software Development}
@@ -28,67 +30,58 @@
 \sectionframe{Part 1: Requirements}
 % ============================================================
 
-\begin{frame}{Functional intent}
+\begin{frame}[t]{Functional intent}
   \begin{itemize}
-    \item User goals.
-    \item Observable outcomes.
+    \item \textbf{User goals.} What the user is trying to accomplish, in the user's own terms.
+    \item \textbf{Observable outcomes.} Behavior someone could observe and check, not the internal steps.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{MAGE §1.2}
 \end{frame}
 
-\begin{frame}{Quality constraints}
+\begin{frame}[t]{Quality constraints}
   \begin{itemize}
-    \item Latency targets.
-    \item Reliability requirements.
+    \item \textbf{Latency targets.} For example: search results appear within 200 milliseconds for typical queries.
+    \item \textbf{Reliability requirements.} For example: no data is lost if the process is killed in the middle of a write.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
 \end{frame}
 
-\begin{frame}{Scope limits}
+\begin{frame}[t]{Scope limits}
   \begin{itemize}
-    \item Non-goals.
-    \item Out-of-scope changes.
+    \item \textbf{Non-goals.} State what the change will not do, so the agent does not do it.
+    \item \textbf{Out-of-scope changes.} Name the files and features that must stay untouched.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
 \end{frame}
 
 % ============================================================
 \sectionframe{Part 2: Specification precision}
 % ============================================================
 
-\begin{frame}{Ambiguity}
+\begin{frame}[t]{Ambiguity}
   \begin{itemize}
-    \item Undefined terms.
-    \item Implicit assumptions.
+    \item \textbf{Undefined terms.} Terms such as “recent” or “active user” need definitions.
+    \item \textbf{Implicit assumptions.} Unstated facts about the environment, such as a single time zone, become hidden requirements.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{Zave \& Jackson (1997)}
 \end{frame}
 
-\begin{frame}{Acceptance criteria}
+\begin{frame}[t]{Acceptance criteria}
   \begin{itemize}
-    \item Positive examples.
-    \item Counterexamples.
+    \item \textbf{Positive examples.} Concrete inputs paired with the outputs they must produce.
+    \item \textbf{Counterexamples.} Cases that must be rejected or handled differently.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{MAGE §1.3}
 \end{frame}
 
-\begin{frame}{Specification review}
+\begin{frame}[t]{Specification review}
   \begin{itemize}
-    \item Clarifying questions.
-    \item Agent critique of a draft.
+    \item \textbf{Clarifying questions.} Ask the agent to list what it would need to know before starting.
+    \item \textbf{Agent critique of a draft.} An agent can point out gaps and contradictions in a draft, but the engineer decides what is required.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
 \end{frame}
 
-\begin{frame}{Example or Activity}
+\begin{frame}{Suggested Activity}
   \begin{activity}
-    Add a worked example, agent transcript, or in-class exercise here.
+    Groups turn a one-line feature request into a specification with non-goals and acceptance examples. An agent then lists its clarifying questions, and the group revises until no question is worth asking.
   \end{activity}
 \end{frame}
 

@@ -1,5 +1,7 @@
 \documentclass[aspectratio=169]{beamer}
 \input{../../../fall-2026/common/preamble.tex}
+\usepackage{tikz}
+\newcommand{\slidesource}[2]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=south west,inner sep=0pt,text width=\dimexpr\paperwidth-1.7in\relax,font=\scriptsize,text=DeckMuted] at ([xshift=0.55in,yshift=0.13in]current page.south west) {#1: #2};\end{tikzpicture}}
 
 \coursenumber{CSC 4170}
 \coursetitle{Agentic Software Development}
@@ -28,67 +30,59 @@
 \sectionframe{Part 1: Structural coverage}
 % ============================================================
 
-\begin{frame}{Execution measures}
+\begin{frame}[t]{Execution measures}
   \begin{itemize}
-    \item Statements.
-    \item Branches.
+    \item \textbf{Statements.} Statement coverage counts the lines the tests run at least once.
+    \item \textbf{Branches.} Branch coverage requires every decision to be taken both ways.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
 \end{frame}
 
-\begin{frame}{Blind spots}
+\begin{frame}[t]{Blind spots}
   \begin{itemize}
-    \item Missing assertions.
-    \item Untested combinations.
+    \item \textbf{Missing assertions.} Code can be fully covered by tests that check nothing about its results.
+    \item \textbf{Untested combinations.} Testing each branch on its own does not test the combinations that fail together.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{Inozemtseva \& Holmes (2014)}
 \end{frame}
 
-\begin{frame}{Coverage targets}
+\begin{frame}[t]{Coverage targets}
   \begin{itemize}
-    \item Thresholds in CI.
-    \item Gaming the metric.
+    \item \textbf{Thresholds in CI.} A minimum coverage percentage can be enforced on every change.
+    \item \textbf{Gaming the metric.} An agent asked to raise coverage may add tests that run code without checking it.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{Inozemtseva \& Holmes (2014)}
 \end{frame}
 
 % ============================================================
 \sectionframe{Part 2: Fault detection}
 % ============================================================
 
-\begin{frame}{Mutation operators}
+\begin{frame}[t]{Mutation operators}
   \begin{itemize}
-    \item Changed comparisons.
-    \item Negated conditions.
+    \item \textbf{Changed comparisons.} Small deliberate faults, such as changing “less than” to “less than or equal”, imitate real mistakes.
+    \item \textbf{Negated conditions.} Flipping a condition checks whether any test notices the logic reversed.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{Jia \& Harman (2011)}
 \end{frame}
 
-\begin{frame}{Mutation outcomes}
+\begin{frame}[t]{Mutation outcomes}
   \begin{itemize}
-    \item Killed mutants.
-    \item Surviving and equivalent mutants.
+    \item \textbf{Killed mutants.} A mutant is killed when at least one test fails on it.
+    \item \textbf{Surviving and equivalent mutants.} A surviving mutant points to a weak test, unless it behaves exactly like the original.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{Jia \& Harman (2011)}
 \end{frame}
 
-\begin{frame}{Using mutation results}
+\begin{frame}[t]{Using mutation results}
   \begin{itemize}
-    \item Strengthening assertions.
-    \item Cost of mutation runs.
+    \item \textbf{Strengthening assertions.} Each surviving mutant suggests a specific assertion to add.
+    \item \textbf{Cost of mutation runs.} Running the suite once per mutant is expensive, so focus on the code that changed.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
 \end{frame}
 
-\begin{frame}{Example or Activity}
+\begin{frame}{Suggested Activity}
   \begin{activity}
-    Add a worked example, agent transcript, or in-class exercise here.
+    Run a mutation testing tool on a module with full line coverage. Each group picks three surviving mutants, explains why the existing tests miss them, and writes the assertions that kill them.
   \end{activity}
 \end{frame}
 

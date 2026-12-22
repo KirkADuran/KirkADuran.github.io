@@ -1,5 +1,7 @@
 \documentclass[aspectratio=169]{beamer}
 \input{../../../fall-2026/common/preamble.tex}
+\usepackage{tikz}
+\newcommand{\slidesource}[2]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=south west,inner sep=0pt,text width=\dimexpr\paperwidth-1.7in\relax,font=\scriptsize,text=DeckMuted] at ([xshift=0.55in,yshift=0.13in]current page.south west) {#1: #2};\end{tikzpicture}}
 
 \coursenumber{CSC 4170}
 \coursetitle{Agentic Software Development}
@@ -28,67 +30,59 @@
 \sectionframe{Part 1: Pipeline design}
 % ============================================================
 
-\begin{frame}{Reproducibility}
+\begin{frame}[t]{Reproducibility}
   \begin{itemize}
-    \item Pinned dependencies.
-    \item Clean environments.
+    \item \textbf{Pinned dependencies.} Exact dependency versions keep a check from passing today and failing tomorrow for reasons unrelated to the code.
+    \item \textbf{Clean environments.} Each run starts from a fresh environment, so leftover state cannot hide a failure.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{Humble \& Farley (2010)}
 \end{frame}
 
-\begin{frame}{Check ordering}
+\begin{frame}[t]{Check ordering}
   \begin{itemize}
-    \item Fast checks.
-    \item Integration checks.
+    \item \textbf{Fast checks.} Cheap checks such as formatting and type checking run first and fail fast.
+    \item \textbf{Integration checks.} Slower tests that need databases or services run only after the cheap checks pass.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
 \end{frame}
 
-\begin{frame}{Pipeline as code}
+\begin{frame}[t]{Pipeline as code}
   \begin{itemize}
-    \item Versioned configuration.
-    \item Reviewed pipeline changes.
+    \item \textbf{Versioned configuration.} The pipeline definition lives in the repository next to the code it checks.
+    \item \textbf{Reviewed pipeline changes.} A change that disables or weakens a check is reviewed like any other change.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{Fowler (n.d.)}
 \end{frame}
 
 % ============================================================
 \sectionframe{Part 2: Failure semantics}
 % ============================================================
 
-\begin{frame}{Outcomes}
+\begin{frame}[t]{Outcomes}
   \begin{itemize}
-    \item Failed checks.
-    \item Skipped checks.
+    \item \textbf{Failed checks.} A failure must stop the change; a pipeline that warns but still merges is only advisory.
+    \item \textbf{Skipped checks.} Many summaries show a skipped check as a pass, so skips need to be visible.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{MAGE §4.2}
 \end{frame}
 
-\begin{frame}{Agent feedback}
+\begin{frame}[t]{Agent feedback}
   \begin{itemize}
-    \item Exit codes.
-    \item Actionable diagnostics.
+    \item \textbf{Exit codes.} Agents act on success and failure signals, so every check must exit with the right code.
+    \item \textbf{Actionable diagnostics.} Messages that name the file, line, and rule give the agent something it can fix.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
 \end{frame}
 
-\begin{frame}{Flaky checks}
+\begin{frame}[t]{Flaky checks}
   \begin{itemize}
-    \item Nondeterministic failures.
-    \item Retries that hide defects.
+    \item \textbf{Nondeterministic failures.} Tests that pass and fail on the same code, often because of timing, test order, or concurrency.
+    \item \textbf{Retries that hide defects.} Rerunning until the build is green teaches people and agents to ignore real failures.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{Luo et al. (2014)}
 \end{frame}
 
-\begin{frame}{Example or Activity}
+\begin{frame}{Suggested Activity}
   \begin{activity}
-    Add a worked example, agent transcript, or in-class exercise here.
+    Break a course pipeline in three ways: a skipped test, a check that warns without failing, and a vague error message. Run an agent against each version and record whether it notices and what it does.
   \end{activity}
 \end{frame}
 
@@ -98,6 +92,13 @@
     \item MAGE §4.2 \href{https://davisjam.github.io/model-based-agentic-software-engineering/book/mage-book/4.2-governance-mechanisms.html}{Governance Mechanisms}
     \item Humble \& Farley (2010). \emph{Continuous Delivery: Reliable Software Releases through Build, Test, and Deployment Automation}. Addison-Wesley.
     \item \textsc{practitioner}: Fowler (n.d.). \href{https://martinfowler.com/articles/continuousIntegration.html}{Continuous Integration}. \emph{martinfowler.com}.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Also Cited on These Slides}
+  \small
+  \begin{itemize}
+    \item Luo et al. (2014). \href{https://doi.org/10.1145/2635868.2635920}{An empirical analysis of flaky tests}. \emph{FSE 2014}.
   \end{itemize}
 \end{frame}
 

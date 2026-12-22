@@ -1,5 +1,7 @@
 \documentclass[aspectratio=169]{beamer}
 \input{../../../fall-2026/common/preamble.tex}
+\usepackage{tikz}
+\newcommand{\slidesource}[2]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=south west,inner sep=0pt,text width=\dimexpr\paperwidth-1.7in\relax,font=\scriptsize,text=DeckMuted] at ([xshift=0.55in,yshift=0.13in]current page.south west) {#1: #2};\end{tikzpicture}}
 
 \coursenumber{CSC 4170}
 \coursetitle{Agentic Software Development}
@@ -28,67 +30,57 @@
 \sectionframe{Part 1: Grounded plans}
 % ============================================================
 
-\begin{frame}{Change location}
+\begin{frame}[t]{Change location}
   \begin{itemize}
-    \item Owning module.
-    \item Extension points.
+    \item \textbf{Owning module.} Identify which module owns the behavior before editing anything.
+    \item \textbf{Extension points.} Prefer existing hooks, interfaces, and registries over a new parallel mechanism.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{Jimenez et al. (2024)}
 \end{frame}
 
-\begin{frame}{Supporting evidence}
+\begin{frame}[t]{Supporting evidence}
   \begin{itemize}
-    \item Existing examples.
-    \item File and symbol references.
+    \item \textbf{Existing examples.} A similar feature already in the codebase is the best template.
+    \item \textbf{File and symbol references.} Every step of a plan should name the files and symbols it touches.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
 \end{frame}
 
-\begin{frame}{Plan review}
+\begin{frame}[t]{Plan review}
   \begin{itemize}
-    \item Stated assumptions.
-    \item Approval before editing.
+    \item \textbf{Stated assumptions.} Ask the agent to list what it is assuming about the code and the request.
+    \item \textbf{Approval before editing.} Reviewing a plan is cheaper than reviewing a wrong implementation.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
 \end{frame}
 
 % ============================================================
 \sectionframe{Part 2: Grounding failures}
 % ============================================================
 
-\begin{frame}{Context quality}
+\begin{frame}[t]{Context quality}
   \begin{itemize}
-    \item Obsolete examples.
-    \item Conflicting documentation.
+    \item \textbf{Obsolete examples.} Deprecated code still in the repository gets copied as if it were current.
+    \item \textbf{Conflicting documentation.} When documentation and code disagree, the agent may follow either one.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
 \end{frame}
 
-\begin{frame}{Context sensitivity}
+\begin{frame}[t]{Context sensitivity}
   \begin{itemize}
-    \item Missing dependencies.
-    \item Distracting details.
+    \item \textbf{Missing dependencies.} A plan made without a key file looks complete but breaks at integration.
+    \item \textbf{Distracting details.} Similar but irrelevant code can pull the agent toward the wrong module.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
 \end{frame}
 
-\begin{frame}{Warning signs}
+\begin{frame}[t]{Warning signs}
   \begin{itemize}
-    \item References to nonexistent code.
-    \item Reinvented existing utilities.
+    \item \textbf{References to nonexistent code.} Imports, functions, or packages that cannot be found in the repository or package registry.
+    \item \textbf{Reinvented existing utilities.} A new helper that duplicates one the project already has.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{Spracklen et al. (2025)}
 \end{frame}
 
-\begin{frame}{Example or Activity}
+\begin{frame}{Suggested Activity}
   \begin{activity}
-    Add a worked example, agent transcript, or in-class exercise here.
+    Have an agent write a plan for a small feature in a course repository. Groups check every file and symbol the plan references, mark the ones that do not exist or are out of date, and revise the plan before any code is written.
   \end{activity}
 \end{frame}
 
@@ -96,6 +88,13 @@
   \small
   \begin{itemize}
     \item Jimenez et al. (2024). \href{https://arxiv.org/abs/2310.06770}{SWE-bench: Can Language Models Resolve Real-World GitHub Issues?} \emph{ICLR 2024}.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Also Cited on These Slides}
+  \small
+  \begin{itemize}
+    \item Spracklen et al. (2025). \href{https://arxiv.org/abs/2406.10279}{We Have a Package for You! A Comprehensive Analysis of Package Hallucinations by Code Generating LLMs}. \emph{USENIX Security 2025}.
   \end{itemize}
 \end{frame}
 

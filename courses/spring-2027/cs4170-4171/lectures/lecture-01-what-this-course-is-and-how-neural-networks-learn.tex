@@ -1,5 +1,7 @@
 \documentclass[aspectratio=169]{beamer}
 \input{../../../fall-2026/common/preamble.tex}
+\usepackage{tikz}
+\newcommand{\slidesource}[2]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=south west,inner sep=0pt,text width=\dimexpr\paperwidth-1.7in\relax,font=\scriptsize,text=DeckMuted] at ([xshift=0.55in,yshift=0.13in]current page.south west) {#1: #2};\end{tikzpicture}}
 
 \coursenumber{CSC 4170}
 \coursetitle{Agentic Software Development}
@@ -28,68 +30,60 @@
 \sectionframe{Part 1: Course scope}
 % ============================================================
 
-\begin{frame}{Why it matters}
+\begin{frame}[t]{Why it matters}
   \begin{itemize}
-    \item Agents in professional practice.
-    \item Engineering accountability.
+    \item \textbf{Agents in professional practice.} Coding agents now read, edit, and run code in real repositories, not just suggest snippets.
+    \item \textbf{Engineering accountability.} The engineer who merges agent-written code is still responsible for what it does.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{MAGE §2.1}
 \end{frame}
 
-\begin{frame}{What it is not}
+\begin{frame}[t]{What it is not}
   \begin{itemize}
-    \item Prompt tricks.
-    \item Model training.
-    \item A single methodology.
+    \item \textbf{Prompt tricks.} Phrasings that work today break when the model changes; the course teaches what survives the change.
+    \item \textbf{Model training.} We use models as given and never train or fine-tune one.
+    \item \textbf{A single methodology.} We compare several workflows and let evidence decide which fits a given task.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
 \end{frame}
 
-\begin{frame}{Course arc}
+\begin{frame}[t]{Course arc}
   \begin{itemize}
-    \item Grounding and constraining the agent.
-    \item Engineering intent, autonomy, and judgment.
+    \item \textbf{Grounding and constraining the agent.} Weeks 2–7: give the agent the right evidence, then checks it cannot argue with.
+    \item \textbf{Engineering intent, autonomy, and judgment.} Weeks 8–14: specify what to build, decide what it may do alone, and measure what works.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
 \end{frame}
 
 % ============================================================
 \sectionframe{Part 2: Neural networks}
 % ============================================================
 
-\begin{frame}{Learned approximation}
+\begin{frame}[t]{Learned approximation}
   \begin{itemize}
-    \item Weights fit to examples.
-    \item Errors outside the training data.
+    \item \textbf{Weights fit to examples.} Training adjusts millions of numbers until outputs match examples; enough of them can fit almost any function.
+    \item \textbf{Errors outside the training data.} The fit is trustworthy only near the data it saw; far from that data, errors are silent.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Sources}{Hornik, Stinchcombe \& White (1989); Jurafsky \& Martin (2026)}
 \end{frame}
 
-\begin{frame}{Predicting text}
+\begin{frame}[t]{Predicting text}
   \begin{itemize}
-    \item Next-word prediction.
-    \item Fixed context windows.
+    \item \textbf{Next-word prediction.} A language model assigns a probability to every possible next word, given the words so far.
+    \item \textbf{Fixed context windows.} Early neural models saw only the last few words; anything earlier was invisible to them.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{Bengio et al. (2003)}
 \end{frame}
 
-\begin{frame}{Limits of prediction alone}
+\begin{frame}[t]{Limits of prediction alone}
   \begin{itemize}
-    \item No notion of truth.
-    \item Fluent but wrong output.
+    \item \textbf{No notion of truth.} The training objective rewards likely text, not true text; there is no built-in fact check.
+    \item \textbf{Fluent but wrong output.} Wrong answers arrive in the same confident style as right ones, so fluency is not evidence.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Sources}{Bender \& Koller (2020); Kalai et al. (2025)}
 \end{frame}
 
-\begin{frame}{Example or Activity}
+\begin{frame}{Suggested Activity}
   \begin{activity}
-    Add a worked example, agent transcript, or in-class exercise here.
+    Next-word game: show three sentence starts and have everyone write the likeliest next word, then tally the answers. Finish with a start whose likeliest continuation is false, and discuss what that means for generated code.
   \end{activity}
 \end{frame}
 
@@ -100,6 +94,14 @@
     \item Jurafsky \& Martin (2026), ch. 1 \href{https://web.stanford.edu/~jurafsky/slp3/1.pdf}{Introduction}, ch. 6 \href{https://web.stanford.edu/~jurafsky/slp3/6.pdf}{Neural Networks}. \emph{Speech and Language Processing}, 3rd ed. draft.
     \item Hornik, Stinchcombe \& White (1989). \href{https://doi.org/10.1016/0893-6080(89)90020-8}{Multilayer feedforward networks are universal approximators}. \emph{Neural Networks}.
     \item Bengio et al. (2003). \href{https://www.jmlr.org/papers/v3/bengio03a.html}{A Neural Probabilistic Language Model}. \emph{Journal of Machine Learning Research}.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Also Cited on These Slides}
+  \small
+  \begin{itemize}
+    \item Bender \& Koller (2020). \href{https://doi.org/10.18653/v1/2020.acl-main.463}{Climbing towards NLU: On Meaning, Form, and Understanding in the Age of Data}. \emph{ACL 2020}.
+    \item Kalai et al. (2025). \href{https://arxiv.org/abs/2509.04664}{Why Language Models Hallucinate}. \emph{arXiv:2509.04664}.
   \end{itemize}
 \end{frame}
 

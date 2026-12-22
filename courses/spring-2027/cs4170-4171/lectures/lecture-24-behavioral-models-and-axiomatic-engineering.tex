@@ -1,5 +1,7 @@
 \documentclass[aspectratio=169]{beamer}
 \input{../../../fall-2026/common/preamble.tex}
+\usepackage{tikz}
+\newcommand{\slidesource}[2]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=south west,inner sep=0pt,text width=\dimexpr\paperwidth-1.7in\relax,font=\scriptsize,text=DeckMuted] at ([xshift=0.55in,yshift=0.13in]current page.south west) {#1: #2};\end{tikzpicture}}
 
 \coursenumber{CSC 4170}
 \coursetitle{Agentic Software Development}
@@ -28,67 +30,59 @@
 \sectionframe{Part 1: State machines}
 % ============================================================
 
-\begin{frame}{State space}
+\begin{frame}[t]{State space}
   \begin{itemize}
-    \item Initial states.
-    \item Terminal states.
+    \item \textbf{Initial states.} The state where every object or session begins.
+    \item \textbf{Terminal states.} States with no outgoing transitions, such as closed or deleted.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{MAGE §3.4}
 \end{frame}
 
-\begin{frame}{Transitions}
+\begin{frame}[t]{Transitions}
   \begin{itemize}
-    \item Triggering events.
-    \item Guards.
+    \item \textbf{Triggering events.} Events, such as a request or a timeout, that move the system from one state to another.
+    \item \textbf{Guards.} Conditions that must hold for a transition to happen.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{Harel (1987)}
 \end{frame}
 
-\begin{frame}{State machines with agents}
+\begin{frame}[t]{State machines with agents}
   \begin{itemize}
-    \item Code generated from models.
-    \item Tests generated from transitions.
+    \item \textbf{Code generated from models.} An agent can implement the transitions directly from a state model.
+    \item \textbf{Tests generated from transitions.} Each allowed transition, and each forbidden one, becomes a test.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
 \end{frame}
 
 % ============================================================
 \sectionframe{Part 2: Axiomatic engineering}
 % ============================================================
 
-\begin{frame}{Behavioral rules}
+\begin{frame}[t]{Behavioral rules}
   \begin{itemize}
-    \item Invariants.
-    \item Forbidden outcomes.
+    \item \textbf{Invariants.} Statements that hold in every reachable state, such as a balance never going below zero.
+    \item \textbf{Forbidden outcomes.} Outcomes that must never happen, such as shipping an unpaid order.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{Hoare (1969)}
 \end{frame}
 
-\begin{frame}{Comparison with state machines}
+\begin{frame}[t]{Comparison with state machines}
   \begin{itemize}
-    \item Reachable states.
-    \item Rule completeness.
+    \item \textbf{Reachable states.} A state machine lists every state; axioms constrain the states without listing them.
+    \item \textbf{Rule completeness.} Missing axioms allow behavior nobody intended, just as missing transitions do.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{Guttag \& Horning (1978)}
 \end{frame}
 
-\begin{frame}{Checking axioms}
+\begin{frame}[t]{Checking axioms}
   \begin{itemize}
-    \item Property tests from axioms.
-    \item Counterexamples to rules.
+    \item \textbf{Property tests from axioms.} Each axiom becomes a property that generated inputs try to break.
+    \item \textbf{Counterexamples to rules.} A counterexample shows either a bug or a wrong axiom, and both need a decision.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
 \end{frame}
 
-\begin{frame}{Example or Activity}
+\begin{frame}{Suggested Activity}
   \begin{activity}
-    Add a worked example, agent transcript, or in-class exercise here.
+    Model an order workflow twice, as a state machine and as a set of axioms. Generate tests from each, run them against an agent's implementation, and compare which approach finds more defects.
   \end{activity}
 \end{frame}
 

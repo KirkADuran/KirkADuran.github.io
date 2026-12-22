@@ -1,5 +1,7 @@
 \documentclass[aspectratio=169]{beamer}
 \input{../../../fall-2026/common/preamble.tex}
+\usepackage{tikz}
+\newcommand{\slidesource}[2]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=south west,inner sep=0pt,text width=\dimexpr\paperwidth-1.7in\relax,font=\scriptsize,text=DeckMuted] at ([xshift=0.55in,yshift=0.13in]current page.south west) {#1: #2};\end{tikzpicture}}
 
 \coursenumber{CSC 4170}
 \coursetitle{Agentic Software Development}
@@ -28,67 +30,58 @@
 \sectionframe{Part 1: Contracts}
 % ============================================================
 
-\begin{frame}{Operation boundaries}
+\begin{frame}[t]{Operation boundaries}
   \begin{itemize}
-    \item Preconditions.
-    \item Postconditions.
+    \item \textbf{Preconditions.} What the caller must guarantee before calling.
+    \item \textbf{Postconditions.} What the operation guarantees when it returns.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{Meyer (1992)}
 \end{frame}
 
-\begin{frame}{Exceptional behavior}
+\begin{frame}[t]{Exceptional behavior}
   \begin{itemize}
-    \item Invalid inputs.
-    \item Failure guarantees.
+    \item \textbf{Invalid inputs.} How bad input is reported: an error value, an exception, or a rejected request.
+    \item \textbf{Failure guarantees.} What stays true when an operation fails, such as no partial writes.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
 \end{frame}
 
-\begin{frame}{Checking contracts}
+\begin{frame}[t]{Checking contracts}
   \begin{itemize}
-    \item Runtime assertions.
-    \item Contract tests.
+    \item \textbf{Runtime assertions.} Assertions at entry and exit catch violations as they happen.
+    \item \textbf{Contract tests.} Tests derived from the contract check each guarantee directly.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{Endres et al. (2023)}
 \end{frame}
 
 % ============================================================
 \sectionframe{Part 2: Task structure}
 % ============================================================
 
-\begin{frame}{Work breakdown}
+\begin{frame}[t]{Work breakdown}
   \begin{itemize}
-    \item Vertical slices.
-    \item Interface dependencies.
+    \item \textbf{Vertical slices.} Each task delivers a thin piece of working behavior from end to end.
+    \item \textbf{Interface dependencies.} Order tasks so an interface exists before the code that uses it.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{MAGE §1.4}
 \end{frame}
 
-\begin{frame}{Integration}
+\begin{frame}[t]{Integration}
   \begin{itemize}
-    \item Task ordering.
-    \item Acceptance checks.
+    \item \textbf{Task ordering.} Merge tasks in an order where every step builds and passes the tests.
+    \item \textbf{Acceptance checks.} Each task ends with a check that its contract holds.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
 \end{frame}
 
-\begin{frame}{Task sizing}
+\begin{frame}[t]{Task sizing}
   \begin{itemize}
-    \item Tasks an agent can verify.
-    \item Handoffs between tasks.
+    \item \textbf{Tasks an agent can verify.} A good task is small enough that its result can be checked in one review.
+    \item \textbf{Handoffs between tasks.} Each task's output, such as an interface, becomes the next task's input.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
 \end{frame}
 
-\begin{frame}{Example or Activity}
+\begin{frame}{Suggested Activity}
   \begin{activity}
-    Add a worked example, agent transcript, or in-class exercise here.
+    Write pre- and postconditions for three operations in a course project. Split the feature into tasks with one contract each, and have an agent implement one task against its contract tests.
   \end{activity}
 \end{frame}
 

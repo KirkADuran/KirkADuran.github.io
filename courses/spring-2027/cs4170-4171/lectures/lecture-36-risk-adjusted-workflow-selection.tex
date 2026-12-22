@@ -1,5 +1,7 @@
 \documentclass[aspectratio=169]{beamer}
 \input{../../../fall-2026/common/preamble.tex}
+\usepackage{tikz}
+\newcommand{\slidesource}[2]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=south west,inner sep=0pt,text width=\dimexpr\paperwidth-1.7in\relax,font=\scriptsize,text=DeckMuted] at ([xshift=0.55in,yshift=0.13in]current page.south west) {#1: #2};\end{tikzpicture}}
 
 \coursenumber{CSC 4170}
 \coursetitle{Agentic Software Development}
@@ -28,67 +30,58 @@
 \sectionframe{Part 1: Engineering tradeoffs}
 % ============================================================
 
-\begin{frame}{Model choice}
+\begin{frame}[t]{Model choice}
   \begin{itemize}
-    \item Capability.
-    \item Operating cost.
+    \item \textbf{Capability.} More capable models finish more tasks, but not every task needs one.
+    \item \textbf{Operating cost.} Price per token and response time vary widely between models.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{MAGE §7.4}
 \end{frame}
 
-\begin{frame}{Verification strength}
+\begin{frame}[t]{Verification strength}
   \begin{itemize}
-    \item Defect detection.
-    \item Maintenance effort.
+    \item \textbf{Defect detection.} Stronger checks catch more defects before merge.
+    \item \textbf{Maintenance effort.} Every check has to be written, run, and kept current.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
 \end{frame}
 
-\begin{frame}{Workflow cost}
+\begin{frame}[t]{Workflow cost}
   \begin{itemize}
-    \item Specification effort.
-    \item Review time.
+    \item \textbf{Specification effort.} Writing specifications and models costs engineer time up front.
+    \item \textbf{Review time.} Lighter workflows move that time into review and rework later.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
 \end{frame}
 
 % ============================================================
 \sectionframe{Part 2: Autonomy decisions}
 % ============================================================
 
-\begin{frame}{Consequence of failure}
+\begin{frame}[t]{Consequence of failure}
   \begin{itemize}
-    \item Severity.
-    \item Reversibility.
+    \item \textbf{Severity.} A typo in documentation is not a billing error.
+    \item \textbf{Reversibility.} Can the change be rolled back, and how quickly?
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{Boehm (1991)}
 \end{frame}
 
-\begin{frame}{Oversight level}
+\begin{frame}[t]{Oversight level}
   \begin{itemize}
-    \item Review thresholds.
-    \item Approval requirements.
+    \item \textbf{Review thresholds.} Decide which changes need human review, by size, area, or risk.
+    \item \textbf{Approval requirements.} High-risk areas require sign-off before merge or deploy.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
 \end{frame}
 
-\begin{frame}{Risk matrices}
+\begin{frame}[t]{Risk matrices}
   \begin{itemize}
-    \item Likelihood and impact.
-    \item Controls matched to risk.
+    \item \textbf{Likelihood and impact.} Rate each failure by how likely it is and how bad it would be.
+    \item \textbf{Controls matched to risk.} Higher-risk cells get stronger controls, but the grid is coarse, so use it to start the discussion, not to end it.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{Cox (2008)}
 \end{frame}
 
-\begin{frame}{Example or Activity}
+\begin{frame}{Suggested Activity}
   \begin{activity}
-    Add a worked example, agent transcript, or in-class exercise here.
+    Groups place five changes from their project on a likelihood–impact grid and choose a workflow and oversight level for each. Each group then defends one choice to another group.
   \end{activity}
 \end{frame}
 
@@ -97,6 +90,13 @@
   \begin{itemize}
     \item MAGE §7.4 \href{https://davisjam.github.io/model-based-agentic-software-engineering/book/mage-book/7.4-scope-conditions.html}{Scope Conditions}
     \item Boehm (1991). \href{https://doi.org/10.1109/52.62930}{Software risk management: principles and practices}. \emph{IEEE Software}.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Also Cited on These Slides}
+  \small
+  \begin{itemize}
+    \item Cox (2008). \href{https://doi.org/10.1111/j.1539-6924.2008.01030.x}{What’s Wrong with Risk Matrices?} \emph{Risk Analysis}.
   \end{itemize}
 \end{frame}
 

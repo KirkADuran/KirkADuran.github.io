@@ -1,5 +1,7 @@
 \documentclass[aspectratio=169]{beamer}
 \input{../../../fall-2026/common/preamble.tex}
+\usepackage{tikz}
+\newcommand{\slidesource}[2]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=south west,inner sep=0pt,text width=\dimexpr\paperwidth-1.7in\relax,font=\scriptsize,text=DeckMuted] at ([xshift=0.55in,yshift=0.13in]current page.south west) {#1: #2};\end{tikzpicture}}
 
 \coursenumber{CSC 4170}
 \coursetitle{Agentic Software Development}
@@ -28,67 +30,58 @@
 \sectionframe{Part 1: Relevance}
 % ============================================================
 
-\begin{frame}{Direct evidence}
+\begin{frame}[t]{Direct evidence}
   \begin{itemize}
-    \item Target interfaces.
-    \item Nearby tests.
+    \item \textbf{Target interfaces.} The signatures and types the change must use or satisfy.
+    \item \textbf{Nearby tests.} Existing tests show the expected behavior and the project's testing style.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{MAGE §3.1}
 \end{frame}
 
-\begin{frame}{Indirect evidence}
+\begin{frame}[t]{Indirect evidence}
   \begin{itemize}
-    \item Caller assumptions.
-    \item Shared conventions.
+    \item \textbf{Caller assumptions.} Callers may rely on ordering, error behavior, or side effects that the signature does not show.
+    \item \textbf{Shared conventions.} Naming, logging, and error-handling patterns used across the codebase.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
 \end{frame}
 
-\begin{frame}{Retrieval strategies}
+\begin{frame}[t]{Retrieval strategies}
   \begin{itemize}
-    \item Agent-driven search.
-    \item Preloaded context.
+    \item \textbf{Agent-driven search.} The agent searches and reads files itself, one step at a time.
+    \item \textbf{Preloaded context.} Relevant files are retrieved and placed in the prompt before the agent begins.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Sources}{Lewis et al. (2020); Zhang et al. (2023)}
 \end{frame}
 
 % ============================================================
 \sectionframe{Part 2: Context budget}
 % ============================================================
 
-\begin{frame}{Selection}
+\begin{frame}[t]{Selection}
   \begin{itemize}
-    \item Ranking.
-    \item Redundant files.
+    \item \textbf{Ranking.} Rank candidate files by relevance and include the most useful first.
+    \item \textbf{Redundant files.} Generated files, copies, and vendored code use up tokens without adding information.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
 \end{frame}
 
-\begin{frame}{Compression}
+\begin{frame}[t]{Compression}
   \begin{itemize}
-    \item Summaries.
-    \item Omitted constraints.
+    \item \textbf{Summaries.} A short description of a module can stand in for its full source.
+    \item \textbf{Omitted constraints.} Summaries drop details, and the dropped detail is sometimes the constraint that matters.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
 \end{frame}
 
-\begin{frame}{Long contexts}
+\begin{frame}[t]{Long contexts}
   \begin{itemize}
-    \item Position effects.
-    \item Degraded recall.
+    \item \textbf{Position effects.} Models use information at the start and end of a long input better than information in the middle.
+    \item \textbf{Degraded recall.} Adding context can lower accuracy, so more context is not automatically better.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{Liu et al. (2024)}
 \end{frame}
 
-\begin{frame}{Example or Activity}
+\begin{frame}{Suggested Activity}
   \begin{activity}
-    Add a worked example, agent transcript, or in-class exercise here.
+    Given a small feature request and a list of twenty repository files, each group chooses a five-file context and justifies every choice. Compare the selections and discuss what each group left out.
   \end{activity}
 \end{frame}
 
@@ -98,6 +91,13 @@
     \item MAGE §3.1 \href{https://davisjam.github.io/model-based-agentic-software-engineering/book/mage-book/3.1-context-is-the-first-modeling-problem.html}{From Context to Engineering Models}
     \item Liu et al. (2024). \href{https://doi.org/10.1162/tacl_a_00638}{Lost in the Middle: How Language Models Use Long Contexts}. \emph{Transactions of the ACL}.
     \item Zhang et al. (2023). \href{https://doi.org/10.18653/v1/2023.emnlp-main.151}{RepoCoder: Repository-Level Code Completion Through Iterative Retrieval and Generation}. \emph{EMNLP 2023}.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Also Cited on These Slides}
+  \small
+  \begin{itemize}
+    \item Lewis et al. (2020). \href{https://arxiv.org/abs/2005.11401}{Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks}. \emph{NeurIPS 2020}.
   \end{itemize}
 \end{frame}
 

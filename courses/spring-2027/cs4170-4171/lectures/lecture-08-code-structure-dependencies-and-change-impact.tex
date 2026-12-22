@@ -1,5 +1,7 @@
 \documentclass[aspectratio=169]{beamer}
 \input{../../../fall-2026/common/preamble.tex}
+\usepackage{tikz}
+\newcommand{\slidesource}[2]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=south west,inner sep=0pt,text width=\dimexpr\paperwidth-1.7in\relax,font=\scriptsize,text=DeckMuted] at ([xshift=0.55in,yshift=0.13in]current page.south west) {#1: #2};\end{tikzpicture}}
 
 \coursenumber{CSC 4170}
 \coursetitle{Agentic Software Development}
@@ -28,67 +30,59 @@
 \sectionframe{Part 1: Structural dependencies}
 % ============================================================
 
-\begin{frame}{Module structure}
+\begin{frame}[t]{Module structure}
   \begin{itemize}
-    \item Packages and layers.
-    \item Public interfaces.
+    \item \textbf{Packages and layers.} Layers such as interface, domain, and storage define which code may call which.
+    \item \textbf{Public interfaces.} A module's public interface is the only part other code should depend on.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Sources}{MAGE §3.3; Parnas (1972)}
 \end{frame}
 
-\begin{frame}{Dependency graphs}
+\begin{frame}[t]{Dependency graphs}
   \begin{itemize}
-    \item Imports.
-    \item Cycles and boundary violations.
+    \item \textbf{Imports.} Import statements form a graph that tools can extract and query.
+    \item \textbf{Cycles and boundary violations.} Cycles and imports that skip layers show where the structure has eroded.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
 \end{frame}
 
-\begin{frame}{Coupling}
+\begin{frame}[t]{Coupling}
   \begin{itemize}
-    \item Shared state.
-    \item Change amplification.
+    \item \textbf{Shared state.} Modules that read and write the same data are coupled even when neither imports the other.
+    \item \textbf{Change amplification.} When one change forces edits in many places, the code is too tightly coupled.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{Stevens, Myers \& Constantine (1974)}
 \end{frame}
 
 % ============================================================
 \sectionframe{Part 2: Change impact}
 % ============================================================
 
-\begin{frame}{Execution paths}
+\begin{frame}[t]{Execution paths}
   \begin{itemize}
-    \item Call chains.
-    \item Data flow and shared state.
+    \item \textbf{Call chains.} Follow calls from an entry point to the changed function to see who is affected.
+    \item \textbf{Data flow and shared state.} Trace where a value is produced, transformed, and consumed.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{Ferrante, Ottenstein \& Warren (1987)}
 \end{frame}
 
-\begin{frame}{Impact analysis}
+\begin{frame}[t]{Impact analysis}
   \begin{itemize}
-    \item Transitive dependents.
-    \item Runtime evidence.
+    \item \textbf{Transitive dependents.} Everything that depends on a changed module, directly or indirectly, may break.
+    \item \textbf{Runtime evidence.} Coverage data and traces show which code each test actually runs.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Sources}{Weiser (1984); MAGE §3.6}
 \end{frame}
 
-\begin{frame}{Communicating impact}
+\begin{frame}[t]{Communicating impact}
   \begin{itemize}
-    \item Scoping the change.
-    \item Risk notes for reviewers.
+    \item \textbf{Scoping the change.} State which modules the change touches and which it deliberately leaves alone.
+    \item \textbf{Risk notes for reviewers.} Point reviewers to the riskiest dependents and say how each was checked.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
 \end{frame}
 
-\begin{frame}{Example or Activity}
+\begin{frame}{Suggested Activity}
   \begin{activity}
-    Add a worked example, agent transcript, or in-class exercise here.
+    Extract the import graph of a course repository and find one cycle or layer violation. Then predict which tests should fail if a chosen function's behavior changes, make the change, and check the prediction.
   \end{activity}
 \end{frame}
 
@@ -100,6 +94,13 @@
     \item Parnas (1972). \href{https://doi.org/10.1145/361598.361623}{On the criteria to be used in decomposing systems into modules}. \emph{Communications of the ACM}.
     \item Ferrante, Ottenstein \& Warren (1987). \href{https://doi.org/10.1145/24039.24041}{The program dependence graph and its use in optimization}. \emph{ACM TOPLAS}.
     \item Weiser (1984). \href{https://doi.org/10.1109/TSE.1984.5010248}{Program Slicing}. \emph{IEEE Transactions on Software Engineering}.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Also Cited on These Slides}
+  \small
+  \begin{itemize}
+    \item Stevens, Myers \& Constantine (1974). \href{https://doi.org/10.1147/sj.132.0115}{Structured design}. \emph{IBM Systems Journal}.
   \end{itemize}
 \end{frame}
 

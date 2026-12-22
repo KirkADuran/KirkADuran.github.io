@@ -1,5 +1,7 @@
 \documentclass[aspectratio=169]{beamer}
 \input{../../../fall-2026/common/preamble.tex}
+\usepackage{tikz}
+\newcommand{\slidesource}[2]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=south west,inner sep=0pt,text width=\dimexpr\paperwidth-1.7in\relax,font=\scriptsize,text=DeckMuted] at ([xshift=0.55in,yshift=0.13in]current page.south west) {#1: #2};\end{tikzpicture}}
 
 \coursenumber{CSC 4170}
 \coursetitle{Agentic Software Development}
@@ -28,67 +30,57 @@
 \sectionframe{Part 1: Repository landmarks}
 % ============================================================
 
-\begin{frame}{Project structure}
+\begin{frame}[t]{Project structure}
   \begin{itemize}
-    \item Packages.
-    \item Entry points.
+    \item \textbf{Packages.} Top-level directories show how the system is divided and where each concern lives.
+    \item \textbf{Entry points.} Main functions, routes, and command handlers show where execution starts.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{MAGE §3.2}
 \end{frame}
 
-\begin{frame}{Development workflow}
+\begin{frame}[t]{Development workflow}
   \begin{itemize}
-    \item Build configuration.
-    \item Test commands.
+    \item \textbf{Build configuration.} Build files list dependencies, versions, and the tasks the project defines.
+    \item \textbf{Test commands.} Knowing the exact test command lets the agent check its own work.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
 \end{frame}
 
-\begin{frame}{Project documentation}
+\begin{frame}[t]{Project documentation}
   \begin{itemize}
-    \item README and contributing guides.
-    \item Architecture notes.
+    \item \textbf{README and contributing guides.} Setup steps, conventions, and review expectations are often already written down for people.
+    \item \textbf{Architecture notes.} Design notes explain why the code is shaped the way it is, if they are still current.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
 \end{frame}
 
 % ============================================================
 \sectionframe{Part 2: Evidence retrieval}
 % ============================================================
 
-\begin{frame}{Symbol search}
+\begin{frame}[t]{Symbol search}
   \begin{itemize}
-    \item Definitions.
-    \item References.
+    \item \textbf{Definitions.} Jump to where a function or type is declared instead of guessing its behavior.
+    \item \textbf{References.} Find every caller before changing a signature.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{Xia et al. (2025)}
 \end{frame}
 
-\begin{frame}{Change history}
+\begin{frame}[t]{Change history}
   \begin{itemize}
-    \item Prior fixes.
-    \item Design rationale.
+    \item \textbf{Prior fixes.} Earlier commits to the same code show how similar problems were solved.
+    \item \textbf{Design rationale.} Commit messages and linked issues record why a choice was made.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
 \end{frame}
 
-\begin{frame}{Executable evidence}
+\begin{frame}[t]{Executable evidence}
   \begin{itemize}
-    \item Running existing tests.
-    \item Reproducing current behavior.
+    \item \textbf{Running existing tests.} A passing baseline shows the repository works before any change is made.
+    \item \textbf{Reproducing current behavior.} Running the code shows what it actually does, which may differ from what the documentation says.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
 \end{frame}
 
-\begin{frame}{Example or Activity}
+\begin{frame}{Suggested Activity}
   \begin{activity}
-    Add a worked example, agent transcript, or in-class exercise here.
+    Give pairs an unfamiliar open-source repository and fifteen minutes. Each pair answers three questions: where does a request enter, how are the tests run, and which commit last changed the core module. Every answer must cite a file, symbol, or command.
   \end{activity}
 \end{frame}
 

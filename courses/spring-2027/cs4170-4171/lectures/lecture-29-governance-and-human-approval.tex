@@ -1,5 +1,7 @@
 \documentclass[aspectratio=169]{beamer}
 \input{../../../fall-2026/common/preamble.tex}
+\usepackage{tikz}
+\newcommand{\slidesource}[2]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=south west,inner sep=0pt,text width=\dimexpr\paperwidth-1.7in\relax,font=\scriptsize,text=DeckMuted] at ([xshift=0.55in,yshift=0.13in]current page.south west) {#1: #2};\end{tikzpicture}}
 
 \coursenumber{CSC 4170}
 \coursetitle{Agentic Software Development}
@@ -28,67 +30,58 @@
 \sectionframe{Part 1: Authorization policy}
 % ============================================================
 
-\begin{frame}{Risk classes}
+\begin{frame}[t]{Risk classes}
   \begin{itemize}
-    \item Reversible edits.
-    \item External side effects.
+    \item \textbf{Reversible edits.} Local edits under version control can be undone.
+    \item \textbf{External side effects.} Sent emails, deploys, and deletions in shared systems cannot.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{NIST (2023)}
 \end{frame}
 
-\begin{frame}{Approval scope}
+\begin{frame}[t]{Approval scope}
   \begin{itemize}
-    \item Specific actions.
-    \item Expiration.
+    \item \textbf{Specific actions.} Approve one command or change, not a whole category of actions.
+    \item \textbf{Expiration.} Approvals expire after a set time or task, so an old approval cannot be reused.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
 \end{frame}
 
-\begin{frame}{Approval fatigue}
+\begin{frame}[t]{Approval fatigue}
   \begin{itemize}
-    \item Rubber-stamp approvals.
-    \item Batching low-risk actions.
+    \item \textbf{Rubber-stamp approvals.} Frequent prompts train people to approve without reading.
+    \item \textbf{Batching low-risk actions.} Group or pre-approve low-risk actions, so the prompts that remain get real attention.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Sources}{Bainbridge (1983); Parasuraman \& Riley (1997)}
 \end{frame}
 
 % ============================================================
 \sectionframe{Part 2: Accountability}
 % ============================================================
 
-\begin{frame}{Audit records}
+\begin{frame}[t]{Audit records}
   \begin{itemize}
-    \item Requesting identity.
-    \item Decision evidence.
+    \item \textbf{Requesting identity.} Log who asked for each action and under what authority.
+    \item \textbf{Decision evidence.} Record what the approver saw when deciding.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
 \end{frame}
 
-\begin{frame}{Exceptions}
+\begin{frame}[t]{Exceptions}
   \begin{itemize}
-    \item Escalation paths.
-    \item Revocation.
+    \item \textbf{Escalation paths.} A defined route for actions the policy does not cover.
+    \item \textbf{Revocation.} Permissions can be withdrawn at once when something goes wrong.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{MAGE §8.5}
 \end{frame}
 
-\begin{frame}{Policy as code}
+\begin{frame}[t]{Policy as code}
   \begin{itemize}
-    \item Versioned policies.
-    \item Reviewed policy changes.
+    \item \textbf{Versioned policies.} Approval rules live in files that tools enforce.
+    \item \textbf{Reviewed policy changes.} Loosening a policy goes through review like any code change.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
 \end{frame}
 
-\begin{frame}{Example or Activity}
+\begin{frame}{Suggested Activity}
   \begin{activity}
-    Add a worked example, agent transcript, or in-class exercise here.
+    Classify twenty actions from a sample agent session log by risk class. Then design an approval policy that asks a person fewer than five times while still covering every irreversible action.
   \end{activity}
 \end{frame}
 
@@ -97,6 +90,14 @@
   \begin{itemize}
     \item MAGE §8.5 \href{https://davisjam.github.io/model-based-agentic-software-engineering/book/mage-book/8.5-what-cannot-be-delegated.html}{What Must Not Be Delegated?}
     \item NIST (2023). \href{https://doi.org/10.6028/NIST.AI.100-1}{Artificial Intelligence Risk Management Framework (AI RMF 1.0)}. \emph{NIST AI 100-1}.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Also Cited on These Slides}
+  \small
+  \begin{itemize}
+    \item Bainbridge (1983). \href{https://doi.org/10.1016/0005-1098(83)90046-8}{Ironies of automation}. \emph{Automatica}.
+    \item Parasuraman \& Riley (1997). \href{https://doi.org/10.1518/001872097778543886}{Humans and Automation: Use, Misuse, Disuse, Abuse}. \emph{Human Factors}.
   \end{itemize}
 \end{frame}
 

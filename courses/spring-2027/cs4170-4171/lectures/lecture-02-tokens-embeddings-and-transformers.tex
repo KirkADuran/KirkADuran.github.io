@@ -1,5 +1,7 @@
 \documentclass[aspectratio=169]{beamer}
 \input{../../../fall-2026/common/preamble.tex}
+\usepackage{tikz}
+\newcommand{\slidesource}[2]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=south west,inner sep=0pt,text width=\dimexpr\paperwidth-1.7in\relax,font=\scriptsize,text=DeckMuted] at ([xshift=0.55in,yshift=0.13in]current page.south west) {#1: #2};\end{tikzpicture}}
 
 \coursenumber{CSC 4170}
 \coursetitle{Agentic Software Development}
@@ -28,67 +30,61 @@
 \sectionframe{Part 1: Representing text}
 % ============================================================
 
-\begin{frame}{Tokens}
+\begin{frame}[t]{Tokens}
   \begin{itemize}
-    \item Subword pieces.
-    \item Token budgets and cost.
+    \item \textbf{Subword pieces.} Text is split into frequent fragments, so rare words and long identifiers become several tokens.
+    \item \textbf{Token budgets and cost.} Context limits and prices are counted in tokens, not in words or lines of code.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Sources}{Sennrich, Haddow \& Birch (2016); Jurafsky \& Martin (2026)}
 \end{frame}
 
-\begin{frame}{Embeddings}
+\begin{frame}[t]{Embeddings}
   \begin{itemize}
-    \item Word vectors.
-    \item One meaning per word.
+    \item \textbf{Word vectors.} Each word becomes a list of numbers; words used in similar contexts get similar vectors.
+    \item \textbf{One meaning per word.} A static vector gives “bank” one meaning, whether the sentence is about rivers or lenders.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{Mikolov et al. (2013)}
 \end{frame}
 
-\begin{frame}{Positional information}
+\begin{frame}[t]{Positional information}
   \begin{itemize}
-    \item Word order.
-    \item Context length limits.
+    \item \textbf{Word order.} Attention by itself ignores order, so each token's position is added to its representation.
+    \item \textbf{Context length limits.} Models are trained up to a maximum length; longer inputs must be cut or summarized.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{Vaswani et al. (2017)}
 \end{frame}
 
 % ============================================================
 \sectionframe{Part 2: Transformers}
 % ============================================================
 
-\begin{frame}{Attention}
+\begin{frame}[t]{Attention}
   \begin{itemize}
-    \item Meaning from context.
-    \item Long-range dependencies.
+    \item \textbf{Meaning from context.} Each token's vector is updated with a weighted mix of the other tokens' vectors.
+    \item \textbf{Long-range dependencies.} A token can draw on any earlier token directly, however far back it appears.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Sources}{Vaswani et al. (2017); Alammar (2018)}
 \end{frame}
 
-\begin{frame}{Generation}
+\begin{frame}[t]{Generation}
   \begin{itemize}
-    \item Next-token probabilities.
-    \item Sampling and temperature.
+    \item \textbf{Next-token probabilities.} The model scores every token in its vocabulary; one is chosen, appended, and the process repeats.
+    \item \textbf{Sampling and temperature.} Low temperature favors the top-scoring token; high temperature spreads choices across more tokens.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Sources}{Holtzman et al. (2020); Jurafsky \& Martin (2026)}
 \end{frame}
 
-\begin{frame}{Stochastic output}
+\begin{frame}[t]{Stochastic output}
   \begin{itemize}
-    \item Different answers to the same prompt.
-    \item Consequences for testing agents.
+    \item \textbf{Different answers to the same prompt.} With sampling, two runs of the same prompt can produce different code.
+    \item \textbf{Consequences for testing agents.} One successful run proves little; agent workflows have to be judged over repeated runs.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{Holtzman et al. (2020)}
 \end{frame}
 
-\begin{frame}{Example or Activity}
+\begin{frame}{Suggested Activity}
   \begin{activity}
-    Add a worked example, agent transcript, or in-class exercise here.
+    Tokenize by hand: split a short function into the subword pieces you expect, then compare with a real tokenizer's output. Count how identifiers, whitespace, and symbols are split, and estimate the token cost of a whole source file.
   \end{activity}
 \end{frame}
 

@@ -1,5 +1,7 @@
 \documentclass[aspectratio=169]{beamer}
 \input{../../../fall-2026/common/preamble.tex}
+\usepackage{tikz}
+\newcommand{\slidesource}[2]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=south west,inner sep=0pt,text width=\dimexpr\paperwidth-1.7in\relax,font=\scriptsize,text=DeckMuted] at ([xshift=0.55in,yshift=0.13in]current page.south west) {#1: #2};\end{tikzpicture}}
 
 \coursenumber{CSC 4170}
 \coursetitle{Agentic Software Development}
@@ -28,67 +30,58 @@
 \sectionframe{Part 1: Workflow states}
 % ============================================================
 
-\begin{frame}{Planning}
+\begin{frame}[t]{Planning}
   \begin{itemize}
-    \item Task selection.
-    \item Dependencies.
+    \item \textbf{Task selection.} The loop picks the next task from a queue or plan.
+    \item \textbf{Dependencies.} A task waits until the work it depends on is merged.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{MAGE App. A.5}
 \end{frame}
 
-\begin{frame}{Execution}
+\begin{frame}[t]{Execution}
   \begin{itemize}
-    \item Patch generation.
-    \item Verification feedback.
+    \item \textbf{Patch generation.} The agent edits code for the current task.
+    \item \textbf{Verification feedback.} Checks run after each attempt, and their output guides the next attempt.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{Shinn et al. (2023)}
 \end{frame}
 
-\begin{frame}{Reporting}
+\begin{frame}[t]{Reporting}
   \begin{itemize}
-    \item Change summaries.
-    \item Evidence of verification.
+    \item \textbf{Change summaries.} Each finished task produces a summary a reviewer can read quickly.
+    \item \textbf{Evidence of verification.} Check results and logs are attached, not just a claim of success.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
 \end{frame}
 
 % ============================================================
 \sectionframe{Part 2: Termination}
 % ============================================================
 
-\begin{frame}{Success criteria}
+\begin{frame}[t]{Success criteria}
   \begin{itemize}
-    \item Required checks.
-    \item Acceptance conditions.
+    \item \textbf{Required checks.} A task is done only when the required checks pass.
+    \item \textbf{Acceptance conditions.} Acceptance conditions come from the specification, not from the agent.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{Tan (2026), ch. 7}
 \end{frame}
 
-\begin{frame}{Resource limits}
+\begin{frame}[t]{Resource limits}
   \begin{itemize}
-    \item Retry count.
-    \item Time and token budgets.
+    \item \textbf{Retry count.} Stop after a set number of failed attempts.
+    \item \textbf{Time and token budgets.} Cap wall-clock time and tokens for each task and for the whole run.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
 \end{frame}
 
-\begin{frame}{Runaway behavior}
+\begin{frame}[t]{Runaway behavior}
   \begin{itemize}
-    \item Loops without progress.
-    \item Scope expansion.
+    \item \textbf{Loops without progress.} Repeating the same failing fix spends budget without learning anything.
+    \item \textbf{Scope expansion.} The agent widens the task until its checks pass.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
 \end{frame}
 
-\begin{frame}{Example or Activity}
+\begin{frame}{Suggested Activity}
   \begin{activity}
-    Add a worked example, agent transcript, or in-class exercise here.
+    Run an autonomous loop on three small tasks with a retry limit and a token budget. Afterward, read each task's log and decide whether the loop stopped for the right reason.
   \end{activity}
 \end{frame}
 

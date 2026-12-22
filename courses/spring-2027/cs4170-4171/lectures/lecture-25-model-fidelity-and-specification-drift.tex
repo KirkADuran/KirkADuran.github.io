@@ -1,5 +1,7 @@
 \documentclass[aspectratio=169]{beamer}
 \input{../../../fall-2026/common/preamble.tex}
+\usepackage{tikz}
+\newcommand{\slidesource}[2]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=south west,inner sep=0pt,text width=\dimexpr\paperwidth-1.7in\relax,font=\scriptsize,text=DeckMuted] at ([xshift=0.55in,yshift=0.13in]current page.south west) {#1: #2};\end{tikzpicture}}
 
 \coursenumber{CSC 4170}
 \coursetitle{Agentic Software Development}
@@ -28,67 +30,60 @@
 \sectionframe{Part 1: Sources of evidence}
 % ============================================================
 
-\begin{frame}{Intended and modeled behavior}
+\begin{frame}[t]{Intended and modeled behavior}
   \begin{itemize}
-    \item Requirements.
-    \item Model predictions.
+    \item \textbf{Requirements.} What stakeholders asked for.
+    \item \textbf{Model predictions.} What the model says the system will do.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{MAGE §5.2}
 \end{frame}
 
-\begin{frame}{Implemented and observed behavior}
+\begin{frame}[t]{Implemented and observed behavior}
   \begin{itemize}
-    \item Source logic.
-    \item Execution traces.
+    \item \textbf{Source logic.} What the code says it does.
+    \item \textbf{Execution traces.} What the system actually did when it ran.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{Murphy, Notkin \& Sullivan (1995)}
 \end{frame}
 
-\begin{frame}{Documentation}
+\begin{frame}[t]{Documentation}
   \begin{itemize}
-    \item Design documents.
-    \item Comments and docstrings.
+    \item \textbf{Design documents.} Written records of design decisions, often the first artifacts to go stale.
+    \item \textbf{Comments and docstrings.} Comments next to the code that may describe an earlier version of it.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{Aghajani et al. (2019)}
 \end{frame}
 
 % ============================================================
 \sectionframe{Part 2: Divergence}
 % ============================================================
 
-\begin{frame}{Model limitations}
+\begin{frame}[t]{Model limitations}
   \begin{itemize}
-    \item Simplifying assumptions.
-    \item Omitted states.
+    \item \textbf{Simplifying assumptions.} Every model leaves things out on purpose, such as network delay.
+    \item \textbf{Omitted states.} States nobody modeled, such as half-finished uploads, still happen.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
 \end{frame}
 
-\begin{frame}{Drift over time}
+\begin{frame}[t]{Drift over time}
   \begin{itemize}
-    \item Changed requirements.
-    \item Undocumented behavior.
+    \item \textbf{Changed requirements.} Requirements change while the model and the code stay the same.
+    \item \textbf{Undocumented behavior.} Quick fixes add behavior that no model or document mentions.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Sources}{Lehman (1980); Perry \& Wolf (1992)}
 \end{frame}
 
-\begin{frame}{Agent-introduced drift}
+\begin{frame}[t]{Agent-introduced drift}
   \begin{itemize}
-    \item Code changed without the model.
-    \item Models edited to match code.
+    \item \textbf{Code changed without the model.} Agents change code quickly and rarely update the model unless told to.
+    \item \textbf{Models edited to match code.} Asked to resolve a mismatch, an agent may change the model to match the bug.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{MAGE §5.3}
 \end{frame}
 
-\begin{frame}{Example or Activity}
+\begin{frame}{Suggested Activity}
   \begin{activity}
-    Add a worked example, agent transcript, or in-class exercise here.
+    Compare the component model of a course project with its actual import graph. List every divergence and classify each one as a model limitation, drift, or a defect.
   \end{activity}
 \end{frame}
 
@@ -99,6 +94,14 @@
     \item MAGE §5.3 \href{https://davisjam.github.io/model-based-agentic-software-engineering/book/mage-book/5.3-brownfield-engineering.html}{Brownfield Engineering}
     \item Murphy, Notkin \& Sullivan (1995). \href{https://doi.org/10.1145/222124.222136}{Software reflexion models: bridging the gap between source and high-level models}. \emph{FSE 1995}.
     \item Perry \& Wolf (1992). \href{https://doi.org/10.1145/141874.141884}{Foundations for the study of software architecture}. \emph{ACM SIGSOFT Software Engineering Notes}.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Also Cited on These Slides}
+  \small
+  \begin{itemize}
+    \item Aghajani et al. (2019). \href{https://doi.org/10.1109/ICSE.2019.00122}{Software Documentation Issues Unveiled}. \emph{ICSE 2019}.
+    \item Lehman (1980). \href{https://doi.org/10.1109/PROC.1980.11805}{Programs, life cycles, and laws of software evolution}. \emph{Proceedings of the IEEE}.
   \end{itemize}
 \end{frame}
 

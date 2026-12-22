@@ -1,5 +1,7 @@
 \documentclass[aspectratio=169]{beamer}
 \input{../../../fall-2026/common/preamble.tex}
+\usepackage{tikz}
+\newcommand{\slidesource}[2]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=south west,inner sep=0pt,text width=\dimexpr\paperwidth-1.7in\relax,font=\scriptsize,text=DeckMuted] at ([xshift=0.55in,yshift=0.13in]current page.south west) {#1: #2};\end{tikzpicture}}
 
 \coursenumber{CSC 4170}
 \coursetitle{Agentic Software Development}
@@ -28,67 +30,56 @@
 \sectionframe{Part 1: Inputs to the agent}
 % ============================================================
 
-\begin{frame}{Raw prompting}
+\begin{frame}[t]{Raw prompting}
   \begin{itemize}
-    \item Feature request.
-    \item Implicit assumptions.
+    \item \textbf{Feature request.} The agent gets only the request, as a user might type it.
+    \item \textbf{Implicit assumptions.} Everything unstated is left to the model's defaults.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
 \end{frame}
 
-\begin{frame}{Repository grounding}
+\begin{frame}[t]{Repository grounding}
   \begin{itemize}
-    \item Code references.
-    \item Existing conventions.
+    \item \textbf{Code references.} The request comes with the relevant files and symbols.
+    \item \textbf{Existing conventions.} The agent can follow the project's own patterns instead of generic ones.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
 \end{frame}
 
-\begin{frame}{Information gaps}
+\begin{frame}[t]{Information gaps}
   \begin{itemize}
-    \item What each input leaves out.
-    \item Where the agent guesses.
+    \item \textbf{What each input leaves out.} Grounding tells the agent how the code works; only a specification says what to build and why.
+    \item \textbf{Where the agent guesses.} For each workflow, predict which decisions the agent will make on its own.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
 \end{frame}
 
 % ============================================================
 \sectionframe{Part 2: Explicit specifications}
 % ============================================================
 
-\begin{frame}{Added constraints}
+\begin{frame}[t]{Added constraints}
   \begin{itemize}
-    \item Behavioral contracts.
-    \item Acceptance examples.
+    \item \textbf{Behavioral contracts.} Pre- and postconditions bound what a correct implementation may do.
+    \item \textbf{Acceptance examples.} Examples make the contract concrete and testable.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{Lahiri et al. (2022)}
 \end{frame}
 
-\begin{frame}{Comparison criteria}
+\begin{frame}[t]{Comparison criteria}
   \begin{itemize}
-    \item Requirement coverage.
-    \item Rework.
+    \item \textbf{Requirement coverage.} Count how many stated requirements each result satisfies.
+    \item \textbf{Rework.} Count the review comments and follow-up fixes needed before the change is accepted.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
 \end{frame}
 
-\begin{frame}{Costs of specification}
+\begin{frame}[t]{Costs of specification}
   \begin{itemize}
-    \item Writing effort.
-    \item Over-specification.
+    \item \textbf{Writing effort.} A specification costs engineer time, which has to be weighed against the rework it saves.
+    \item \textbf{Over-specification.} Specifying internals can rule out better designs.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
 \end{frame}
 
-\begin{frame}{Example or Activity}
+\begin{frame}{Suggested Activity}
   \begin{activity}
-    Add a worked example, agent transcript, or in-class exercise here.
+    Run the same feature three ways: the raw request, the request with repository context, and the request with a specification. Score each result against the specification's acceptance examples and count the fixes each one needs.
   \end{activity}
 \end{frame}
 

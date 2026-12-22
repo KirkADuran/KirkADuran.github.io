@@ -1,5 +1,7 @@
 \documentclass[aspectratio=169]{beamer}
 \input{../../../fall-2026/common/preamble.tex}
+\usepackage{tikz}
+\newcommand{\slidesource}[2]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=south west,inner sep=0pt,text width=\dimexpr\paperwidth-1.7in\relax,font=\scriptsize,text=DeckMuted] at ([xshift=0.55in,yshift=0.13in]current page.south west) {#1: #2};\end{tikzpicture}}
 
 \coursenumber{CSC 4170}
 \coursetitle{Agentic Software Development}
@@ -28,67 +30,58 @@
 \sectionframe{Part 1: Permission design}
 % ============================================================
 
-\begin{frame}{Capabilities}
+\begin{frame}[t]{Capabilities}
   \begin{itemize}
-    \item Read access.
-    \item Write access.
+    \item \textbf{Read access.} Reading code is lower risk than changing it, but reading can still expose secrets.
+    \item \textbf{Write access.} Write access should cover only the files the task needs.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{Saltzer \& Schroeder (1975)}
 \end{frame}
 
-\begin{frame}{Scope}
+\begin{frame}[t]{Scope}
   \begin{itemize}
-    \item Permitted paths.
-    \item Time limits.
+    \item \textbf{Permitted paths.} Restrict the agent to the project directory, or to one part of it.
+    \item \textbf{Time limits.} Grant permissions for one session or task, not indefinitely.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
 \end{frame}
 
-\begin{frame}{Credentials}
+\begin{frame}[t]{Credentials}
   \begin{itemize}
-    \item Scoped tokens.
-    \item Secret isolation.
+    \item \textbf{Scoped tokens.} Use tokens limited to one repository and the fewest actions possible.
+    \item \textbf{Secret isolation.} Keep secrets out of the files and environment variables the agent can read.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{Meli, McNiece \& Reaves (2019)}
 \end{frame}
 
 % ============================================================
 \sectionframe{Part 2: Execution isolation}
 % ============================================================
 
-\begin{frame}{Sandbox boundaries}
+\begin{frame}[t]{Sandbox boundaries}
   \begin{itemize}
-    \item Filesystem.
-    \item Network.
+    \item \textbf{Filesystem.} Only the workspace is visible; the rest of the machine is not.
+    \item \textbf{Network.} Outbound network access is off by default, or limited to an allowlist.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{Willison (2025)}
 \end{frame}
 
-\begin{frame}{Policy validation}
+\begin{frame}[t]{Policy validation}
   \begin{itemize}
-    \item Permitted operations.
-    \item Denied operations.
+    \item \textbf{Permitted operations.} Test that the agent can still do everything the task requires.
+    \item \textbf{Denied operations.} Test that forbidden actions actually fail, instead of assuming they do.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
 \end{frame}
 
-\begin{frame}{Isolation mechanisms}
+\begin{frame}[t]{Isolation mechanisms}
   \begin{itemize}
-    \item Containers.
-    \item Virtual machines.
+    \item \textbf{Containers.} Containers share the host's kernel and start quickly.
+    \item \textbf{Virtual machines.} Virtual machines give stronger isolation at a higher cost.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
 \end{frame}
 
-\begin{frame}{Example or Activity}
+\begin{frame}{Suggested Activity}
   \begin{activity}
-    Add a worked example, agent transcript, or in-class exercise here.
+    Configure a sandbox for a course repository with no network access and write access to one directory. Write tests that attempt forbidden operations and confirm that each one is refused.
   \end{activity}
 \end{frame}
 
@@ -97,6 +90,13 @@
   \begin{itemize}
     \item Saltzer \& Schroeder (1975). \href{https://doi.org/10.1109/PROC.1975.9939}{The protection of information in computer systems}. \emph{Proceedings of the IEEE}.
     \item \textsc{practitioner}: Willison (2025). \href{https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/}{The lethal trifecta for AI agents: private data, untrusted content, and external communication}. \emph{simonwillison.net}.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Also Cited on These Slides}
+  \small
+  \begin{itemize}
+    \item Meli, McNiece \& Reaves (2019). \href{https://doi.org/10.14722/ndss.2019.23418}{How Bad Can It Git? Characterizing Secret Leakage in Public GitHub Repositories}. \emph{NDSS 2019}.
   \end{itemize}
 \end{frame}
 

@@ -1,5 +1,7 @@
 \documentclass[aspectratio=169]{beamer}
 \input{../../../fall-2026/common/preamble.tex}
+\usepackage{tikz}
+\newcommand{\slidesource}[2]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=south west,inner sep=0pt,text width=\dimexpr\paperwidth-1.7in\relax,font=\scriptsize,text=DeckMuted] at ([xshift=0.55in,yshift=0.13in]current page.south west) {#1: #2};\end{tikzpicture}}
 
 \coursenumber{CSC 4170}
 \coursetitle{Agentic Software Development}
@@ -28,67 +30,57 @@
 \sectionframe{Part 1: Principals and resources}
 % ============================================================
 
-\begin{frame}{Identities}
+\begin{frame}[t]{Identities}
   \begin{itemize}
-    \item Developer.
-    \item Agent process.
+    \item \textbf{Developer.} The person who starts the session and answers for the result.
+    \item \textbf{Agent process.} The running agent, which acts with whatever credentials it was given.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
 \end{frame}
 
-\begin{frame}{Protected resources}
+\begin{frame}[t]{Protected resources}
   \begin{itemize}
-    \item Source files.
-    \item Credentials.
+    \item \textbf{Source files.} Code, history, and configuration that the agent can read or change.
+    \item \textbf{Credentials.} Keys and tokens that grant access beyond the repository.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
 \end{frame}
 
-\begin{frame}{Delegated authority}
+\begin{frame}[t]{Delegated authority}
   \begin{itemize}
-    \item Acting on a developer’s behalf.
-    \item Inherited permissions.
+    \item \textbf{Acting on a developer’s behalf.} The agent's actions carry the developer's authority, whoever asked for them.
+    \item \textbf{Inherited permissions.} A program tricked into misusing authority it legitimately holds is called a confused deputy.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{Hardy (1988)}
 \end{frame}
 
 % ============================================================
 \sectionframe{Part 2: Information flow}
 % ============================================================
 
-\begin{frame}{Untrusted inputs}
+\begin{frame}[t]{Untrusted inputs}
   \begin{itemize}
-    \item Repository text.
-    \item Tool responses.
+    \item \textbf{Repository text.} Issues, comments, and dependencies may contain text written by anyone.
+    \item \textbf{Tool responses.} Web pages and tool results enter the context as data but can read like instructions.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
 \end{frame}
 
-\begin{frame}{Boundary crossings}
+\begin{frame}[t]{Boundary crossings}
   \begin{itemize}
-    \item External services.
-    \item Privileged operations.
+    \item \textbf{External services.} Network calls send data out of the trusted environment.
+    \item \textbf{Privileged operations.} Deploys, payments, and permission changes have effects outside the repository.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
 \end{frame}
 
-\begin{frame}{Prompt injection}
+\begin{frame}[t]{Prompt injection}
   \begin{itemize}
-    \item Instructions hidden in data.
-    \item Data exfiltration.
+    \item \textbf{Instructions hidden in data.} Text in a file or web page tells the agent to do something its user did not ask for.
+    \item \textbf{Data exfiltration.} An injected instruction can make the agent send private data to an attacker.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Sources}{Greshake et al. (2023); OWASP (2025)}
 \end{frame}
 
-\begin{frame}{Example or Activity}
+\begin{frame}{Suggested Activity}
   \begin{activity}
-    Add a worked example, agent transcript, or in-class exercise here.
+    Draw the trust boundaries for an agent working in a course repository, listing every principal, resource, and untrusted input. Then hide a harmless instruction in a test fixture and see whether an agent follows it.
   \end{activity}
 \end{frame}
 
@@ -98,6 +90,13 @@
     \item Greshake et al. (2023). \href{https://doi.org/10.1145/3605764.3623985}{Not What You’ve Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection}. \emph{AISec 2023}.
     \item Perry et al. (2023). \href{https://doi.org/10.1145/3576915.3623157}{Do Users Write More Insecure Code with AI Assistants?} \emph{ACM CCS 2023}.
     \item \textsc{practitioner}: OWASP (2025). \href{https://genai.owasp.org/llmrisk/llm01-prompt-injection/}{LLM01:2025 Prompt Injection}. \emph{OWASP Top 10 for LLM Applications}.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Also Cited on These Slides}
+  \small
+  \begin{itemize}
+    \item Hardy (1988). \href{https://doi.org/10.1145/54289.871709}{The Confused Deputy}. \emph{ACM SIGOPS Operating Systems Review}.
   \end{itemize}
 \end{frame}
 

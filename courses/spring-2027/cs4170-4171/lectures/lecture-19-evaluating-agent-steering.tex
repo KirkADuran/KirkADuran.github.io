@@ -1,5 +1,7 @@
 \documentclass[aspectratio=169]{beamer}
 \input{../../../fall-2026/common/preamble.tex}
+\usepackage{tikz}
+\newcommand{\slidesource}[2]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=south west,inner sep=0pt,text width=\dimexpr\paperwidth-1.7in\relax,font=\scriptsize,text=DeckMuted] at ([xshift=0.55in,yshift=0.13in]current page.south west) {#1: #2};\end{tikzpicture}}
 
 \coursenumber{CSC 4170}
 \coursetitle{Agentic Software Development}
@@ -28,67 +30,59 @@
 \sectionframe{Part 1: Steering mechanisms}
 % ============================================================
 
-\begin{frame}{Advisory controls}
+\begin{frame}[t]{Advisory controls}
   \begin{itemize}
-    \item Written rules.
-    \item Worked examples.
+    \item \textbf{Written rules.} Written instructions that the agent may follow or ignore.
+    \item \textbf{Worked examples.} Examples of the desired change for the agent to imitate.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{MAGE §4.4}
 \end{frame}
 
-\begin{frame}{Enforced controls}
+\begin{frame}[t]{Enforced controls}
   \begin{itemize}
-    \item Automated checks.
-    \item Restricted actions.
+    \item \textbf{Automated checks.} Checks the agent cannot bypass, such as required CI jobs.
+    \item \textbf{Restricted actions.} Permissions that make some actions impossible.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
 \end{frame}
 
-\begin{frame}{Moving rules into automation}
+\begin{frame}[t]{Moving rules into automation}
   \begin{itemize}
-    \item When advice becomes a check.
-    \item Rules that cannot be enforced.
+    \item \textbf{When advice becomes a check.} A rule that is broken repeatedly and can be checked mechanically should become a check.
+    \item \textbf{Rules that cannot be enforced.} Judgment calls, such as whether a name is clear, stay advisory.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{Tan (2026), ch. 9}
 \end{frame}
 
 % ============================================================
 \sectionframe{Part 2: Effectiveness}
 % ============================================================
 
-\begin{frame}{Compliance}
+\begin{frame}[t]{Compliance}
   \begin{itemize}
-    \item Repeated violations.
-    \item Unnecessary edits.
+    \item \textbf{Repeated violations.} Count how often the same rule is broken across sessions.
+    \item \textbf{Unnecessary edits.} Steering can cause over-correction, such as edits the task did not need.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
 \end{frame}
 
-\begin{frame}{Maintenance cost}
+\begin{frame}[t]{Maintenance cost}
   \begin{itemize}
-    \item Instruction length.
-    \item Review burden.
+    \item \textbf{Instruction length.} Long instruction files cost tokens on every request and can bury the rules that matter.
+    \item \textbf{Review burden.} Every control adds something reviewers must check and keep current.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{Galster et al. (2026)}
 \end{frame}
 
-\begin{frame}{Measuring steering}
+\begin{frame}[t]{Measuring steering}
   \begin{itemize}
-    \item Before-and-after task runs.
-    \item Violation counts.
+    \item \textbf{Before-and-after task runs.} Run the same tasks with and without a control and compare the results.
+    \item \textbf{Violation counts.} Track violations, run time, and token use, not only success.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{Lulla et al. (2026)}
 \end{frame}
 
-\begin{frame}{Example or Activity}
+\begin{frame}{Suggested Activity}
   \begin{activity}
-    Add a worked example, agent transcript, or in-class exercise here.
+    Pick a rule agents keep breaking in a course repository. Run five tasks with the rule as written advice and five with it as an automated check, then compare violations, run time, and tokens used.
   \end{activity}
 \end{frame}
 

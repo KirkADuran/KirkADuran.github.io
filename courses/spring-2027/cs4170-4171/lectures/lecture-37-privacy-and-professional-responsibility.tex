@@ -1,5 +1,7 @@
 \documentclass[aspectratio=169]{beamer}
 \input{../../../fall-2026/common/preamble.tex}
+\usepackage{tikz}
+\newcommand{\slidesource}[2]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=south west,inner sep=0pt,text width=\dimexpr\paperwidth-1.7in\relax,font=\scriptsize,text=DeckMuted] at ([xshift=0.55in,yshift=0.13in]current page.south west) {#1: #2};\end{tikzpicture}}
 
 \coursenumber{CSC 4170}
 \coursetitle{Agentic Software Development}
@@ -28,67 +30,59 @@
 \sectionframe{Part 1: Data stewardship}
 % ============================================================
 
-\begin{frame}{Sensitive context}
+\begin{frame}[t]{Sensitive context}
   \begin{itemize}
-    \item User records.
-    \item Proprietary code.
+    \item \textbf{User records.} Personal data in databases, logs, and test fixtures can end up in prompts.
+    \item \textbf{Proprietary code.} Code and designs the organization does not want shared.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{MAGE §8.1}
 \end{frame}
 
-\begin{frame}{Data handling}
+\begin{frame}[t]{Data handling}
   \begin{itemize}
-    \item Minimization.
-    \item Retention.
+    \item \textbf{Minimization.} Send the model only what the task needs, and use synthetic data where possible.
+    \item \textbf{Retention.} Know how long prompts and outputs are stored, and by whom.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
 \end{frame}
 
-\begin{frame}{Third-party model services}
+\begin{frame}[t]{Third-party model services}
   \begin{itemize}
-    \item Data-use terms.
-    \item Hosted versus local models.
+    \item \textbf{Data-use terms.} Service terms say whether inputs may be stored or used for training.
+    \item \textbf{Hosted versus local models.} Running a model locally keeps data in-house but costs capability and upkeep.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{Carlini et al. (2021)}
 \end{frame}
 
 % ============================================================
 \sectionframe{Part 2: Professional accountability}
 % ============================================================
 
-\begin{frame}{Decision ownership}
+\begin{frame}[t]{Decision ownership}
   \begin{itemize}
-    \item Review duties.
-    \item Release authority.
+    \item \textbf{Review duties.} The reviewer who approves agent code owns it as if they had written it.
+    \item \textbf{Release authority.} A person with authority decides what ships; the agent never does.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{MAGE §8.4}
 \end{frame}
 
-\begin{frame}{Organizational response}
+\begin{frame}[t]{Organizational response}
   \begin{itemize}
-    \item Incident reporting.
-    \item Remediation.
+    \item \textbf{Incident reporting.} Report incidents caused by agents the same way as any other incident.
+    \item \textbf{Remediation.} Fix the process that allowed the incident, not just the one defect.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
 \end{frame}
 
-\begin{frame}{Professional codes}
+\begin{frame}[t]{Professional codes}
   \begin{itemize}
-    \item ACM Code of Ethics.
-    \item Licensing and attribution of generated code.
+    \item \textbf{ACM Code of Ethics.} Duties to avoid harm, be honest, and respect privacy apply to agent-assisted work too.
+    \item \textbf{Licensing and attribution of generated code.} Check the licenses of dependencies and generated code, and follow your organization's rules on disclosing agent use.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Sources}{ACM (2018); Gotterbarn, Miller \& Rogerson (1999)}
 \end{frame}
 
-\begin{frame}{Example or Activity}
+\begin{frame}{Suggested Activity}
   \begin{activity}
-    Add a worked example, agent transcript, or in-class exercise here.
+    Review a sample prompt log from an agent session and mark every piece of personal or proprietary data in it. Rewrite the task so the agent could complete it with the minimum data.
   \end{activity}
 \end{frame}
 
@@ -99,6 +93,13 @@
     \item MAGE §8.4 \href{https://davisjam.github.io/model-based-agentic-software-engineering/book/mage-book/8.4-the-engineer.html}{The Engineer}
     \item ACM (2018). \href{https://www.acm.org/code-of-ethics}{ACM Code of Ethics and Professional Conduct}. \emph{Association for Computing Machinery}.
     \item Gotterbarn, Miller \& Rogerson (1999). \href{https://doi.org/10.1145/317665.317682}{Software engineering code of ethics is approved}. \emph{Communications of the ACM}.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Also Cited on These Slides}
+  \small
+  \begin{itemize}
+    \item Carlini et al. (2021). \href{https://arxiv.org/abs/2012.07805}{Extracting Training Data from Large Language Models}. \emph{USENIX Security 2021}.
   \end{itemize}
 \end{frame}
 

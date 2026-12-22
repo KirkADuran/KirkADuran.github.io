@@ -1,5 +1,7 @@
 \documentclass[aspectratio=169]{beamer}
 \input{../../../fall-2026/common/preamble.tex}
+\usepackage{tikz}
+\newcommand{\slidesource}[2]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=south west,inner sep=0pt,text width=\dimexpr\paperwidth-1.7in\relax,font=\scriptsize,text=DeckMuted] at ([xshift=0.55in,yshift=0.13in]current page.south west) {#1: #2};\end{tikzpicture}}
 
 \coursenumber{CSC 4170}
 \coursetitle{Agentic Software Development}
@@ -28,67 +30,60 @@
 \sectionframe{Part 1: Input exploration}
 % ============================================================
 
-\begin{frame}{Generation strategies}
+\begin{frame}[t]{Generation strategies}
   \begin{itemize}
-    \item Structured generators.
-    \item Seed mutation.
+    \item \textbf{Structured generators.} Grammars or schemas produce inputs that get past the parser.
+    \item \textbf{Seed mutation.} Small random changes to real sample inputs explore nearby cases.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{Zeller et al. (n.d.)}
 \end{frame}
 
-\begin{frame}{Feedback signals}
+\begin{frame}[t]{Feedback signals}
   \begin{itemize}
-    \item Crashes.
-    \item Invariant violations.
+    \item \textbf{Crashes.} Crashes, hangs, and sanitizer reports are failures that need no oracle.
+    \item \textbf{Invariant violations.} Assertions and properties turn wrong outputs into detectable failures.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{Miller, Fredriksen \& So (1990)}
 \end{frame}
 
-\begin{frame}{Coverage guidance}
+\begin{frame}[t]{Coverage guidance}
   \begin{itemize}
-    \item New paths as feedback.
-    \item Corpus growth.
+    \item \textbf{New paths as feedback.} Inputs that reach new code are kept and mutated further.
+    \item \textbf{Corpus growth.} The saved inputs grow into a map of the program's behavior.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{Zeller et al. (n.d.)}
 \end{frame}
 
 % ============================================================
 \sectionframe{Part 2: Reproduction}
 % ============================================================
 
-\begin{frame}{Failure capture}
+\begin{frame}[t]{Failure capture}
   \begin{itemize}
-    \item Random seeds.
-    \item Execution environment.
+    \item \textbf{Random seeds.} Record the random seed so the same inputs can be generated again.
+    \item \textbf{Execution environment.} Save versions, configuration, and platform details with every failure.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
 \end{frame}
 
-\begin{frame}{Minimization}
+\begin{frame}[t]{Minimization}
   \begin{itemize}
-    \item Input shrinking.
-    \item Sequence reduction.
+    \item \textbf{Input shrinking.} Remove parts of a failing input until any further removal makes it pass.
+    \item \textbf{Sequence reduction.} Cut a long sequence of operations down to the few that cause the failure.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{Zeller \& Hildebrandt (2002)}
 \end{frame}
 
-\begin{frame}{Triage}
+\begin{frame}[t]{Triage}
   \begin{itemize}
-    \item Duplicate failures.
-    \item Severity.
+    \item \textbf{Duplicate failures.} Many crashing inputs come from one bug, so group them before reporting.
+    \item \textbf{Severity.} Rank failures by impact: a security hole, data loss, or a harmless edge case.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{Klees et al. (2018)}
 \end{frame}
 
-\begin{frame}{Example or Activity}
+\begin{frame}{Suggested Activity}
   \begin{activity}
-    Add a worked example, agent transcript, or in-class exercise here.
+    Fuzz a small parser from the course repository for ten minutes. Minimize one crashing input, by hand or with a tool, and turn it into a regression test.
   \end{activity}
 \end{frame}
 
@@ -98,6 +93,13 @@
     \item Miller, Fredriksen \& So (1990). \href{https://doi.org/10.1145/96267.96279}{An empirical study of the reliability of UNIX utilities}. \emph{Communications of the ACM}.
     \item Zeller \& Hildebrandt (2002). \href{https://doi.org/10.1109/32.988498}{Simplifying and isolating failure-inducing input}. \emph{IEEE Transactions on Software Engineering}.
     \item Zeller et al. (n.d.). \href{https://www.fuzzingbook.org/}{The Fuzzing Book}. \emph{online textbook}.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Also Cited on These Slides}
+  \small
+  \begin{itemize}
+    \item Klees et al. (2018). \href{https://doi.org/10.1145/3243734.3243804}{Evaluating Fuzz Testing}. \emph{ACM CCS 2018}.
   \end{itemize}
 \end{frame}
 

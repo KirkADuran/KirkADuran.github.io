@@ -1,5 +1,7 @@
 \documentclass[aspectratio=169]{beamer}
 \input{../../../fall-2026/common/preamble.tex}
+\usepackage{tikz}
+\newcommand{\slidesource}[2]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=south west,inner sep=0pt,text width=\dimexpr\paperwidth-1.7in\relax,font=\scriptsize,text=DeckMuted] at ([xshift=0.55in,yshift=0.13in]current page.south west) {#1: #2};\end{tikzpicture}}
 
 \coursenumber{CSC 4170}
 \coursetitle{Agentic Software Development}
@@ -28,67 +30,59 @@
 \sectionframe{Part 1: Factory architecture}
 % ============================================================
 
-\begin{frame}{Coordination}
+\begin{frame}[t]{Coordination}
   \begin{itemize}
-    \item Task queues.
-    \item Job ownership.
+    \item \textbf{Task queues.} Work items wait in a queue until an agent picks one up.
+    \item \textbf{Job ownership.} Each item has one owner at a time, so two agents never edit the same thing at once.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{MAGE §6.1}
 \end{frame}
 
-\begin{frame}{Artifacts}
+\begin{frame}[t]{Artifacts}
   \begin{itemize}
-    \item Versioned inputs.
-    \item Candidate releases.
+    \item \textbf{Versioned inputs.} Specifications, models, and prompts are versioned like code.
+    \item \textbf{Candidate releases.} The factory's output is a release candidate that still has to pass release checks.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{MAGE §6.2}
 \end{frame}
 
-\begin{frame}{Agent roles}
+\begin{frame}[t]{Agent roles}
   \begin{itemize}
-    \item Planning, implementation, and review.
-    \item Handoff formats.
+    \item \textbf{Planning, implementation, and review.} Separate agents or sessions plan, implement, and review the work.
+    \item \textbf{Handoff formats.} Structured handoffs, such as a plan file or checklist, lose less information than free text.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Sources}{Hong et al. (2024); MAGE §6.4}
 \end{frame}
 
 % ============================================================
 \sectionframe{Part 2: Product and process verification}
 % ============================================================
 
-\begin{frame}{Product quality}
+\begin{frame}[t]{Product quality}
   \begin{itemize}
-    \item Functional behavior.
-    \item Regressions.
+    \item \textbf{Functional behavior.} Does the product do what the specification requires?
+    \item \textbf{Regressions.} Did anything that used to work stop working?
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
 \end{frame}
 
-\begin{frame}{Factory reliability}
+\begin{frame}[t]{Factory reliability}
   \begin{itemize}
-    \item Rejected good patches.
-    \item Accepted bad patches.
+    \item \textbf{Rejected good patches.} A factory that rejects correct work wastes effort.
+    \item \textbf{Accepted bad patches.} A factory that accepts broken work ships defects.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Sources}{MAGE §6.5; Cemri et al. (2025)}
 \end{frame}
 
-\begin{frame}{Factory monitoring}
+\begin{frame}[t]{Factory monitoring}
   \begin{itemize}
-    \item Throughput.
-    \item Failure rates over time.
+    \item \textbf{Throughput.} How many tasks finish per day, and how long each one takes.
+    \item \textbf{Failure rates over time.} Rising rejection or rework rates signal a problem with the factory itself, not with one task.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
 \end{frame}
 
-\begin{frame}{Example or Activity}
+\begin{frame}{Suggested Activity}
   \begin{activity}
-    Add a worked example, agent transcript, or in-class exercise here.
+    Sketch a factory for a course project: the queue, the roles, the handoff formats, and the checks. List two ways it could accept a bad patch, and the check that would stop each one.
   \end{activity}
 \end{frame}
 
@@ -101,6 +95,13 @@
     \item MAGE §6.5 \href{https://davisjam.github.io/model-based-agentic-software-engineering/book/mage-book/6.5-engineering-the-factory.html}{Coda: Engineering the Factory}
     \item Cemri et al. (2025). \href{https://arxiv.org/abs/2503.13657}{Why Do Multi-Agent LLM Systems Fail?} \emph{arXiv:2503.13657}.
     \item \textsc{case study}: Awan (2026). \href{https://www.datacamp.com/blog/lessons-from-xqc-vibe-coding-sessions}{7 Lessons From xQc’s Vibe Coding Sessions: An AI Engineer’s Perspective}. \emph{DataCamp, December 18}. Dozens of parallel agents, some working on outdated versions of the game, and a reported \$8,215 in extra usage charges for one stream.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Also Cited on These Slides}
+  \small
+  \begin{itemize}
+    \item Hong et al. (2024). \href{https://arxiv.org/abs/2308.00352}{MetaGPT: Meta Programming for A Multi-Agent Collaborative Framework}. \emph{ICLR 2024}.
   \end{itemize}
 \end{frame}
 

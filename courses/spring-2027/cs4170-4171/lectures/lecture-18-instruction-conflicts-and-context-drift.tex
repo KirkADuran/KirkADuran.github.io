@@ -1,5 +1,7 @@
 \documentclass[aspectratio=169]{beamer}
 \input{../../../fall-2026/common/preamble.tex}
+\usepackage{tikz}
+\newcommand{\slidesource}[2]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=south west,inner sep=0pt,text width=\dimexpr\paperwidth-1.7in\relax,font=\scriptsize,text=DeckMuted] at ([xshift=0.55in,yshift=0.13in]current page.south west) {#1: #2};\end{tikzpicture}}
 
 \coursenumber{CSC 4170}
 \coursetitle{Agentic Software Development}
@@ -28,67 +30,59 @@
 \sectionframe{Part 1: Conflicting guidance}
 % ============================================================
 
-\begin{frame}{Sources}
+\begin{frame}[t]{Sources}
   \begin{itemize}
-    \item Nested instructions.
-    \item Task requests.
+    \item \textbf{Nested instructions.} Repository, directory, and personal instructions can contradict each other.
+    \item \textbf{Task requests.} A user's request can conflict with a written rule.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{Wallace et al. (2024)}
 \end{frame}
 
-\begin{frame}{Resolution}
+\begin{frame}[t]{Resolution}
   \begin{itemize}
-    \item Precedence.
-    \item Clarification.
+    \item \textbf{Precedence.} A stated order of priority decides which instruction wins.
+    \item \textbf{Clarification.} When the priority is unclear, the agent should ask instead of choosing silently.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{Wallace et al. (2024)}
 \end{frame}
 
-\begin{frame}{Drift within a session}
+\begin{frame}[t]{Drift within a session}
   \begin{itemize}
-    \item Early instructions forgotten.
-    \item Summarized or truncated history.
+    \item \textbf{Early instructions forgotten.} Long sessions lose track of constraints stated near the start.
+    \item \textbf{Summarized or truncated history.} When history is compressed to fit the context, rules can be dropped.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Sources}{Laban et al. (2025); Liu et al. (2024)}
 \end{frame}
 
 % ============================================================
 \sectionframe{Part 2: Instruction maintenance}
 % ============================================================
 
-\begin{frame}{Staleness}
+\begin{frame}[t]{Staleness}
   \begin{itemize}
-    \item Renamed commands.
-    \item Outdated examples.
+    \item \textbf{Renamed commands.} Instructions name scripts or paths that no longer exist.
+    \item \textbf{Outdated examples.} Example code in instructions drifts away from current conventions.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
 \end{frame}
 
-\begin{frame}{Consistency}
+\begin{frame}[t]{Consistency}
   \begin{itemize}
-    \item Duplicated rules.
-    \item Conflicts with automation.
+    \item \textbf{Duplicated rules.} The same rule written in two places will eventually disagree with itself.
+    \item \textbf{Conflicts with automation.} An instruction that contradicts what a check enforces confuses agents and people alike.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{MAGE §4.5}
 \end{frame}
 
-\begin{frame}{Ownership}
+\begin{frame}[t]{Ownership}
   \begin{itemize}
-    \item Reviewing instruction changes.
-    \item Updates alongside code changes.
+    \item \textbf{Reviewing instruction changes.} Changes to instruction files get code review like any other change.
+    \item \textbf{Updates alongside code changes.} A change that renames a command updates the instructions in the same commit.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
 \end{frame}
 
-\begin{frame}{Example or Activity}
+\begin{frame}{Suggested Activity}
   \begin{activity}
-    Add a worked example, agent transcript, or in-class exercise here.
+    Plant a conflict between a repository instruction and a directory instruction, then run the same task several times. Record which rule the agent follows each time and whether it ever mentions the conflict.
   \end{activity}
 \end{frame}
 
@@ -97,6 +91,14 @@
   \begin{itemize}
     \item MAGE §4.5 \href{https://davisjam.github.io/model-based-agentic-software-engineering/book/mage-book/4.5-when-guardrails-collide.html}{When Controls Become a System}
     \item Wallace et al. (2024). \href{https://arxiv.org/abs/2404.13208}{The Instruction Hierarchy: Training LLMs to Prioritize Privileged Instructions}. \emph{arXiv:2404.13208}.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Also Cited on These Slides}
+  \small
+  \begin{itemize}
+    \item Laban et al. (2025). \href{https://arxiv.org/abs/2505.06120}{LLMs Get Lost In Multi-Turn Conversation}. \emph{arXiv:2505.06120}.
+    \item Liu et al. (2024). \href{https://doi.org/10.1162/tacl_a_00638}{Lost in the Middle: How Language Models Use Long Contexts}. \emph{Transactions of the ACL}.
   \end{itemize}
 \end{frame}
 

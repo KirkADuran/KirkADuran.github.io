@@ -1,5 +1,7 @@
 \documentclass[aspectratio=169]{beamer}
 \input{../../../fall-2026/common/preamble.tex}
+\usepackage{tikz}
+\newcommand{\slidesource}[2]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=south west,inner sep=0pt,text width=\dimexpr\paperwidth-1.7in\relax,font=\scriptsize,text=DeckMuted] at ([xshift=0.55in,yshift=0.13in]current page.south west) {#1: #2};\end{tikzpicture}}
 
 \coursenumber{CSC 4170}
 \coursetitle{Agentic Software Development}
@@ -28,67 +30,58 @@
 \sectionframe{Part 1: Model-Based Agentic Engineering (MAGE)}
 % ============================================================
 
-\begin{frame}{Model purpose}
+\begin{frame}[t]{Model purpose}
   \begin{itemize}
-    \item Descriptive views.
-    \item Prescriptive constraints.
+    \item \textbf{Descriptive views.} Descriptive models show the system as it is, to help people understand it.
+    \item \textbf{Prescriptive constraints.} Prescriptive models state what the system must be, and changes are checked against them.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{MAGE Ch. 3}
 \end{frame}
 
-\begin{frame}{Model scope}
+\begin{frame}[t]{Model scope}
   \begin{itemize}
-    \item System boundaries.
-    \item Abstraction level.
+    \item \textbf{System boundaries.} Decide what is inside the model and what is treated as external.
+    \item \textbf{Abstraction level.} Choose the level of detail that answers the question at hand, and no more.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{Schmidt (2006)}
 \end{frame}
 
-\begin{frame}{Model representations}
+\begin{frame}[t]{Model representations}
   \begin{itemize}
-    \item Diagrams.
-    \item Machine-readable models.
+    \item \textbf{Diagrams.} Diagrams communicate structure to people quickly.
+    \item \textbf{Machine-readable models.} Text or code models can be parsed, versioned, and checked by tools and agents.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
 \end{frame}
 
 % ============================================================
 \sectionframe{Part 2: Architectural guidance}
 % ============================================================
 
-\begin{frame}{Component models}
+\begin{frame}[t]{Component models}
   \begin{itemize}
-    \item Responsibilities.
-    \item Allowed interactions.
+    \item \textbf{Responsibilities.} Each component's job, stated in one sentence.
+    \item \textbf{Allowed interactions.} Which components may call or depend on which.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
 \end{frame}
 
-\begin{frame}{Change planning}
+\begin{frame}[t]{Change planning}
   \begin{itemize}
-    \item Affected components.
-    \item Interface preservation.
+    \item \textbf{Affected components.} Use the model to list the components a change touches before editing.
+    \item \textbf{Interface preservation.} Plan changes that keep existing interfaces stable.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{MAGE §5.1}
 \end{frame}
 
-\begin{frame}{Conformance to the model}
+\begin{frame}[t]{Conformance to the model}
   \begin{itemize}
-    \item Architecture checks.
-    \item Flagged violations.
+    \item \textbf{Architecture checks.} Automated checks compare the actual dependencies with the model.
+    \item \textbf{Flagged violations.} A violation means either the code or the model has to change.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
 \end{frame}
 
-\begin{frame}{Example or Activity}
+\begin{frame}{Suggested Activity}
   \begin{activity}
-    Add a worked example, agent transcript, or in-class exercise here.
+    Write a machine-readable component model of a course project. Give it to an agent along with a feature request, then check the resulting diff against the interactions the model allows.
   \end{activity}
 \end{frame}
 

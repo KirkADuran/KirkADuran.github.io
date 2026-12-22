@@ -9,3 +9,6 @@ courses/spring-2027/build/
 *.snm
 *.synctex.gz
 *.toc
+
+# Instructor-only notes, kept off the public site
+**/lecture_notes/

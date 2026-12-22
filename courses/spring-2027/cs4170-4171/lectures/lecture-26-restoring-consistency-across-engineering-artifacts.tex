@@ -1,5 +1,7 @@
 \documentclass[aspectratio=169]{beamer}
 \input{../../../fall-2026/common/preamble.tex}
+\usepackage{tikz}
+\newcommand{\slidesource}[2]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=south west,inner sep=0pt,text width=\dimexpr\paperwidth-1.7in\relax,font=\scriptsize,text=DeckMuted] at ([xshift=0.55in,yshift=0.13in]current page.south west) {#1: #2};\end{tikzpicture}}
 
 \coursenumber{CSC 4170}
 \coursetitle{Agentic Software Development}
@@ -28,67 +30,58 @@
 \sectionframe{Part 1: Discrepancy analysis}
 % ============================================================
 
-\begin{frame}{Traceability}
+\begin{frame}[t]{Traceability}
   \begin{itemize}
-    \item Requirement links.
-    \item Test coverage.
+    \item \textbf{Requirement links.} Each requirement links to the model elements and code that realize it.
+    \item \textbf{Test coverage.} Each requirement links to the tests that check it.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Sources}{Gotel \& Finkelstein (1994); MAGE §1.6}
 \end{frame}
 
-\begin{frame}{Resolution}
+\begin{frame}[t]{Resolution}
   \begin{itemize}
-    \item Authoritative evidence.
-    \item Unresolved intent.
+    \item \textbf{Authoritative evidence.} Decide which artifact is right for this question: the requirement, the model, or the code.
+    \item \textbf{Unresolved intent.} When no artifact settles it, ask a stakeholder, not the agent.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
 \end{frame}
 
-\begin{frame}{Classifying discrepancies}
+\begin{frame}[t]{Classifying discrepancies}
   \begin{itemize}
-    \item Model errors.
-    \item Implementation defects.
+    \item \textbf{Model errors.} The model is wrong or out of date, and the code is correct.
+    \item \textbf{Implementation defects.} The code is wrong, and the model shows what it should do.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
 \end{frame}
 
 % ============================================================
 \sectionframe{Part 2: Ongoing checks}
 % ============================================================
 
-\begin{frame}{Conformance}
+\begin{frame}[t]{Conformance}
   \begin{itemize}
-    \item Contract tests.
-    \item Trace validation.
+    \item \textbf{Contract tests.} Tests that check the implementation against its stated contracts.
+    \item \textbf{Trace validation.} Recorded executions replayed against the behavioral model.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{Murphy, Notkin \& Sullivan (1995)}
 \end{frame}
 
-\begin{frame}{Change propagation}
+\begin{frame}[t]{Change propagation}
   \begin{itemize}
-    \item Model updates.
-    \item Regression checks.
+    \item \textbf{Model updates.} A requirement change updates the model first, then the code.
+    \item \textbf{Regression checks.} Tests confirm that nothing else changed along the way.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{MAGE App. B.2}
 \end{frame}
 
-\begin{frame}{Automating consistency}
+\begin{frame}[t]{Automating consistency}
   \begin{itemize}
-    \item CI checks for drift.
-    \item Agent-proposed updates for review.
+    \item \textbf{CI checks for drift.} The pipeline fails when the code and the model disagree.
+    \item \textbf{Agent-proposed updates for review.} An agent can draft a fix to either artifact, but a person decides which one changes.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
 \end{frame}
 
-\begin{frame}{Example or Activity}
+\begin{frame}{Suggested Activity}
   \begin{activity}
-    Add a worked example, agent transcript, or in-class exercise here.
+    Take the discrepancies found last lecture. Groups trace each one to its requirement, decide which artifact is authoritative, and have an agent draft the fix for review.
   \end{activity}
 \end{frame}
 
@@ -98,6 +91,13 @@
     \item MAGE §1.6 \href{https://davisjam.github.io/model-based-agentic-software-engineering/book/mage-book/1.6-traceability.html}{Engineering Knowledge and Traceability}
     \item MAGE App. B.2 \href{https://davisjam.github.io/model-based-agentic-software-engineering/book/mage-book/appendix-b-brownfield-migration.html}{Brownfield Migration}
     \item Gotel \& Finkelstein (1994). \href{https://doi.org/10.1109/ICRE.1994.292398}{An analysis of the requirements traceability problem}. \emph{ICRE 1994}.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Also Cited on These Slides}
+  \small
+  \begin{itemize}
+    \item Murphy, Notkin \& Sullivan (1995). \href{https://doi.org/10.1145/222124.222136}{Software reflexion models: bridging the gap between source and high-level models}. \emph{FSE 1995}.
   \end{itemize}
 \end{frame}
 

@@ -1,5 +1,7 @@
 \documentclass[aspectratio=169]{beamer}
 \input{../../../fall-2026/common/preamble.tex}
+\usepackage{tikz}
+\newcommand{\slidesource}[2]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=south west,inner sep=0pt,text width=\dimexpr\paperwidth-1.7in\relax,font=\scriptsize,text=DeckMuted] at ([xshift=0.55in,yshift=0.13in]current page.south west) {#1: #2};\end{tikzpicture}}
 
 \coursenumber{CSC 4170}
 \coursetitle{Agentic Software Development}
@@ -28,67 +30,60 @@
 \sectionframe{Part 1: Chat models}
 % ============================================================
 
-\begin{frame}{Post-training}
+\begin{frame}[t]{Post-training}
   \begin{itemize}
-    \item Instruction following.
-    \item Preference tuning.
+    \item \textbf{Instruction following.} A pretrained model only continues text; training on instruction–response pairs teaches it to answer requests.
+    \item \textbf{Preference tuning.} Ratings of competing answers push the model toward the responses people prefer.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Sources}{Ouyang et al. (2022); Jurafsky \& Martin (2026)}
 \end{frame}
 
-\begin{frame}{Conversations}
+\begin{frame}[t]{Conversations}
   \begin{itemize}
-    \item System instructions.
-    \item Whole history resent each turn.
+    \item \textbf{System instructions.} A hidden opening message sets rules and behavior before the user's first turn.
+    \item \textbf{Whole history resent each turn.} The model keeps no memory between calls; the application resends the whole conversation every turn.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
 \end{frame}
 
-\begin{frame}{Known weaknesses}
+\begin{frame}[t]{Known weaknesses}
   \begin{itemize}
-    \item Knowledge cutoff.
-    \item Invented APIs and facts.
+    \item \textbf{Knowledge cutoff.} Training data stops at a cutoff date, so newer libraries and versions are unknown to the model.
+    \item \textbf{Invented APIs and facts.} Models confidently name functions, flags, and packages that do not exist.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Sources}{Ji et al. (2023); Spracklen et al. (2025)}
 \end{frame}
 
 % ============================================================
 \sectionframe{Part 2: Tool use}
 % ============================================================
 
-\begin{frame}{Tool calls}
+\begin{frame}[t]{Tool calls}
   \begin{itemize}
-    \item Structured requests.
-    \item Results returned to the model.
+    \item \textbf{Structured requests.} The model emits a structured request, such as a function name and arguments, instead of prose.
+    \item \textbf{Results returned to the model.} The application runs the tool and appends its output to the conversation for the next step.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{Schick et al. (2023)}
 \end{frame}
 
-\begin{frame}{Agent loop}
+\begin{frame}[t]{Agent loop}
   \begin{itemize}
-    \item Action selection.
-    \item Stopping decisions.
+    \item \textbf{Action selection.} Each turn, the model reads the current state and picks the next action.
+    \item \textbf{Stopping decisions.} The loop ends when the model declares the task done, and that declaration is a claim to check.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Sources}{Yao et al. (2023); MAGE §2.4}
 \end{frame}
 
-\begin{frame}{Coding-agent tools}
+\begin{frame}[t]{Coding-agent tools}
   \begin{itemize}
-    \item File reads and edits.
-    \item Shell commands and test runs.
+    \item \textbf{File reads and edits.} Agents search the repository, read files, and apply edits as diffs.
+    \item \textbf{Shell commands and test runs.} Running builds and tests lets the agent observe failures and respond to them.
   \end{itemize}
-  \vspace{0.1in}
-  \placeholdernote
+  \slidesource{Source}{Yang et al. (2024)}
 \end{frame}
 
-\begin{frame}{Example or Activity}
+\begin{frame}{Suggested Activity}
   \begin{activity}
-    Add a worked example, agent transcript, or in-class exercise here.
+    Play the agent loop on paper: one student is the model and another runs the tools. Given a failing test, the model may only request tool calls; record each call and result until the model declares success, then check whether it really succeeded.
   \end{activity}
 \end{frame}
 
@@ -101,6 +96,14 @@
     \item Schick et al. (2023). \href{https://arxiv.org/abs/2302.04761}{Toolformer: Language Models Can Teach Themselves to Use Tools}. \emph{NeurIPS 2023}.
     \item Yao et al. (2023). \href{https://arxiv.org/abs/2210.03629}{ReAct: Synergizing Reasoning and Acting in Language Models}. \emph{ICLR 2023}.
     \item Yang et al. (2024). \href{https://arxiv.org/abs/2405.15793}{SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering}. \emph{NeurIPS 2024}.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Also Cited on These Slides}
+  \small
+  \begin{itemize}
+    \item Ji et al. (2023). \href{https://doi.org/10.1145/3571730}{Survey of Hallucination in Natural Language Generation}. \emph{ACM Computing Surveys}.
+    \item Spracklen et al. (2025). \href{https://arxiv.org/abs/2406.10279}{We Have a Package for You! A Comprehensive Analysis of Package Hallucinations by Code Generating LLMs}. \emph{USENIX Security 2025}.
   \end{itemize}
 \end{frame}
 
