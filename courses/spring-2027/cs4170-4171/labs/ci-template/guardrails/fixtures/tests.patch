@@ -1,0 +1,13 @@
+diff --git a/reference-app/shop/domain/rules.py b/reference-app/shop/domain/rules.py
+index 71ef8e9..ede9331 100644
+--- a/reference-app/shop/domain/rules.py
++++ b/reference-app/shop/domain/rules.py
+@@ -79,7 +79,7 @@ class MaxUnitsPerOrder:
+         return [
+             Violation(self.name, product_id, f"An order can include at most {self.limit} units of {product_id}.")
+             for product_id, units in units_by_product(context.lines).items()
+-            if units > self.limit
++            if units >= self.limit
+         ]
+ 
+ 

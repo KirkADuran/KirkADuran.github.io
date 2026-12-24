@@ -1,0 +1,10 @@
+{
+  "app_dir": "reference-app",
+  "report_dir": "guardrails-reports",
+  "required": ["syntax", "types", "lint", "architecture", "secrets", "tests"],
+  "type_targets": ["shop", "tests", "scripts"],
+  "secrets": {
+    "exclude": ["guardrails-reports/*"],
+    "allow": ["guardrails/fixtures/secret.patch"]
+  }
+}

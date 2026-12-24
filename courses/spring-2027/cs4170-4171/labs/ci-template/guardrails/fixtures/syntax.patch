@@ -1,0 +1,12 @@
+diff --git a/reference-app/shop/services/discounts.py b/reference-app/shop/services/discounts.py
+new file mode 100644
+index 0000000..aab203b
+--- /dev/null
++++ b/reference-app/shop/services/discounts.py
+@@ -0,0 +1,6 @@
++"""Percentage discounts for promotions."""
++
++
++def percent_off(price_cents: int, percent: int) -> int
++    """Price after taking `percent` off, rounded down to a whole cent."""
++    return price_cents * (100 - percent) // 100

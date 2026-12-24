@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Order $id</title>
+  <style>
+    body { margin: 4rem auto; padding: 0 1rem; max-width: 36rem; font: 1rem/1.5 system-ui; color: #153c33; }
+    button { padding: .6rem 1.2rem; font: inherit; color: white; background: #155a47; border: 0; border-radius: .3rem; }
+    button:disabled { background: #586764; }
+    output { display: block; margin-top: 1rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Order $id</h1>
+    <p>Portable projector</p>
+    <button type="button" id="action">Buy</button>
+    <output id="receipt"></output>
+  </main>
+  <script>
+    const action = document.getElementById("action");
+    const receipt = document.getElementById("receipt");
+    action.addEventListener("click", () => {
+      receipt.textContent = "Purchase requested";
+      action.disabled = true;
+    });
+  </script>
+</body>
+</html>

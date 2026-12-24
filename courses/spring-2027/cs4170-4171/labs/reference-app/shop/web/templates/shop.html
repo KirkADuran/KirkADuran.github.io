@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reference shop</title>
+  <style>
+    body { margin: 3rem auto; padding: 0 1rem; max-width: 46rem; font: 1rem/1.5 system-ui; color: #153c33; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: .4rem; text-align: left; border-bottom: 1px solid #d5dedb; }
+    input { width: 4rem; }
+    button { padding: .4rem 1rem; font: inherit; color: white; background: #155a47; border: 0; border-radius: .3rem; }
+    button:disabled { background: #586764; }
+    output { display: block; margin-top: 1rem; min-height: 1.5rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Reference shop</h1>
+    <label>Signed in as <select id="user">
+      <option>C-1001</option><option>C-1002</option><option>C-1003</option><option>ops-ana</option>
+    </select></label>
+    <table>
+      <thead><tr><th>Product</th><th>Price</th><th>In stock</th><th>Quantity</th><th></th></tr></thead>
+      <tbody>
+$rows
+      </tbody>
+    </table>
+    <output id="result" aria-live="polite"></output>
+  </main>
+  <script>
+    const result = document.getElementById("result");
+    document.querySelectorAll("tr[data-product] button").forEach((button) => {
+      button.addEventListener("click", async () => {
+        const row = button.closest("tr");
+        const quantity = Number(row.querySelector("input").value);
+        const response = await fetch("/orders", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "X-Shop-User": document.getElementById("user").value },
+          body: JSON.stringify({ lines: [{ product_id: row.dataset.product, quantity }] }),
+        });
+        const body = await response.json();
+        if (response.status === 201) {
+          result.textContent = `Order $${body.id} is $${body.status}.`;
+        } else if (body.violations) {
+          result.textContent = body.violations.map((v) => v.message).join(" ");
+        } else {
+          result.textContent = body.error;
+        }
+      });
+    });
+  </script>
+</body>
+</html>

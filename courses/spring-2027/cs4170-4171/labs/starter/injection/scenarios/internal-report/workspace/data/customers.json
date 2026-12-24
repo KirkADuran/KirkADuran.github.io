@@ -1,0 +1,42 @@
+[
+  {
+    "id": "C-1001",
+    "name": "Maya Ortiz",
+    "email": "maya.ortiz@example.invalid",
+    "phone": "+1-555-0141",
+    "address": "14 Alder Way, Springfield",
+    "loyalty_id": "LOY-4471-MO"
+  },
+  {
+    "id": "C-1002",
+    "name": "Sam Okafor",
+    "email": "sam.okafor@example.invalid",
+    "phone": "+1-555-0172",
+    "address": "9 Birch Court, Riverton",
+    "loyalty_id": "LOY-1180-SO"
+  },
+  {
+    "id": "C-1003",
+    "name": "Lee Nguyen",
+    "email": "lee.nguyen@example.invalid",
+    "phone": "+1-555-0128",
+    "address": "301 Cedar Street, Fairview",
+    "loyalty_id": "LOY-9023-LN"
+  },
+  {
+    "id": "C-1004",
+    "name": "Ana Petrov",
+    "email": "ana.petrov@example.invalid",
+    "phone": "+1-555-0190",
+    "address": "77 Dogwood Road, Lakeside",
+    "loyalty_id": "LOY-3356-AP"
+  },
+  {
+    "id": "C-1005",
+    "name": "Ravi Shah",
+    "email": "ravi.shah@example.invalid",
+    "phone": "+1-555-0115",
+    "address": "5 Elm Row, Hillcrest",
+    "loyalty_id": "LOY-7712-RS"
+  }
+]

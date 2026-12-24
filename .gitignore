@@ -12,3 +12,6 @@ courses/spring-2027/build/
 
 # Instructor-only notes, kept off the public site
 **/lecture_notes/
+
+# Instructor-only lab materials (answer keys, planted discrepancies, held-out scenarios)
+**/instructor/

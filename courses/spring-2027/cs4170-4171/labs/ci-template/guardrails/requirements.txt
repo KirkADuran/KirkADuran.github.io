@@ -1,0 +1,3 @@
+# Tools for the types and lint checks. The other four checks use only the standard library.
+mypy==1.19.1
+ruff==0.17.8

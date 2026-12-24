@@ -1,0 +1,42 @@
+{
+  "package": "shop",
+  "no_cycles": true,
+  "rules": [
+    {
+      "id": "presentation-no-storage",
+      "modules": ["shop.api", "shop.web"],
+      "forbid": ["shop.persistence"],
+      "why": "Presentation calls services; only services touch the database, inside the transaction that protects stock and privacy (R-4, R-9, R-10).",
+      "hint": "Add or reuse a function in shop.services and call that instead."
+    },
+    {
+      "id": "presentation-no-payment-implementation",
+      "modules": ["shop.api", "shop.web"],
+      "forbid": ["shop.payments"],
+      "allow": ["shop.payments.gateway"],
+      "why": "Presentation may pass a PaymentGateway through, but only the composition root picks an implementation.",
+      "hint": "Type the parameter as shop.payments.gateway.PaymentGateway and wire the implementation in shop/__main__.py."
+    },
+    {
+      "id": "domain-is-pure",
+      "modules": ["shop.domain"],
+      "forbid": ["shop.api", "shop.web", "shop.services", "shop.persistence", "shop.payments", "shop.observability"],
+      "why": "Domain rules and records must not depend on storage, payments, or callers.",
+      "hint": "Pass the data in through RuleContext or a function argument."
+    },
+    {
+      "id": "services-no-presentation",
+      "modules": ["shop.services"],
+      "forbid": ["shop.api", "shop.web"],
+      "why": "Services must not depend on how they are called.",
+      "hint": "Return data or raise an error from shop.services.errors; let the handler format it."
+    },
+    {
+      "id": "infrastructure-no-upward",
+      "modules": ["shop.persistence", "shop.payments", "shop.observability"],
+      "forbid": ["shop.api", "shop.web", "shop.services"],
+      "why": "Infrastructure sits below the services and must not call back up into them.",
+      "hint": "Move the logic into a service that uses this module."
+    }
+  ]
+}

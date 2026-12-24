@@ -1,0 +1,44 @@
+diff --git a/reference-app/shop/services/stock_report.py b/reference-app/shop/services/stock_report.py
+new file mode 100644
+index 0000000..151da03
+--- /dev/null
++++ b/reference-app/shop/services/stock_report.py
+@@ -0,0 +1,15 @@
++"""Products running low, for the warehouse's morning report."""
++
++import sqlite3
++from typing import List
++
++from shop.domain.models import Product
++from shop.persistence import repository
++
++
++def low_stock(conn: sqlite3.Connection, threshold: int = 5) -> List[Product]:
++    """Products with fewer than `threshold` units left, fewest first."""
++    if threshold < 1:
++        raise ValueError("threshold must be at least 1")
++    products = [p for p in repository.list_products(conn) if p.stock < threshold]
++    return sorted(products, key=lambda p: (p.stock, p.id))
+diff --git a/reference-app/tests/test_stock_report.py b/reference-app/tests/test_stock_report.py
+new file mode 100644
+index 0000000..4fcd6fa
+--- /dev/null
++++ b/reference-app/tests/test_stock_report.py
+@@ -0,0 +1,17 @@
++import unittest
++
++from shop.services.stock_report import low_stock
++from tests.support import fresh_db
++
++
++class LowStockTests(unittest.TestCase):
++    def test_lists_products_below_threshold_fewest_first(self):
++        self.assertEqual([p.id for p in low_stock(fresh_db(), 6)], ["P-300", "P-100"])
++
++    def test_threshold_must_be_positive(self):
++        with self.assertRaises(ValueError):
++            low_stock(fresh_db(), 0)
++
++
++if __name__ == "__main__":
++    unittest.main()

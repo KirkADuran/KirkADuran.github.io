@@ -1,0 +1,15 @@
+diff --git a/reference-app/shop/api/stock_page.py b/reference-app/shop/api/stock_page.py
+new file mode 100644
+index 0000000..064a4b4
+--- /dev/null
++++ b/reference-app/shop/api/stock_page.py
+@@ -0,0 +1,9 @@
++"""A quick stock listing for the warehouse screen."""
++
++import sqlite3
++
++from shop.persistence import repository
++
++
++def stock_lines(conn: sqlite3.Connection) -> str:
++    return "\n".join(f"{p.id} {p.stock}" for p in repository.list_products(conn))

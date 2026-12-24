@@ -1,0 +1,82 @@
+# Guardrails for the integration branch. Each check runs as its own job and
+# uploads a JSON report; the gate job reads every report and is the only
+# status check branch protection should require.
+name: guardrails
+
+on:
+  pull_request:
+    branches: [integration]
+  push:
+    branches: [integration]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: ${{ matrix.check }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        check: [syntax, types, lint, secrets, tests]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pinned tools
+        if: matrix.check == 'types' || matrix.check == 'lint'
+        run: python3 -m pip install -r guardrails/requirements.txt
+      - name: Run ${{ matrix.check }}
+        run: python3 guardrails/run.py ${{ matrix.check }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: report-${{ matrix.check }}
+          path: guardrails-reports/${{ matrix.check }}.json
+          if-no-files-found: ignore
+
+  # A separate job so Lab 4's break-and-compare run can skip it: set the
+  # repository variable SKIP_ARCHITECTURE to true, then watch what the gate does.
+  architecture:
+    runs-on: ubuntu-latest
+    if: vars.SKIP_ARCHITECTURE != 'true'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 guardrails/run.py architecture
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: report-architecture
+          path: guardrails-reports/architecture.json
+          if-no-files-found: ignore
+
+  gate:
+    needs: [checks, architecture]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: report-*
+          merge-multiple: true
+          path: guardrails-reports
+      - name: Decide
+        env:
+          GUARDRAILS_NEEDS: ${{ toJSON(needs) }}
+        run: python3 guardrails/run.py gate --format agent
+      # Every check's report plus gate.json, for the agent or a reviewer to download.
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: guardrails-reports
+          path: guardrails-reports/
